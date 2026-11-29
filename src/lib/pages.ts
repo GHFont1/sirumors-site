@@ -62,6 +62,10 @@ function storyItem(s: Story, also: Story[]): PageItem {
   };
 }
 
+
+/** Only publish pages into sitemaps/RSS and Google index once they have real body copy. */
+export const isIndexablePage = (p: PageItem) => p.ours && p.body.length > 0;
+
 let cache: PageItem[] | null = null;
 
 export function pageItems(): PageItem[] {

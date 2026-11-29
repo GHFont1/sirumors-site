@@ -1,5 +1,5 @@
 import { NOW, pagePath } from "@/lib/data";
-import { pageItems } from "@/lib/pages";
+import { isIndexablePage, pageItems } from "@/lib/pages";
 
 export const dynamic = "force-static";
 
@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 export function GET() {
   const items = pageItems()
-    .filter((p) => ["story", "rumor", "release", "reset"].includes(p.kind) && Date.parse(p.date) <= NOW + 3600000)
+    .filter((p) => ["story", "rumor", "release", "reset"].includes(p.kind) && isIndexablePage(p) && Date.parse(p.date) <= NOW + 3600000)
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 60);
   const xml = items.map((p) => {

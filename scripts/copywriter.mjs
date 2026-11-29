@@ -6,8 +6,8 @@
 // Reads the queue the site publishes (/data/copy-queue.json), writes copy.json on the
 // `copy` branch, pushes it, and asks the deploy workflow to rebuild.
 // Usage: node scripts/copywriter.mjs [--max 60] [--dry]
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, statSync, renameSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -19,6 +19,8 @@ const STATE = join(ROOT, ".copy-state.json"); // last run, failures (read by the
 const LOCK = join(tmpdir(), "sirumors-copywriter.lock");
 const QUEUE = process.env.SIR_QUEUE || "https://sirumors.com/data/copy-queue.json";
 const FAILOVER = join(process.env.HOME, "codex-config/codex/codex-failover.py");
+const OFFICIAL_SOURCES = new Set(JSON.parse(readFileSync(join(ROOT, "config/sources.json"), "utf8")).feeds
+  .filter((s) => s.type === "official").map((s) => s.name));
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const MAX = Number(arg("--max", 12));
 const BATCH = 3;      // stories per model call (each one is researched)
@@ -33,11 +35,73 @@ function lock() {
   process.on("exit", () => { try { rmSync(LOCK); } catch {} });
 }
 
+function parseCopyStore(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed.items === "object" ? parsed : { items: {} };
+  } catch {
+    // Salvage both sides if git left conflict markers around 1-line copy.json
+    const m = String(raw).match(/<<<<<<<[^\n]*\n([\s\S]*?)\n=======\n([\s\S]*?)\n>>>>>>>/);
+    if (m) {
+      const a = parseCopyStore(m[1]);
+      const b = parseCopyStore(m[2]);
+      if (a || b) return mergeCopyItems(a ?? { items: {} }, b ?? { items: {} }).store;
+    }
+    return null;
+  }
+}
+
+function mergeCopyItems(base, extra) {
+  const items = { ...(base?.items ?? {}) };
+  let merged = 0;
+  for (const [id, entry] of Object.entries(extra?.items ?? {})) {
+    const cur = items[id];
+    if (!cur || (entry?.v ?? 1) > (cur?.v ?? 1) || ((entry?.v ?? 1) === (cur?.v ?? 1) && String(entry?.at ?? "") > String(cur?.at ?? ""))) {
+      items[id] = entry;
+      merged++;
+    }
+  }
+  return { store: { items, updatedAt: new Date().toISOString() }, merged };
+}
+
+function recoverCopyWorktree() {
+  const localRaw = existsSync(FILE) ? readFileSync(FILE, "utf8") : "";
+  const localStore = parseCopyStore(localRaw);
+  try { git("rebase", "--abort"); } catch {}
+  try { git("fetch", "-q", "origin", "copy"); } catch {}
+  git("reset", "--hard", "origin/copy");
+  const remoteStore = existsSync(FILE) ? (parseCopyStore(readFileSync(FILE, "utf8")) ?? { items: {} }) : { items: {} };
+  if (localStore) {
+    const { store, merged } = mergeCopyItems(remoteStore, localStore);
+    if (merged > 0) {
+      checkpoint(store);
+      git("add", "copy.json");
+      git("-c", "user.name=sirumors-copywriter", "-c", "user.email=sirumors-bot@users.noreply.github.com", "commit", "-qm", `copy: recovered ${merged} stories after rebase conflict`);
+      log(`recovered ${merged} local stories onto origin/copy`);
+      return;
+    }
+  }
+  log("recovered copy worktree cleanly onto origin/copy");
+}
+
 function worktree() {
   if (existsSync(join(WT, ".git"))) {
+    // If a prior run left a wedged rebase or conflicted copy.json, recover cleanly before anything else.
+    if (existsSync(FILE) && !parseCopyStore(readFileSync(FILE, "utf8"))) {
+      recoverCopyWorktree();
+      return;
+    }
+    try { git("rebase", "--abort"); } catch {}
     // A run that wrote copy.json but died before committing would block the pull; keep its work.
     if (git("status", "--porcelain", "copy.json")) git("-c", "user.name=sirumors-copywriter", "-c", "user.email=sirumors-bot@users.noreply.github.com", "commit", "-qam", "copy: leftover from an unfinished run");
-    try { git("pull", "-q", "--rebase", "origin", "copy"); } catch (e) { log("pull failed", e.message.split("\n")[0]); } return; }
+    try {
+      git("pull", "-q", "--rebase", "origin", "copy");
+    } catch (e) {
+      log("pull failed, recovering cleanly:", e.message.split("\n")[0]);
+      recoverCopyWorktree();
+    }
+    return;
+  }
   execFileSync("git", ["-C", ROOT, "fetch", "-q", "origin", "copy"], { stdio: "ignore" });
   execFileSync("git", ["-C", ROOT, "worktree", "add", "-f", WT, "copy"], { stdio: "ignore" });
 }
@@ -80,7 +144,7 @@ function write(items) {
 
 // Drop citations the research step leaves behind ([label](url), 【…】, bare URLs) and em dashes.
 const clean = (t) => String(t ?? "").replace(/\s*\[[^\]]*\]\([^)]*\)?/g, "").replace(/\s*【[^】]*】/g, "").replace(/\s*\(?https?:\/\/[^\s)]+\)?/g, "").replace(/\s*\(\s*\)/g, "").replace(/\s*[—–]\s*/g, ", ").replace(/\*\*|__/g, "").replace(/\s+/g, " ").trim();
-function valid(c, src) {
+export function valid(c, src) {
   if (!c || c.id !== src.id) return null;
   const headline = clean(c.headline).replace(/[.]$/, "");
   const summary = clean(c.summary);
@@ -89,13 +153,23 @@ function valid(c, src) {
   const all = headline + " " + summary + " " + body.join(" ");
   if (/si rumors/i.test(all)) return null;
   // Our reporting: no outlet named or credited.
-  const named = src.outlets.filter((o) => o.length > 6 && !/^(fortune|time|wired|yahoo)$/i.test(o) && !/ on X$/.test(o) && !src.companies.some((c) => o.toLowerCase().includes(c)));
+  // An official company blog is a primary company statement, not a news outlet.
+  // Use our configured feed identity; an arbitrary queue item cannot exempt a publisher.
+  const companyPublisher = src.official && OFFICIAL_SOURCES.has(src.source) ? src.source : null;
+  const named = src.outlets.filter((o) => o !== companyPublisher && o.length > 6 && !/^(fortune|time|wired|yahoo)$/i.test(o) && !/ on X$/.test(o) && !src.companies.some((c) => o.toLowerCase().includes(c)));
   if (named.some((o) => all.toLowerCase().includes(o.toLowerCase())) || /\b(according to|reported by|as reported|first reported)\b(?! (the company|openai|anthropic|google|microsoft|nvidia|meta|xai|tesla))/i.test(all)) return null;
   // A rumor must not read as confirmed.
   if (src.kind === "rumor" && !/report|rumou?r|reportedly|said to|according|sources|leak|unconfirmed|claim/i.test(summary + body.join(" "))) return null;
   return { headline, summary, body, v: 2, date: src.date, at: new Date().toISOString() };
 }
 
+export function checkpoint(store, file = FILE) {
+  const temp = file + ".tmp";
+  writeFileSync(temp, JSON.stringify(store));
+  renameSync(temp, file);
+}
+
+export async function main() {
 lock();
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : { failures: 0 };
 try {
@@ -115,6 +189,8 @@ try {
           const v = valid(res.find((c) => c?.id === src.id), src);
           if (v) { store.items[src.id] = v; added++; } else { rejected++; log("rejected", src.id, JSON.stringify(res.find((c) => c?.id === src.id))?.slice(0, 200)); }
         }
+        // Preserve accepted research before another batch, network call or process fails.
+        if (!DRY) checkpoint(store);
       } catch (e) { log("batch failed:", e.message); }
     }));
     log(`${added} written so far, ${rejected} rejected`);
@@ -124,10 +200,13 @@ try {
   store.updatedAt = new Date().toISOString();
   if (DRY) { log("dry run", JSON.stringify(todo.map((t) => store.items[t.id]).filter((c) => c?.v === 2), null, 1)); process.exit(0); }
   if (todo.length && !added) throw new Error(`nothing written from ${todo.length} queued items`);
-  writeFileSync(FILE, JSON.stringify(store));
+  checkpoint(store);
   if (added) {
     git("add", "copy.json");
     git("-c", "user.name=sirumors-copywriter", "-c", "user.email=sirumors-bot@users.noreply.github.com", "commit", "-qm", `copy: ${added} stories`);
+  }
+  // worktree() may have recovered and committed a previous run's checkpoint.
+  if (added || Number(git("rev-list", "--count", "origin/copy..HEAD")) > 0) {
     git("push", "-q", "origin", "HEAD:copy");
     // Rebuild now unless a deploy is already running or queued.
     const busy = execFileSync("gh", ["run", "list", "-R", "GHFont1/sirumors-site", "--workflow", "update.yml", "--limit", "3", "--json", "status", "-q", '[.[] | select(.status != "completed")] | length'], { encoding: "utf8" }).trim();
@@ -143,3 +222,6 @@ try {
   if (failures % 3 === 0) spawnSync("osascript", ["-e", `display notification "${e.message.slice(0, 120).replace(/"/g, "'")}" with title "SI Rumors copywriter failing (${failures} runs)"`]);
   process.exit(1);
 }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await main();

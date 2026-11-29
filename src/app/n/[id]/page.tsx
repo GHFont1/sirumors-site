@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NOW, companyBySlug, pageId, pagePath, resetHistory } from "@/lib/data";
-import { pageById, pageItems, related } from "@/lib/pages";
+import { isIndexablePage, pageById, pageItems, related } from "@/lib/pages";
 import { fmtDate } from "@/lib/format";
 import { Logo } from "@/components/Logo";
 import { RumorMeter, TagChips } from "@/components/Story";
@@ -20,8 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!p) return {};
   const description = (p.dek ?? p.body[0] ?? p.headline).slice(0, 160);
   const images = p.image ? [{ url: p.image }] : [{ url: "/og.png", width: 1200, height: 630 }];
+  const robots = isIndexablePage(p) ? undefined : { index: false, follow: true };
   return {
-    title: p.seoTitle ? { absolute: p.seoTitle } : p.headline, description, alternates: { canonical: pagePath(p.id) },
+    title: p.seoTitle ? { absolute: p.seoTitle } : p.headline, description, alternates: { canonical: pagePath(p.id) }, ...(robots ? { robots } : {}),
     openGraph: { type: "article", title: p.seoTitle ?? p.headline, description, url: pagePath(p.id), siteName: "SI Rumors", publishedTime: isoDate(p.date), images },
     twitter: { card: "summary_large_image", title: p.headline, description, images: images.map((i) => i.url) },
   };
