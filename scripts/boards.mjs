@@ -18,9 +18,44 @@ async function get(url, as = "json", tries = 3) {
     try {
       const r = await fetch(url, { headers: { "user-agent": "sirumors.com boards" }, signal: AbortSignal.timeout(45000) });
       if (r.ok) return as === "json" ? r.json() : r.arrayBuffer();
-      if (r.status < 500 && r.status !== 429) throw new Error(`HTTP ${r.status}`);
-    } catch (e) { if (i === tries - 1) throw e; }
+      const err = new Error(`HTTP ${r.status}`);
+      if (r.status < 500 && r.status !== 429) { err.noRetry = true; throw err; }
+      throw err;
+    } catch (e) { if (e.noRetry || i === tries - 1) throw e; }
     await new Promise((s) => setTimeout(s, 2000 * (i + 1)));
+  }
+}
+
+const HF_DS = "lmarena-ai/leaderboard-dataset";
+async function fetchBoardRows(cfg) {
+  // Read the raw Parquet file from the repo first; HF's /parquet/ conversion API
+  // returns HTTP 400 ("server is busier than usual") for hours after dataset updates.
+  try {
+    const buf = await get(`https://huggingface.co/datasets/${HF_DS}/resolve/main/${cfg}/latest-00000-of-00001.parquet`, "buf");
+    return await parquetReadObjects({ file: buf });
+  } catch (primaryErr) {
+    // Fallback 1: list latest*.parquet shards in the repo tree (handles multi-shard or renamed files).
+    try {
+      const entries = await get(`https://huggingface.co/api/datasets/${HF_DS}/tree/main/${cfg}`);
+      const files = entries
+        .filter((e) => e.type === "file" && /\/latest[^/]*\.parquet$/.test(e.path))
+        .sort((a, b) => a.path.localeCompare(b.path));
+      if (files.length) {
+        const rows = [];
+        for (const f of files) {
+          const buf = await get(`https://huggingface.co/datasets/${HF_DS}/resolve/main/${f.path}`, "buf");
+          rows.push(...(await parquetReadObjects({ file: buf })));
+        }
+        return rows;
+      }
+    } catch {}
+    // Fallback 2: HF dataset-viewer converted parquet API.
+    try {
+      const buf = await get(`https://huggingface.co/api/datasets/${HF_DS}/parquet/${cfg}/latest/0.parquet`, "buf");
+      return await parquetReadObjects({ file: buf });
+    } catch {
+      throw primaryErr;
+    }
   }
 }
 
@@ -46,9 +81,9 @@ async function rankings() {
   for (const b of BOARDS) {
     try {
       if (!cache[b.cfg]) {
-        const buf = await get(`https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/parquet/${b.cfg}/latest/0.parquet`, "buf");
+        const rawRows = await fetchBoardRows(b.cfg);
         // Most boards report an Elo-style rating; the agent board reports a win score (0 to 1).
-        cache[b.cfg] = (await parquetReadObjects({ file: buf }))
+        cache[b.cfg] = rawRows
           .map((r) => ({ ...r, rating: r.rating != null ? Number(r.rating) : Number(r.score) * 100, rank: Number(r.rank), vote_count: Number(r.vote_count ?? r.session_count ?? 0) }));
       }
       const rows = cache[b.cfg].filter((r) => r.category === b.cat && (!b.open || !/proprietary/i.test(r.license ?? "")))
