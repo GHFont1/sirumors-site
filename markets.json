@@ -1,0 +1,1616 @@
+{
+ "generatedAt": "2026-12-06T16:51:49.087Z",
+ "source": "Polymarket",
+ "markets": [
+  {
+   "id": "556382",
+   "slug": "which-company-has-best-ai-model-end-of-2026",
+   "title": "Which company has best AI model end of 2026?",
+   "url": "https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/which-company-has-best-ai-model-end-of-september-MmASwbTkwKHi.jpg",
+   "volume": 5722283,
+   "volume24h": 56904,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "Google",
+     "yes": 0.835,
+     "change": -0.01,
+     "volume": 895754.6937389999
+    },
+    {
+     "name": "Anthropic",
+     "yes": 0.125,
+     "change": 0.01,
+     "volume": 885084.7742279998
+    },
+    {
+     "name": "OpenAI",
+     "yes": 0.033,
+     "change": 0.0055,
+     "volume": 465309.871701
+    },
+    {
+     "name": "Meta",
+     "yes": 0.006,
+     "change": -0.0005,
+     "volume": 440857.94331999996
+    },
+    {
+     "name": "xAI",
+     "yes": 0.0045,
+     "change": 0.003,
+     "volume": 406823.26217600005
+    }
+   ],
+   "priority": 0
+  },
+  {
+   "id": "549546",
+   "slug": "next-google-gemini-pro-model-released-byptptpt",
+   "title": "Next Google Gemini Pro Model released by...?",
+   "url": "https://polymarket.com/event/next-google-gemini-pro-model-released-byptptpt",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/gemini-3pt0-released-by-Jgab86ADS9yM.png",
+   "volume": 1684218,
+   "volume24h": 28,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": true,
+   "outcomes": [
+    {
+     "name": "Yes",
+     "yes": 0.02,
+     "change": null,
+     "volume": 16569.187825
+    },
+    {
+     "name": "No",
+     "yes": 0.98,
+     "change": null,
+     "volume": 16569.187825
+    }
+   ],
+   "priority": 2
+  },
+  {
+   "id": "488234",
+   "slug": "next-google-gemini-pro-model-arena-debut",
+   "title": "Next Google Gemini Pro Model: Arena Debut?",
+   "url": "https://polymarket.com/event/next-google-gemini-pro-model-arena-debut",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/gemini-3pt0-released-by-Jgab86ADS9yM.png",
+   "volume": 383445,
+   "volume24h": 260,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "1470+",
+     "yes": 0.019,
+     "change": 0.005,
+     "volume": 15940.840995999997
+    },
+    {
+     "name": "1480+",
+     "yes": 0.017,
+     "change": -0.0005,
+     "volume": 76760.743339
+    },
+    {
+     "name": "1490+",
+     "yes": 0.006,
+     "change": -0.01,
+     "volume": 87118.78674399998
+    },
+    {
+     "name": "1495+",
+     "yes": 0.012,
+     "change": -0.0125,
+     "volume": 65634.53243299999
+    },
+    {
+     "name": "1500+",
+     "yes": 0.022,
+     "change": -0.006,
+     "volume": 74661.63480599999
+    },
+    {
+     "name": "1510+",
+     "yes": 0.006,
+     "change": -0.0015,
+     "volume": 63328.54110500001
+    }
+   ],
+   "priority": 2
+  },
+  {
+   "id": "770183",
+   "slug": "next-google-gemini-pro-model-humanitys-last-exam-debut-20260729192434644",
+   "title": "Next Google Gemini Pro Model: Humanity’s Last Exam Debut?",
+   "url": "https://polymarket.com/event/next-google-gemini-pro-model-humanitys-last-exam-debut-20260729192434644",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/gemini-3pt0-released-by-Jgab86ADS9yM.png",
+   "volume": 134930,
+   "volume24h": 0,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "40%+",
+     "yes": 0.0185,
+     "change": null,
+     "volume": 25126.860633999997
+    },
+    {
+     "name": "45%+",
+     "yes": 0.0265,
+     "change": 0.002,
+     "volume": 24299.066868000005
+    },
+    {
+     "name": "50%+",
+     "yes": 0.0395,
+     "change": null,
+     "volume": 47663.66521400001
+    },
+    {
+     "name": "55%+",
+     "yes": 0.035,
+     "change": 0.001,
+     "volume": 37840.816653999995
+    }
+   ],
+   "priority": 2
+  },
+  {
+   "id": "1071679",
+   "slug": "next-claude-opus-released-byptptpt-20260923144500000",
+   "title": "Next Claude Opus (5.6+) released by...?",
+   "url": "https://polymarket.com/event/next-claude-opus-released-byptptpt-20260923144500000",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/claude-4pt7-released-by-LSHFPBEUsncm.png",
+   "volume": 273575,
+   "volume24h": 22770,
+   "endDate": "2027-02-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "January 8",
+     "yes": 0.715,
+     "change": 0.005,
+     "volume": 2.325578
+    },
+    {
+     "name": "January 15",
+     "yes": 0.845,
+     "change": -0.03,
+     "volume": 18.181816
+    },
+    {
+     "name": "January 31",
+     "yes": 0.967,
+     "change": 0.0155,
+     "volume": 2613.8895199999997
+    },
+    {
+     "name": "December 7",
+     "yes": 0.063,
+     "change": 0.008,
+     "volume": 6151.068236
+    },
+    {
+     "name": "December 8",
+     "yes": 0.095,
+     "change": 0.02,
+     "volume": 1775.37933
+    },
+    {
+     "name": "December 9",
+     "yes": 0.12,
+     "change": 0.005,
+     "volume": 3845.523255
+    },
+    {
+     "name": "December 10",
+     "yes": 0.18,
+     "change": null,
+     "volume": 6843.703122999999
+    },
+    {
+     "name": "December 11",
+     "yes": 0.195,
+     "change": -0.06,
+     "volume": 17917.724598
+    }
+   ],
+   "priority": 4
+  },
+  {
+   "id": "67081",
+   "slug": "openai-announces-it-has-achieved-agi-before-2027",
+   "title": "OpenAI announces it has achieved AGI before 2027?",
+   "url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2027",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/openai-announces-it-has-achieved-agi-in-2025-xKDwO2QRBchw.jpg",
+   "volume": 440946,
+   "volume24h": 763,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": true,
+   "outcomes": [
+    {
+     "name": "Yes",
+     "yes": 0.0365,
+     "change": 0.0035,
+     "volume": 440945.8900230001
+    },
+    {
+     "name": "No",
+     "yes": 0.9635,
+     "change": null,
+     "volume": 440945.8900230001
+    }
+   ],
+   "priority": 6
+  },
+  {
+   "id": "68543",
+   "slug": "openai-ipo-by",
+   "title": "OpenAI IPO by...?",
+   "url": "https://polymarket.com/event/openai-ipo-by",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/openai-ipo-by-qeh3ouQDANVw.jpg",
+   "volume": 3197918,
+   "volume24h": 3804,
+   "endDate": "2027-07-01T03:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.0055,
+     "change": null,
+     "volume": 1142925.549747
+    },
+    {
+     "name": "March 31, 2027",
+     "yes": 0.13,
+     "change": -0.01,
+     "volume": 21781.735945000004
+    },
+    {
+     "name": "June 30, 2027",
+     "yes": 0.355,
+     "change": null,
+     "volume": 37825.939728
+    }
+   ],
+   "priority": 7
+  },
+  {
+   "id": "193337",
+   "slug": "openai-ipo-closing-market-cap-above",
+   "title": "OpenAI IPO closing market cap above ___ ?",
+   "url": "https://polymarket.com/event/openai-ipo-closing-market-cap-above",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/openai-ipo-closing-market-cap-RiLs850YpL5k.png",
+   "volume": 1611623,
+   "volume24h": 1136,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "$800B",
+     "yes": 0.669,
+     "change": -0.0105,
+     "volume": 143349.50722599996
+    },
+    {
+     "name": "$1T",
+     "yes": 0.535,
+     "change": -0.035,
+     "volume": 1072087.6185840003
+    },
+    {
+     "name": "$1.2T",
+     "yes": 0.43,
+     "change": -0.03,
+     "volume": 250908.64690699993
+    },
+    {
+     "name": "$1.4T",
+     "yes": 0.245,
+     "change": 0.01,
+     "volume": 79326.518429
+    },
+    {
+     "name": "$1.6T",
+     "yes": 0.175,
+     "change": 0.01,
+     "volume": 65728.702756
+    },
+    {
+     "name": "$1.8T",
+     "yes": 0.14,
+     "change": null,
+     "volume": 0
+    },
+    {
+     "name": "$2T",
+     "yes": 0.125,
+     "change": 0.01,
+     "volume": 222.10999999999999
+    }
+   ],
+   "priority": 7
+  },
+  {
+   "id": "200252",
+   "slug": "openai-ipo-closing-market-cap-554",
+   "title": "OpenAI IPO Closing Market Cap",
+   "url": "https://polymarket.com/event/openai-ipo-closing-market-cap-554",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/openai-ipo-closing-market-cap-RiLs850YpL5k.png",
+   "volume": 1095384,
+   "volume24h": 5520,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "<500B",
+     "yes": 0.018,
+     "change": 0.0005,
+     "volume": 51213.088439
+    },
+    {
+     "name": "500–750B",
+     "yes": 0.0355,
+     "change": 0.0005,
+     "volume": 44341.66325100002
+    },
+    {
+     "name": "750B–1T",
+     "yes": 0.0565,
+     "change": 0.005,
+     "volume": 231202.30134200002
+    },
+    {
+     "name": "1T–1.25T",
+     "yes": 0.208,
+     "change": 0.012,
+     "volume": 201793.284123
+    },
+    {
+     "name": "1.25T–1.5T",
+     "yes": 0.195,
+     "change": null,
+     "volume": 137831.71814699998
+    },
+    {
+     "name": "1.5T+",
+     "yes": 0.183,
+     "change": -0.0035,
+     "volume": 266007.558286
+    },
+    {
+     "name": "No IPO by December 31, 2027",
+     "yes": 0.3325,
+     "change": 0.0155,
+     "volume": 162994.758554
+    }
+   ],
+   "priority": 7
+  },
+  {
+   "id": "145689",
+   "slug": "perplexity-ipo-closing-market-cap",
+   "title": "Perplexity IPO Closing Market Cap",
+   "url": "https://polymarket.com/event/perplexity-ipo-closing-market-cap",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/perplexity-ipo-closing-market-cap-anTspp_8FLb0.jpg",
+   "volume": 151729,
+   "volume24h": 373,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "<20B",
+     "yes": 0.2965,
+     "change": 0.0035,
+     "volume": 5359.234376999999
+    },
+    {
+     "name": "20B–30B",
+     "yes": 0.098,
+     "change": 0.026,
+     "volume": 8644.402263
+    },
+    {
+     "name": "30B–40B",
+     "yes": 0.0125,
+     "change": 0.0005,
+     "volume": 5381.971649000001
+    },
+    {
+     "name": "40B–50B",
+     "yes": 0.02,
+     "change": 0.0005,
+     "volume": 4766.1631529999995
+    },
+    {
+     "name": "50B–75B",
+     "yes": 0.0225,
+     "change": null,
+     "volume": 7286.353531000001
+    },
+    {
+     "name": "75B–100B",
+     "yes": 0.0215,
+     "change": null,
+     "volume": 4719.360999
+    },
+    {
+     "name": "100B+",
+     "yes": 0.0255,
+     "change": 0.0015,
+     "volume": 5727.990398000001
+    },
+    {
+     "name": "No IPO before 2028",
+     "yes": 0.49,
+     "change": 0.03,
+     "volume": 109843.95115
+    }
+   ],
+   "priority": 7
+  },
+  {
+   "id": "500753",
+   "slug": "will-anthropics-valuation-hit-by-december-31",
+   "title": "Will Anthropic’s valuation hit __ by December 31?",
+   "url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/anthropic-ipo-closing-market-cap-jdfele1g0krx.png",
+   "volume": 11064926,
+   "volume24h": 27576,
+   "endDate": "2027-01-05T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "↓$600B",
+     "yes": 0.024,
+     "change": -0.001,
+     "volume": 132524.517108
+    },
+    {
+     "name": "↓$700B",
+     "yes": 0.0355,
+     "change": 0.011,
+     "volume": 169017.149371
+    },
+    {
+     "name": "↓$800B",
+     "yes": 0.0505,
+     "change": null,
+     "volume": 424934.018664
+    },
+    {
+     "name": "↑$1.75T",
+     "yes": 0.845,
+     "change": 0.065,
+     "volume": 2042129.7717440003
+    },
+    {
+     "name": "↑$2.0T",
+     "yes": 0.45,
+     "change": 0.04,
+     "volume": 1569054.8054189996
+    },
+    {
+     "name": "↑$2.25T",
+     "yes": 0.2295,
+     "change": 0.0885,
+     "volume": 187846.63007799996
+    },
+    {
+     "name": "↑$2.5T",
+     "yes": 0.0985,
+     "change": 0.0325,
+     "volume": 756172.11234
+    },
+    {
+     "name": "↑$3.0T",
+     "yes": 0.017,
+     "change": -0.0025,
+     "volume": 2074838.6458659999
+    }
+   ],
+   "priority": 8
+  },
+  {
+   "id": "500775",
+   "slug": "will-openais-valuation-hit-by-december-31",
+   "title": "Will OpenAI's valuation hit __ by December 31?",
+   "url": "https://polymarket.com/event/will-openais-valuation-hit-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-openai-release-a-new-frontier-model-by-december-13-sPNirq9Ogx-3.png",
+   "volume": 1421507,
+   "volume24h": 1671,
+   "endDate": "2027-01-05T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "↓$500B",
+     "yes": 0.021,
+     "change": null,
+     "volume": 65578.33179
+    },
+    {
+     "name": "↓$600B",
+     "yes": 0.025,
+     "change": null,
+     "volume": 62973.50535800001
+    },
+    {
+     "name": "↓$700B",
+     "yes": 0.0455,
+     "change": -0.006,
+     "volume": 66407.47915
+    },
+    {
+     "name": "↓$750B",
+     "yes": 0.1025,
+     "change": 0.0095,
+     "volume": 149928.99737799997
+    },
+    {
+     "name": "↓$800B",
+     "yes": 0.085,
+     "change": -0.025,
+     "volume": 126978.083532
+    },
+    {
+     "name": "↑$1.3T",
+     "yes": 0.175,
+     "change": -0.01,
+     "volume": 4383.263265
+    },
+    {
+     "name": "↑$1.35T",
+     "yes": 0.075,
+     "change": null,
+     "volume": 3143.7627119999997
+    },
+    {
+     "name": "↑$1.4T",
+     "yes": 0.03,
+     "change": 0.0075,
+     "volume": 4967.993052000001
+    }
+   ],
+   "priority": 8
+  },
+  {
+   "id": "500808",
+   "slug": "will-databricks-valuation-hit-by-december-31",
+   "title": "Will Databricks' valuation hit __ by December 31?",
+   "url": "https://polymarket.com/event/will-databricks-valuation-hit-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-databricks-valuation-hit-by-june-30-628IVTLWm_Aj.png",
+   "volume": 175235,
+   "volume24h": 507,
+   "endDate": "2027-01-05T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "↓$125B",
+     "yes": 0.0205,
+     "change": -0.002,
+     "volume": 16053.390468000001
+    },
+    {
+     "name": "↓$130B",
+     "yes": 0.024,
+     "change": 0.0005,
+     "volume": 8374.478949
+    },
+    {
+     "name": "↓$135B",
+     "yes": 0.0195,
+     "change": 0.0005,
+     "volume": 14069.074105
+    },
+    {
+     "name": "↓$140B",
+     "yes": 0.0215,
+     "change": 0.0005,
+     "volume": 12932.761745
+    },
+    {
+     "name": "↑$200B",
+     "yes": 0.625,
+     "change": 0.115,
+     "volume": 15664.372429000001
+    },
+    {
+     "name": "↑$215B",
+     "yes": 0.445,
+     "change": 0.035,
+     "volume": 1602.3574429999999
+    },
+    {
+     "name": "↑$225B",
+     "yes": 0.14,
+     "change": -0.025,
+     "volume": 15016.293877
+    },
+    {
+     "name": "↑$250B",
+     "yes": 0.0425,
+     "change": 0.0005,
+     "volume": 22117.725330999998
+    }
+   ],
+   "priority": 8
+  },
+  {
+   "id": "502667",
+   "slug": "anthropic-vs-openai-higher-valuation-on-december-31",
+   "title": "Anthropic vs OpenAI - higher valuation on December 31?",
+   "url": "https://polymarket.com/event/anthropic-vs-openai-higher-valuation-on-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/anthropic-vs-openai-larger-valuation-on-june-30-oZABetS_3M1U.jpg",
+   "volume": 155374,
+   "volume24h": 7309,
+   "endDate": "2027-01-05T04:59:00Z",
+   "binary": true,
+   "outcomes": [
+    {
+     "name": "Anthropic",
+     "yes": 0.94,
+     "change": 0.005,
+     "volume": 155373.873579
+    },
+    {
+     "name": "OpenAI",
+     "yes": 0.06,
+     "change": null,
+     "volume": 155373.873579
+    }
+   ],
+   "priority": 8
+  },
+  {
+   "id": "336534",
+   "slug": "will-any-ai-model-reach-coding-arena-score-by-december-31",
+   "title": "Will any AI model reach ___ Coding Arena Score by December 31?",
+   "url": "https://polymarket.com/event/will-any-ai-model-reach-coding-arena-score-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/which-company-has-the-best-coding-ai-model-end-of-april-K6BTi-oBO1z1.jpg",
+   "volume": 288249,
+   "volume24h": 66,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "1580",
+     "yes": 0.285,
+     "change": 0.01,
+     "volume": 95517.772042
+    },
+    {
+     "name": "1600",
+     "yes": 0.0995,
+     "change": -0.0015,
+     "volume": 56448.889495
+    }
+   ],
+   "priority": 9
+  },
+  {
+   "id": "138745",
+   "slug": "chatbot-arena-how-high-will-ai-score-by-december-31",
+   "title": "Will any AI model reach ___ Overall Arena Score by December 31?",
+   "url": "https://polymarket.com/event/chatbot-arena-how-high-will-ai-score-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/which-company-has-best-ai-model-end-of-september-MmASwbTkwKHi.jpg",
+   "volume": 240545,
+   "volume24h": 0,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "↑ 1550",
+     "yes": 0.215,
+     "change": 0.015,
+     "volume": 56882.090049000006
+    },
+    {
+     "name": "↑ 1600",
+     "yes": 0.022,
+     "change": 0.001,
+     "volume": 27695.905065999996
+    },
+    {
+     "name": "↑ 1650",
+     "yes": 0.021,
+     "change": -0.0005,
+     "volume": 9930.202007
+    },
+    {
+     "name": "↑ 1700",
+     "yes": 0.0175,
+     "change": -0.0025,
+     "volume": 9587.930644
+    }
+   ],
+   "priority": 9
+  },
+  {
+   "id": "336508",
+   "slug": "will-any-ai-model-reach-math-arena-score-by-december-31",
+   "title": "Will any AI model reach ___ Math Arena Score by December 31?",
+   "url": "https://polymarket.com/event/will-any-ai-model-reach-math-arena-score-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/math-d67c0ea7f4.png",
+   "volume": 167545,
+   "volume24h": 1,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "1575",
+     "yes": 0.1,
+     "change": null,
+     "volume": 79939.63761799998
+    },
+    {
+     "name": "1600",
+     "yes": 0.043,
+     "change": -0.0165,
+     "volume": 19000.591593000005
+    }
+   ],
+   "priority": 9
+  },
+  {
+   "id": "428400",
+   "slug": "which-companies-will-have-a-1-ai-model-by-december-31",
+   "title": "Which companies will have a #1 AI model by December 31?",
+   "url": "https://polymarket.com/event/which-companies-will-have-a-1-ai-model-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/which-companies-will-have-a-1-ai-model-this-year--UQI9JDBhaSv.jpg",
+   "volume": 312558,
+   "volume24h": 314,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "Anthropic",
+     "yes": 0.185,
+     "change": 0.035,
+     "volume": 20579.150894
+    },
+    {
+     "name": "Meta",
+     "yes": 0.0355,
+     "change": 0.0005,
+     "volume": 36362.97115899999
+    },
+    {
+     "name": "OpenAI",
+     "yes": 0.0325,
+     "change": 0.002,
+     "volume": 56356.149796000005
+    },
+    {
+     "name": "xAI",
+     "yes": 0.019,
+     "change": -0.0025,
+     "volume": 23039.671402999997
+    },
+    {
+     "name": "Microsoft",
+     "yes": 0.019,
+     "change": null,
+     "volume": 6116.294763
+    },
+    {
+     "name": "DeepSeek",
+     "yes": 0.018,
+     "change": -0.0005,
+     "volume": 31723.193231000005
+    },
+    {
+     "name": "Z.ai",
+     "yes": 0.016,
+     "change": null,
+     "volume": 8695.867046000001
+    },
+    {
+     "name": "Alibaba",
+     "yes": 0.0155,
+     "change": null,
+     "volume": 7455.029833
+    }
+   ],
+   "priority": 10
+  },
+  {
+   "id": "333737",
+   "slug": "will-a-chinese-company-have-the-best-ai-model-by-december-31",
+   "title": "Will a Chinese company have a top ___ AI model by December 31?",
+   "url": "https://polymarket.com/event/will-a-chinese-company-have-the-best-ai-model-by-december-31",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/best-chinese-ai-company-end-of-april-a_9taJMfZn2f.jpg",
+   "volume": 349919,
+   "volume24h": 0,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "#1",
+     "yes": 0.0305,
+     "change": -0.001,
+     "volume": 142808.65541900005
+    },
+    {
+     "name": "#3",
+     "yes": 0.0615,
+     "change": 0.001,
+     "volume": 107819.81414499998
+    }
+   ],
+   "priority": 11
+  },
+  {
+   "id": "663848",
+   "slug": "us-government-removes-public-access-to-a-major-chinese-ai-model-in-2026-20260703203328223",
+   "title": "US Government removes public access to a major Chinese AI model in 2026?",
+   "url": "https://polymarket.com/event/us-government-removes-public-access-to-a-major-chinese-ai-model-in-2026-20260703203328223",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/us-government-bans-another-chinese-ai-model-in-2026-20260702231024525-5km1oNHX48Mm.jpg",
+   "volume": 132974,
+   "volume24h": 5,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": true,
+   "outcomes": [
+    {
+     "name": "Yes",
+     "yes": 0.0195,
+     "change": -0.0255,
+     "volume": 132974.22315099998
+    },
+    {
+     "name": "No",
+     "yes": 0.9805,
+     "change": null,
+     "volume": 132974.22315099998
+    }
+   ],
+   "priority": 11
+  },
+  {
+   "id": "740925",
+   "slug": "highest-score-on-humanitys-last-exam-in-2026-20260723190142922",
+   "title": "Highest score on Humanity’s Last Exam in 2026?",
+   "url": "https://polymarket.com/event/highest-score-on-humanitys-last-exam-in-2026-20260723190142922",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/highest-score-on-humanitys-last-exam-in-2026-20260723190142922-6_oo02aSr7m0.png",
+   "volume": 202823,
+   "volume24h": 512,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "70%+",
+     "yes": 0.215,
+     "change": null,
+     "volume": 32628.426491
+    },
+    {
+     "name": "75%+",
+     "yes": 0.028,
+     "change": -0.011,
+     "volume": 10464.778207
+    },
+    {
+     "name": "80%+",
+     "yes": 0.017,
+     "change": -0.003,
+     "volume": 8155.5531310000015
+    },
+    {
+     "name": "90%+",
+     "yes": 0.0175,
+     "change": -0.0025,
+     "volume": 5296.573735
+    }
+   ],
+   "priority": 12
+  },
+  {
+   "id": "740933",
+   "slug": "highest-claude-score-on-humanitys-last-exam-in-2026-20260723190836285",
+   "title": "Highest Claude score on Humanity’s Last Exam in 2026?",
+   "url": "https://polymarket.com/event/highest-claude-score-on-humanitys-last-exam-in-2026-20260723190836285",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/claude-4pt7-released-by-LSHFPBEUsncm.png",
+   "volume": 202671,
+   "volume24h": 273,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "70%+",
+     "yes": 0.2,
+     "change": 0.045,
+     "volume": 17131.754645999998
+    },
+    {
+     "name": "75%+",
+     "yes": 0.0315,
+     "change": 0.0005,
+     "volume": 7103.017723000002
+    }
+   ],
+   "priority": 12
+  },
+  {
+   "id": "740935",
+   "slug": "highest-grok-score-on-humanitys-last-exam-in-2026-20260723191502948",
+   "title": "Highest Grok score on Humanity’s Last Exam in 2026?",
+   "url": "https://polymarket.com/event/highest-grok-score-on-humanitys-last-exam-in-2026-20260723191502948",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-spacexai-have-the-best-text-to-image-ai-at-the-end-of-july-2026-20260715013-sDKidBNrmQqb.png",
+   "volume": 184138,
+   "volume24h": 48,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "42%+",
+     "yes": 0.56,
+     "change": -0.03,
+     "volume": 3183.77593
+    },
+    {
+     "name": "45%+",
+     "yes": 0.3465,
+     "change": 0.0005,
+     "volume": 69435.380748
+    },
+    {
+     "name": "50%+",
+     "yes": 0.24,
+     "change": -0.005,
+     "volume": 43980.43268500001
+    },
+    {
+     "name": "55%+",
+     "yes": 0.155,
+     "change": -0.005,
+     "volume": 39189.118988999995
+    },
+    {
+     "name": "60%+",
+     "yes": 0.0355,
+     "change": null,
+     "volume": 23916.143333999997
+    },
+    {
+     "name": "65%+",
+     "yes": 0.0415,
+     "change": -0.0065,
+     "volume": 4433.203171
+    }
+   ],
+   "priority": 12
+  },
+  {
+   "id": "740958",
+   "slug": "highest-openai-score-on-humanitys-last-exam-in-2026-20260723225144062",
+   "title": "Highest OpenAI score on Humanity’s Last Exam in 2026?",
+   "url": "https://polymarket.com/event/highest-openai-score-on-humanitys-last-exam-in-2026-20260723225144062",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-openai-have-the-top-ai-model-on-february-28-3eaAmSON076D.jpg",
+   "volume": 165785,
+   "volume24h": 388,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "55%+",
+     "yes": 0.385,
+     "change": -0.015,
+     "volume": 47357.29409299999
+    },
+    {
+     "name": "60%+",
+     "yes": 0.32,
+     "change": -0.02,
+     "volume": 60765.72677700001
+    },
+    {
+     "name": "65%+",
+     "yes": 0.096,
+     "change": -0.013,
+     "volume": 31627.638531
+    },
+    {
+     "name": "70%+",
+     "yes": 0.0885,
+     "change": 0.0005,
+     "volume": 8704.991874
+    }
+   ],
+   "priority": 12
+  },
+  {
+   "id": "740959",
+   "slug": "highest-google-gemini-score-on-humanitys-last-exam-in-2026-20260723192605545",
+   "title": "Highest Google Gemini score on Humanity’s Last Exam in 2026?",
+   "url": "https://polymarket.com/event/highest-google-gemini-score-on-humanitys-last-exam-in-2026-20260723192605545",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/highest-google-gemini-score-on-humanitys-last-exam-in-2026-20260723192605545-7qI-YePoAVwb.png",
+   "volume": 150940,
+   "volume24h": 204,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "60%+",
+     "yes": 0.75,
+     "change": 0.085,
+     "volume": 29298.00518
+    },
+    {
+     "name": "65%+",
+     "yes": 0.28,
+     "change": 0.04,
+     "volume": 16107.100900000001
+    },
+    {
+     "name": "70%+",
+     "yes": 0.1335,
+     "change": 0.0055,
+     "volume": 5760.9204850000015
+    }
+   ],
+   "priority": 12
+  },
+  {
+   "id": "740934",
+   "slug": "highest-kimi-score-on-humanitys-last-exam-in-2026-20260723191206820",
+   "title": "Highest Kimi score on Humanity’s Last Exam in 2026?",
+   "url": "https://polymarket.com/event/highest-kimi-score-on-humanitys-last-exam-in-2026-20260723191206820",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/kimi-k3-released-by-1F1VsyMXhK4q.jpg",
+   "volume": 143450,
+   "volume24h": 56,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "50%+",
+     "yes": 0.1045,
+     "change": 0.003,
+     "volume": 52979.59662900001
+    },
+    {
+     "name": "55%+",
+     "yes": 0.043,
+     "change": 0.0015,
+     "volume": 19414.50569
+    },
+    {
+     "name": "60%+",
+     "yes": 0.023,
+     "change": -0.0005,
+     "volume": 15369.251694999999
+    },
+    {
+     "name": "65%+",
+     "yes": 0.021,
+     "change": -0.001,
+     "volume": 7021.019272
+    }
+   ],
+   "priority": 12
+  },
+  {
+   "id": "995361",
+   "slug": "which-millennium-prize-problem-will-ai-solve-next",
+   "title": "Next Millennium Prize Problem an AI lab announces solved?",
+   "url": "https://polymarket.com/event/which-millennium-prize-problem-will-ai-solve-next",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-a-millennium-prize-problem-be-solved-before-the-end-of-2025-o952nXYzhLWZ.jpg",
+   "volume": 1480995,
+   "volume24h": 3416,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "Birch and Swinnerton-Dyer",
+     "yes": 0.1255,
+     "change": -0.014,
+     "volume": 133634.740828
+    },
+    {
+     "name": "Hodge Conjecture",
+     "yes": 0.123,
+     "change": 0.007,
+     "volume": 204455.603092
+    },
+    {
+     "name": "P versus NP",
+     "yes": 0.136,
+     "change": 0.0265,
+     "volume": 188212.32832799997
+    },
+    {
+     "name": "Riemann Hypothesis",
+     "yes": 0.283,
+     "change": -0.0305,
+     "volume": 485700.70448799996
+    },
+    {
+     "name": "Yang-Mills",
+     "yes": 0.1245,
+     "change": -0.0145,
+     "volume": 144742.53410900003
+    },
+    {
+     "name": "No solution by Dec 31, 2027",
+     "yes": 0.1085,
+     "change": 0.01,
+     "volume": 324249.42682699993
+    }
+   ],
+   "priority": 13
+  },
+  {
+   "id": "994461",
+   "slug": "openai-announces-another-millennium-prize-solution-by",
+   "title": "OpenAI announces another Millennium Prize solution by...?",
+   "url": "https://polymarket.com/event/openai-announces-another-millennium-prize-solution-by",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/openai-announces-it-has-achieved-agi-in-2025-xKDwO2QRBchw.jpg",
+   "volume": 1404643,
+   "volume24h": 7148,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.0765,
+     "change": -0.057,
+     "volume": 608213.126367
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.535,
+     "change": -0.12,
+     "volume": 573209.971953
+    }
+   ],
+   "priority": 13
+  },
+  {
+   "id": "990236",
+   "slug": "ai-lab-announces-another-millennium-prize-solution-by",
+   "title": "AI lab announces another Millennium Prize solution by...?",
+   "url": "https://polymarket.com/event/ai-lab-announces-another-millennium-prize-solution-by",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-a-millennium-prize-problem-be-solved-before-the-end-of-2025-o952nXYzhLWZ.jpg",
+   "volume": 983896,
+   "volume24h": 1723,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.3825,
+     "change": -0.0715,
+     "volume": 577599.9677719999
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.888,
+     "change": 0.0045,
+     "volume": 259974.667503
+    }
+   ],
+   "priority": 13
+  },
+  {
+   "id": "994477",
+   "slug": "anthropic-announces-a-millennium-prize-solution-byptptpt",
+   "title": "Anthropic announces a Millennium Prize solution by...?",
+   "url": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/anthropic-acquired-in-2025-kX0mpsBdqxEL.png",
+   "volume": 253168,
+   "volume24h": 285,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.2475,
+     "change": 0.001,
+     "volume": 158351.41525600004
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.74,
+     "change": 0.0235,
+     "volume": 43086.918965
+    }
+   ],
+   "priority": 13
+  },
+  {
+   "id": "638395",
+   "slug": "how-many-cities-will-waymo-operate-in-by-december-31-20260626203648850",
+   "title": "How many cities will Waymo operate in by December 31?",
+   "url": "https://polymarket.com/event/how-many-cities-will-waymo-operate-in-by-december-31-20260626203648850",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/how-many-cities-will-waymo-operate-in-by-june-30-2026-uXeDeOD9WFTz.jpg",
+   "volume": 255814,
+   "volume24h": 346,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "<12",
+     "yes": 0.0525,
+     "change": -0.0065,
+     "volume": 45948.38358300001
+    },
+    {
+     "name": "12-15",
+     "yes": 0.862,
+     "change": -0.0025,
+     "volume": 81695.96261900001
+    },
+    {
+     "name": "16-19",
+     "yes": 0.04,
+     "change": 0.001,
+     "volume": 59042.673624999996
+    },
+    {
+     "name": "20-23",
+     "yes": 0.03,
+     "change": null,
+     "volume": 26730.277669
+    }
+   ],
+   "priority": 14
+  },
+  {
+   "id": "1103960",
+   "slug": "indiana-enacts-data-center-moratorium-by-20260929",
+   "title": "Indiana enacts data center moratorium by...?",
+   "url": "https://polymarket.com/event/indiana-enacts-data-center-moratorium-by-20260929",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/indiana-enacts-data-center-moratorium-by-20260929-Cbje5a8Zy63I.jpg",
+   "volume": 6433630,
+   "volume24h": 428,
+   "endDate": "2029-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.017,
+     "change": 0.0015,
+     "volume": 273154.285416
+    },
+    {
+     "name": "June 30, 2027",
+     "yes": 0.1,
+     "change": null,
+     "volume": 420096.94616799994
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.29,
+     "change": 0.08,
+     "volume": 5077702.696400001
+    },
+    {
+     "name": "December 31, 2028",
+     "yes": 0.315,
+     "change": null,
+     "volume": 662676.458359
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "85299",
+   "slug": "ai-bubble-burst-by",
+   "title": "AI bubble burst by...?",
+   "url": "https://polymarket.com/event/ai-bubble-burst-by",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/ai-industry-downturn-by-fFNK9rGi-70Y.jpg",
+   "volume": 4878806,
+   "volume24h": 17453,
+   "endDate": "2027-07-01T03:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.182,
+     "change": -0.111,
+     "volume": 3925090.9888400016
+    },
+    {
+     "name": "June 30, 2027",
+     "yes": 0.48,
+     "change": -0.005,
+     "volume": 365719.82457700005
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "1448088",
+   "slug": "jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+   "title": "Jensen Huang out as NVIDIA CEO again by...?",
+   "url": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-jensen-huang-be-richest-person-on-december-31-iU8eWlv0KU_b.jpg",
+   "volume": 4118460,
+   "volume24h": 243399,
+   "endDate": "2028-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.114,
+     "change": -0.028,
+     "volume": 2391334.688919
+    },
+    {
+     "name": "March 31, 2027",
+     "yes": 0.335,
+     "change": 0.015,
+     "volume": 960751.694612
+    },
+    {
+     "name": "June 30, 2027",
+     "yes": 0.425,
+     "change": -0.02,
+     "volume": 52428.896299
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.49,
+     "change": -0.045,
+     "volume": 713944.7669860001
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "1040303",
+   "slug": "anthropic-announces-bankruptcy-by",
+   "title": "Anthropic announces bankruptcy by...?",
+   "url": "https://polymarket.com/event/anthropic-announces-bankruptcy-by",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-anthropic-announce-bankruptcy-before-2027-kuqe-I60SJVbXGoPg.png",
+   "volume": 3988411,
+   "volume24h": 39840,
+   "endDate": "2030-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2027",
+     "yes": 0.075,
+     "change": -0.02,
+     "volume": 3121494.972395
+    },
+    {
+     "name": "December 31, 2028",
+     "yes": 0.175,
+     "change": 0.02,
+     "volume": 438551.92976100004
+    },
+    {
+     "name": "December 31, 2029",
+     "yes": 0.205,
+     "change": null,
+     "volume": 428364.19322099996
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "995363",
+   "slug": "which-math-problems-will-ai-solve-in-2026",
+   "title": "Which math problems will AI labs announce solving in 2026?",
+   "url": "https://polymarket.com/event/which-math-problems-will-ai-solve-in-2026",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/ai-wins-math-olympiad-in-2025-4DTQg_awNAxY.jpg",
+   "volume": 2533527,
+   "volume24h": 116968,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "Riemann Hypothesis",
+     "yes": 0.315,
+     "change": -0.06,
+     "volume": 1318134.8746429996
+    },
+    {
+     "name": "Ramsey Number R(5,5)",
+     "yes": 0.067,
+     "change": 0.031,
+     "volume": 22288.558583000005
+    },
+    {
+     "name": "Birch and Swinnerton-Dyer",
+     "yes": 0.065,
+     "change": -0.02,
+     "volume": 42702.637145999994
+    },
+    {
+     "name": "Hodge Conjecture",
+     "yes": 0.062,
+     "change": 0.0025,
+     "volume": 58521.02742099999
+    },
+    {
+     "name": "Strong Goldbach Conjecture",
+     "yes": 0.0595,
+     "change": 0.003,
+     "volume": 25810.632273000003
+    },
+    {
+     "name": "Beal's Conjecture",
+     "yes": 0.054,
+     "change": 0.004,
+     "volume": 16213.601727
+    },
+    {
+     "name": "P versus NP",
+     "yes": 0.0495,
+     "change": -0.008,
+     "volume": 873823.4370500001
+    },
+    {
+     "name": "Twin Prime Conjecture",
+     "yes": 0.048,
+     "change": 0.0015,
+     "volume": 28062.55825499999
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "994486",
+   "slug": "how-many-more-millennium-prize-problems-will-ai-solve-in-2026",
+   "title": "How many Millennium solutions will AI labs announce in 2026?",
+   "url": "https://polymarket.com/event/how-many-more-millennium-prize-problems-will-ai-solve-in-2026",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/will-a-millennium-prize-problem-be-solved-before-the-end-of-2025-o952nXYzhLWZ.jpg",
+   "volume": 1422163,
+   "volume24h": 8891,
+   "endDate": "2027-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "0",
+     "yes": 0.608,
+     "change": 0.072,
+     "volume": 583568.2140599999
+    },
+    {
+     "name": "1",
+     "yes": 0.31,
+     "change": -0.075,
+     "volume": 194406.95348
+    },
+    {
+     "name": "2",
+     "yes": 0.0535,
+     "change": -0.0095,
+     "volume": 235182.913512
+    },
+    {
+     "name": "3",
+     "yes": 0.0245,
+     "change": 0.0005,
+     "volume": 185015.93395699994
+    },
+    {
+     "name": "4",
+     "yes": 0.0045,
+     "change": null,
+     "volume": 120334.944899
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "1103971",
+   "slug": "louisiana-enacts-data-center-moratorium-by-20260929",
+   "title": "Louisiana enacts data center moratorium by...?",
+   "url": "https://polymarket.com/event/louisiana-enacts-data-center-moratorium-by-20260929",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/louisiana-enacts-data-center-moratorium-by-20260929-fu6bYPWESGGm.jpg",
+   "volume": 929960,
+   "volume24h": 485,
+   "endDate": "2029-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.0145,
+     "change": -0.001,
+     "volume": 175126.937119
+    },
+    {
+     "name": "June 30, 2027",
+     "yes": 0.11,
+     "change": null,
+     "volume": 111532.792907
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.095,
+     "change": null,
+     "volume": 421871.871482
+    },
+    {
+     "name": "December 31, 2028",
+     "yes": 0.335,
+     "change": 0.005,
+     "volume": 221428.10218
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "1103970",
+   "slug": "missouri-enacts-data-center-moratorium-by-20260929",
+   "title": "Missouri enacts data center moratorium by...?",
+   "url": "https://polymarket.com/event/missouri-enacts-data-center-moratorium-by-20260929",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/missouri-enacts-data-center-moratorium-by-20260929-vYUdbIsyX1Ug.jpg",
+   "volume": 926371,
+   "volume24h": 2335,
+   "endDate": "2029-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.0085,
+     "change": -0.0055,
+     "volume": 304484.61762200005
+    },
+    {
+     "name": "June 30, 2027",
+     "yes": 0.14,
+     "change": 0.01,
+     "volume": 105640.693629
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.15,
+     "change": null,
+     "volume": 280035.4696119999
+    },
+    {
+     "name": "December 31, 2028",
+     "yes": 0.3,
+     "change": null,
+     "volume": 236210.41266
+    }
+   ],
+   "priority": 99
+  },
+  {
+   "id": "1103961",
+   "slug": "oklahoma-enacts-data-center-moratorium-by-20260929",
+   "title": "Oklahoma enacts data center moratorium by...?",
+   "url": "https://polymarket.com/event/oklahoma-enacts-data-center-moratorium-by-20260929",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/oklahoma-enacts-data-center-moratorium-by-20260929-sT0M5CXFYZ6w.jpg",
+   "volume": 874976,
+   "volume24h": 1597,
+   "endDate": "2029-01-01T04:59:00Z",
+   "binary": false,
+   "outcomes": [
+    {
+     "name": "December 31, 2026",
+     "yes": 0.0075,
+     "change": -0.0005,
+     "volume": 134065.93831099998
+    },
+    {
+     "name": "June 30, 2027",
+     "yes": 0.2,
+     "change": 0.065,
+     "volume": 276681.172004
+    },
+    {
+     "name": "December 31, 2027",
+     "yes": 0.2,
+     "change": 0.02,
+     "volume": 337771.75713199994
+    },
+    {
+     "name": "December 31, 2028",
+     "yes": 0.545,
+     "change": 0.17,
+     "volume": 126457.561866
+    }
+   ],
+   "priority": 99
+  }
+ ]
+}
