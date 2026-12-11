@@ -20,7 +20,7 @@ const store = { ...(prev.tweets ?? {}) };
 const seen = new Set(prev.accounts ?? []);
 let fetched = 0;
 // A few accounts at a time; a new account's first run reaches further back.
-const queue = [...ACCOUNTS];
+const queue = process.argv.includes("--cached-only") ? [] : [...ACCOUNTS];
 await Promise.all(Array.from({ length: 3 }, async () => {
   for (let a = queue.shift(); a; a = queue.shift()) {
     try {
@@ -32,7 +32,16 @@ await Promise.all(Array.from({ length: 3 }, async () => {
     } catch (e) { log(`${a.handle} failed: ${e.message}`); }
   }
 }));
-if (!fetched) { log("no tweets fetched, keeping previous file"); process.exit(prev.fetchedAt ? 0 : 1); }
+if (!fetched) {
+  // Reapply corrections to known posts without claiming we refreshed the feed.
+  if (!prev.fetchedAt || !Object.keys(store).length) process.exit(1);
+  const revised = events(Object.values(store));
+  const ids = new Set(revised.map(r => r.id));
+  if (!revised.length || prev.events.some(r => !ids.has(r.id))) throw new Error("Cached replay would drop reset records");
+  writeFileSync(FILE, JSON.stringify({ ...prev, events: revised }, null, 1));
+  log("Reclassified cached posts, preserving fetch time", prev.fetchedAt);
+  process.exit(0);
+}
 // Older Codex resets: codex-resets.com keeps a hand-checked list of Tibo's reset posts.
 // We use it only as an index: each post is read from X itself and stored as Tibo's.
 try {
