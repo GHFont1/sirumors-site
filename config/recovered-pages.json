@@ -1,0 +1,3125 @@
+{
+ "pages": [
+  {
+   "id": "g-anthropics-claude-code-v2.1.300",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2.1.300"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-14T18:24:25Z",
+   "headline": "Claude Code v2.1.300",
+   "body": [
+    "Claude Code published stable release v2.1.300 on 2026-10-14."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "g-anthropics-claude-code-v2.1.302",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2.1.302"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-16T20:53:06Z",
+   "headline": "Claude Code v2.1.302",
+   "body": [
+    "Claude Code published stable release v2.1.302 on 2026-10-16."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "g-anthropics-claude-code-v2.1.303",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2.1.303"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-18T22:26:54Z",
+   "headline": "Claude Code v2.1.303",
+   "body": [
+    "Claude Code published stable release v2.1.303 on 2026-10-18."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "g-anthropics-claude-code-v2.1.304",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2.1.304"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-19T21:34:39Z",
+   "headline": "Claude Code v2.1.304",
+   "body": [
+    "Claude Code published stable release v2.1.304 on 2026-10-19."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "g-anthropics-claude-code-v2.1.306",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2.1.306"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-21T03:16:31Z",
+   "headline": "Claude Code v2.1.306",
+   "body": [
+    "Claude Code published stable release v2.1.306 on 2026-10-21."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "g-anthropics-claude-code-v2.1.310",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2.1.310"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-23T23:39:00Z",
+   "headline": "Claude Code v2.1.310",
+   "body": [
+    "Claude Code published stable release v2.1.310 on 2026-10-23."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "g-google-gemini-gemini-cli-v0.63.0",
+   "companies": [
+    "google"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v0.63.0"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-06T20:38:49Z",
+   "headline": "Gemini CLI v0.63.0",
+   "body": [
+    "Gemini CLI published stable release v0.63.0 on 2026-10-06."
+   ],
+   "company": "google"
+  },
+  {
+   "id": "g-google-gemini-gemini-cli-v0.64.0",
+   "companies": [
+    "google"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v0.64.0"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-13T20:44:46Z",
+   "headline": "Gemini CLI v0.64.0",
+   "body": [
+    "Gemini CLI published stable release v0.64.0 on 2026-10-13."
+   ],
+   "company": "google"
+  },
+  {
+   "id": "g-google-gemini-gemini-cli-v0.65.0",
+   "companies": [
+    "google"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v0.65.0"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-20T21:17:57Z",
+   "headline": "Gemini CLI v0.65.0",
+   "body": [
+    "Gemini CLI published stable release v0.65.0 on 2026-10-20."
+   ],
+   "company": "google"
+  },
+  {
+   "id": "g-openai-codex-rust-v0.164.0",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "rust-v0.164.0"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-23T04:48:10Z",
+   "headline": "Codex CLI v0.164.0",
+   "body": [
+    "Codex CLI published stable release rust-v0.164.0 on 2026-10-23."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "g-openclaw-openclaw-v2026.10.3",
+   "companies": [
+    "openclaw"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2026.10.3"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-13T13:49:25Z",
+   "headline": "OpenClaw v2026.10.3",
+   "body": [
+    "OpenClaw published stable release v2026.10.3 on 2026-10-13."
+   ],
+   "company": "openclaw"
+  },
+  {
+   "id": "g-openclaw-openclaw-v2026.8.33",
+   "companies": [
+    "openclaw"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2026.8.33"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-09-29T03:12:00Z",
+   "headline": "OpenClaw v2026.8.33",
+   "body": [
+    "OpenClaw published stable release v2026.8.33 on 2026-09-29."
+   ],
+   "company": "openclaw"
+  },
+  {
+   "id": "g-openclaw-openclaw-v2026.9.9",
+   "companies": [
+    "openclaw"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Version",
+     "v2026.9.9"
+    ],
+    [
+     "Channel",
+     "Stable"
+    ]
+   ],
+   "outlets": [
+    "GitHub"
+   ],
+   "ours": true,
+   "kind": "update",
+   "badge": "Release archive",
+   "date": "2026-10-08T10:23:23Z",
+   "headline": "OpenClaw v2026.9.9",
+   "body": [
+    "OpenClaw published stable release v2026.9.9 on 2026-10-08."
+   ],
+   "company": "openclaw"
+  },
+  {
+   "id": "s-021b97192808",
+   "companies": [
+    "elevenlabs"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "ElevenLabs on X"
+    ]
+   ],
+   "outlets": [
+    "ElevenLabs on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T14:25:30.000Z",
+   "headline": "ElevenLabs launches Eleven Realtime voice models with Mini and Max versions",
+   "dek": "ElevenLabs introduced two voice models, with Max targeting complex tasks and Mini designed for lower-cost conversations.",
+   "body": [
+    "ElevenLabs introduced Eleven Realtime on October 20, offering two speech-to-speech models for voice agents. The company positions v1 Mini for everyday conversations and v1 Max for tasks requiring more complex reasoning.",
+    "ElevenLabs said Max began responding after an average of 0.57 seconds and scored 98.8% on Big Bench Audio, a test containing 1,000 spoken reasoning questions. Mini recorded 0.62 seconds and 75.9%, respectively. The company attributed those results to independent testing.",
+    "The launch combines components that developers otherwise configure separately, including speech recognition, conversation timing and voice generation. Mini targets assistants, tutoring and interactive characters, while Max is intended for support calls and workflows involving several steps.",
+    "The models are available through ElevenAgents and the company's Realtime API. ElevenLabs says its API supports existing OpenAI Realtime integrations by changing the destination endpoint and selected model. Both versions support over 90 languages."
+   ],
+   "company": "elevenlabs"
+  },
+  {
+   "id": "s-04c5bc6270bc",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-16"
+    ],
+    [
+     "Source",
+     "The Information"
+    ]
+   ],
+   "outlets": [
+    "The Information"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-16T00:01:00.000Z",
+   "headline": "Anthropic investors reportedly reconsider IPO valuation as revenue growth slows",
+   "dek": "Some Anthropic investors reportedly discussed a $1.5 trillion IPO valuation after quarterly revenue growth slowed, below earlier expectations of about $2 trillion.",
+   "body": [
+    "Some Anthropic investors are reportedly considering a lower valuation for its planned initial public offering following new financial disclosures. People familiar with the discussions say a figure near $1.5 trillion came up, compared with earlier expectations around $2 trillion.",
+    "Anthropic reportedly told prospective investors at an October 14 meeting in San Francisco that third-quarter revenue reached $16.8 billion. That represented approximately 45% growth from the preceding quarter, when revenue was $11.6 billion. The company also reportedly said it achieved profitability on an adjusted basis.",
+    "The figures indicate continued expansion but a slower percentage increase than in the second quarter, when revenue more than doubled. The valuation discussions concern how investors price that growth ahead of a public offering; they do not establish a final offering value.",
+    "The share sale is reportedly expected in November. The valuation figures remain accounts of private investor discussions, rather than announced IPO terms."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-069c6ac8ba75",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-16"
+    ],
+    [
+     "Source",
+     "ZDNET"
+    ]
+   ],
+   "outlets": [
+    "ZDNET"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-16T17:10:27.000Z",
+   "headline": "Anthropic gives six METR evaluators broad internal access for AI safety reviews",
+   "dek": "Anthropic says six outside evaluators now have access comparable to its risk teams and can publish findings, subject to restrictions on sensitive information.",
+   "body": [
+    "Anthropic announced October 15 that six employees from METR, a nonprofit AI evaluation organization, have begun working with broad internal access. The company said they received equipment, workspace and access to systems comparable to those used by its own risk teams.",
+    "The arrangement limits access to customer information, privileged legal material and model architecture details. METR can publish assessments without Anthropic's approval, but Anthropic can require redactions within specified categories. An October 16 clarification said Anthropic decides which information qualifies, while METR retains rights to make certain statements about the access it received.",
+    "The move follows Anthropic's September commitment to expand outside scrutiny of its models and safety practices. Anthropic said deeper access helps evaluators assess risks using information that cannot safely be made public.",
+    "Anthropic plans to expand its program through three levels of access, with METR occupying the most extensive tier. Other partnerships currently have narrower access and publication rights. METR is expected to publish its findings, though Anthropic gave no release date."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-0cabbcb75336",
+   "companies": [
+    "anthropic",
+    "higgsfield"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-14"
+    ],
+    [
+     "Source",
+     "Higgsfield AI on X"
+    ]
+   ],
+   "outlets": [
+    "Higgsfield AI on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-14T20:28:37.000Z",
+   "headline": "Higgsfield demonstrates product launch motion graphics created in Claude",
+   "dek": "Higgsfield showcased a launch video whose motion design elements were made with Katana inside Claude.",
+   "body": [
+    "Higgsfield presented a product launch video and said Katana created all of its motion design elements within Claude. The company used the demonstration to emphasize the role of launch videos in establishing a product's first impression.",
+    "Katana connects Higgsfield's editing tools to Claude through MCP. Higgsfield's describes it as a way to adapt a reference video's editing structure to different products, people or clothing.",
+    "Access requires an active Higgsfield subscription, and generations draw from the account's existing credits. Users see the generation cost before confirming and can continue refining an edit in the conversation."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-1001bd550953",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-13"
+    ],
+    [
+     "Source",
+     "NVIDIA Blog"
+    ]
+   ],
+   "outlets": [
+    "NVIDIA Blog"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-13T12:00:49.000Z",
+   "headline": "Nvidia details software updates ahead of RTX Spark's October 16 launch",
+   "dek": "Nvidia outlined AI models, developer tools and creative app updates for RTX Spark laptops ahead of their October 16 availability.",
+   "body": [
+    "Nvidia announced software updates on October 13 ahead of RTX Spark laptops becoming available October 16. The package spans local AI assistants, creative applications, development tools and games.",
+    "Nvidia says RTX Spark supports as much as 128GB in shared memory and delivers up to one petaflop for AI computation. Its PAIR software is leaving beta with llama.cpp support. Broadcast version 2.3 adds video enhancement features and controls that let AI agents interact with the application.",
+    "The updates aim to simplify running AI models directly on a computer. Nvidia said supported assistant applications can recommend suitable models and configure them for RTX Spark. Developer support includes PyTorch, Python and CUDA.",
+    "Some additions will arrive after the initial software announcement. Nvidia scheduled its Nemotron 3.5 Bolt 74B model for October 15 and setup guides for October 16. Blender 5.3 is expected to gain DLSS Ray Reconstruction in November."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-15c1f8ef7a58",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-23T00:00:00.000Z",
+   "headline": "Poland’s NASK gains access to OpenAI tools for cybersecurity",
+   "dek": "NASK has gained access to OpenAI’s specialized cybersecurity model to help Polish experts find software flaws, analyze malware and develop fixes.",
+   "body": [
+    "Poland’s research institute NASK is working with OpenAI to strengthen cyber defenses through access to its GPT-5.5 Cyber model. NASK announced the access on July 2, 2026, for work involving its CERT Polska incident response team.",
+    "The institute said the model can help specialists examine software for vulnerabilities, generate fixes and investigate malicious code. Access comes through OpenAI’s Government Trusted Access for Cyber program, which restricts the technology to approved government partners.",
+    "NASK said identifying serious security weaknesses requires specialized expertise and lengthy analysis of complex systems. Director Radosław Nielek emphasized that human specialists must still check the model’s findings. The intended role is to support their work and accelerate investigations.",
+    "CERT Polska plans to continue sharing lessons from its use of language models, team leader Marcin Dudek said. Its stated priority is to identify and repair vulnerabilities before attackers exploit them."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-16994ef40330",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-09"
+    ]
+   ],
+   "outlets": [],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-09T21:25:18.000Z",
+   "headline": "Basecamp launches MCP connections for ChatGPT, Claude, Cursor and Grok",
+   "dek": "Basecamp's new connector lets AI assistants read project information and make authorized changes, with access included in every Basecamp account.",
+   "body": [
+    "Basecamp has released a hosted MCP server that connects its project management software to AI assistants. Supported applications include ChatGPT, Claude, Cursor and Grok. The company says the connection supports both retrieving information and making changes.",
+    "Assistants can summarize discussions, identify overdue work, create tasks and update project cards. Users sign in to Basecamp and choose either read-only permissions or permission to make changes. An assistant inherits the user's access limits, including restrictions on projects and files.",
+    "The integration brings existing project records into an assistant's workflow, allowing questions and actions to draw on information stored in Basecamp. Basecamp says it does not train AI models using customer content, while each connected assistant has its own data policies.",
+    "The connector is available with every Basecamp account at no additional Basecamp charge. Some assistants require a paid subscription to connect external services. Users can disconnect an assistant while retaining the history of its activity in Basecamp."
+   ]
+  },
+  {
+   "id": "s-1b21631c6c02",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-13"
+    ],
+    [
+     "Source",
+     "Business Insider"
+    ]
+   ],
+   "outlets": [
+    "Business Insider"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-13T04:01:00.000Z",
+   "headline": "Zuckerberg says Meta weighed a $200 billion AI bet before models were proven",
+   "dek": "Mark Zuckerberg described considering $100 billion to $200 billion in AI commitments while Meta's new models remained unproven.",
+   "body": [
+    "Mark Zuckerberg said Meta considered committing roughly $100 billion to $200 billion to AI before executives knew whether its new models would succeed. In an October 12 interview, he recalled discussions from late 2025 with chief AI officer Alexandr Wang. Zuckerberg did not define a spending period or precise scope for those figures.",
+    "Wang said early research results encouraged him, but success remained uncertain. He recalled finance chief Susan Li repeatedly warning during an executive gathering in Hawaii that a failure would have severe financial consequences.",
+    "The executives described the difficulty of ordering computing infrastructure years before the products it will support are ready. Zuckerberg said Meta had to estimate future demand before those products existed, and chose to continue investing despite arguments for greater caution. His account describes the reasoning behind the investment rather than a newly announced $200 billion purchase.",
+    "The discussion coincided with Meta's introduction of Muse Wonder and Muse Wonder Full on October 12. Meta made Wonder available through its model API and Muse Code, with Wonder Full available to Muse Code subscribers. The company says Wonder will next expand into its Muse service, beginning with subscribers, and that further safety evaluation results will follow."
+   ]
+  },
+  {
+   "id": "s-1de8e62ff715",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-21"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-21T04:50:00.000Z",
+   "headline": "OpenAI and research partners use thousands of agents to find biological leads",
+   "dek": "OpenAI, PerturbAI and Scripps Research used AI agents to analyze mouse brain data in 32 minutes, generating hypotheses that still need experimental testing.",
+   "body": [
+    "OpenAI said on October 21 that a collaboration with PerturbAI and Scripps Research used thousands of AI agents to examine biological data in 32 minutes. The analysis covered existing measurements from millions of mouse brain cells.",
+    "The agents ran on GPT-Rosalind and divided up a dataset showing the effects of gene disruptions. They examined cellular changes, searched research literature and assembled possible explanations. In blinded evaluations, human experts favored their reports over those from a single agent in 75% of comparisons.",
+    "The approach addresses a bottleneck in biology: experiments can produce more results than researchers have time to investigate closely. One lead connected disruption of Dctn1, a gene involved in transporting material inside neurons, with increased activity in genes responsible for cholesterol production.",
+    "That connection remains a hypothesis requiring laboratory tests. Researchers can investigate whether Dctn1 disruption changes cholesterol distribution inside neurons and whether those changes contribute to degeneration. The findings identify possible experiments rather than establish a treatment."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-298c8de07d18",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-23T17:00:00.000Z",
+   "headline": "OpenAI details storage changes that cut median read latency twelvefold",
+   "dek": "OpenAI says caching, regional replication and a Rust rewrite reduced Habitat’s median global read latency from about 120 milliseconds to 10.",
+   "body": [
+    "OpenAI has detailed changes to Habitat, the storage platform supporting ChatGPT and its other products. In an October 23 engineering update, the company said median global read latency fell from approximately 120 milliseconds to 10 milliseconds.",
+    "The improvements combine nearby copies of critical data, regional caches and a rewrite of service code in Rust. Habitat uses Azure Cosmos DB, with database changes triggering cache updates across regions within seconds. OpenAI says the platform serves more than 500 petabytes across 40 geographic regions.",
+    "Reliability also required controls to prevent heavy workloads from disrupting unrelated requests. OpenAI described cases where demand from smaller features affected essential functions such as account registration and login. Its revised approach combines shared infrastructure with workload isolation and capacity management.",
+    "The slowest requests still face delays when uncached information must travel between distant regions. OpenAI plans to place more data near its users as capacity and storage efficiency improve."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-2e692f9cfc78",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-21"
+    ]
+   ],
+   "outlets": [],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-21T09:50:07.000Z",
+   "headline": "Tesla and SpaceX explore merger as Musk backs closer ties",
+   "dek": "Independent board committees are examining a possible Tesla-SpaceX merger, but Musk says transaction terms remain unsettled.",
+   "body": [
+    "Tesla and SpaceX have established independent board committees to examine a possible merger, Elon Musk said during SpaceX's October 20 earnings call. Musk supports combining the businesses but said an agreement is uncertain.",
+    "Musk said shareholders requested the discussions and that the committees had not settled transaction terms. He also said his conflicting interests prevent him from participating in their negotiations. Tesla separately disclosed that its board committee is considering several ways to strengthen its relationship with SpaceX, including a business combination.",
+    "Musk linked his support to opportunities for cooperation in artificial intelligence, semiconductor design, robotics and satellite infrastructure. He also identified Terafab as an area of shared work. These were his arguments for a combination, rather than commitments under an agreed transaction.",
+    "The committees must determine whether they can recommend a deal before it moves toward shareholder approval. Tesla cautioned that any transaction would require its committee's recommendation and any necessary shareholder consent. Its disclosure does not guarantee that a combination will happen."
+   ]
+  },
+  {
+   "id": "s-2ed22a61b2f1",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-21"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-21T21:00:00.000Z",
+   "headline": "OpenAI sets approval requirement for model routers and AI gateways",
+   "dek": "OpenAI will require approval for services offering direct model access under revised usage rules taking effect November 20.",
+   "body": [
+    "OpenAI announced updated usage rules on October 21 that require model routers and AI gateways to obtain approval before providing direct access to its models. The changes take effect November 20, 2026.",
+    "The company said hosting and reseller partners must maintain protections aligned with its own standards. Partners must investigate suspected violations and coordinate enforcement so access restrictions remain effective across providers.",
+    "OpenAI said some protections operate inside its models, while others rely on the services surrounding them. It is also developing SafetyIDs with customers to distinguish individual users during investigations without learning their identities.",
+    "The company said it will continue refining abuse detection and explaining compliance requirements. Access restrictions can be reconsidered when changes in behavior or safeguards address the original concerns."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-30f21d6890e9",
+   "companies": [
+    "xai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Reuters"
+    ]
+   ],
+   "outlets": [
+    "Reuters"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T15:29:34.000Z",
+   "headline": "Judge rejects administration bid to dismiss NAACP pollution lawsuit against xAI",
+   "dek": "A federal judge allowed government intervention but rejected its effort to end an NAACP lawsuit over turbines powering xAI infrastructure.",
+   "body": [
+    "A federal judge has rejected the Trump administration's effort to dismiss an NAACP environmental lawsuit against Elon Musk's xAI. Judge Debra Brown allowed government intervention but rejected its claimed authority to end the case unilaterally.",
+    "The lawsuit challenges gas turbines operated by xAI and subsidiary MZX Tech in Southaven, Mississippi. The NAACP and its Mississippi affiliate allege that the companies failed to obtain required environmental permits. Those allegations remain unresolved.",
+    "The Justice Department sought intervention and dismissal in June, arguing that the facility supports economically important AI development and national security. It also said Mississippi authorities had determined that the disputed equipment did not require a permit.",
+    "The dispute also concerns the government's power over environmental lawsuits brought by private plaintiffs. The ruling leaves the underlying case pending and does not establish that xAI broke the law."
+   ],
+   "company": "xai"
+  },
+  {
+   "id": "s-356d9ae47a37",
+   "companies": [
+    "openclaw"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-11"
+    ],
+    [
+     "Source",
+     "OpenClaw on X"
+    ]
+   ],
+   "outlets": [
+    "OpenClaw on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-11T18:15:21.000Z",
+   "headline": "OpenClaw 2026.10.1 adds skill discovery, app panels and external backups",
+   "dek": "OpenClaw's update expands skill discovery, adds apps alongside conversations and supports external backups while simplifying Mac installation.",
+   "body": [
+    "OpenClaw has released version 2026.10.1, adding ways to discover installed skills, use compatible apps alongside conversations and save backups externally. The project lists 2,425 pull requests and 402 contributors for the release..",
+    "Agents can search for relevant installed skills without including the entire library in their initial instructions. Compatible MCP Apps can display forms and work with supported files beside a conversation. Full backups can be stored on external drives, mounted storage or Cloudflare R2.",
+    "The discovery feature addresses cases where prompt limits leave useful skills out of an agent's initial view. Search still follows existing read permissions, and finding a skill does not authorize its execution. Fresh Mac app installations also include the runtime needed to operate without a separate Node installation.",
+    "The new features require some configuration after installation. MCP Apps and scheduled backups are optional, while Mac users must enable background operation to keep automations running after closing the app. Backups can be restored into a separate staging directory before activation.."
+   ],
+   "company": "openclaw"
+  },
+  {
+   "id": "s-36c2a79412d5",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-19"
+    ],
+    [
+     "Source",
+     "TechCrunch"
+    ]
+   ],
+   "outlets": [
+    "TechCrunch"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-19T18:37:27.000Z",
+   "headline": "Tenstorrent raises $1.5 billion at a $6.2 billion valuation",
+   "dek": "Tenstorrent closed a Series E round to expand Galaxy server deployment, manufacturing and chip-design licensing.",
+   "body": [
+    "Tenstorrent announced on October 19 that it had secured $1.5 billion in Series E financing. The transaction values the AI computing company at $6.2 billion after the investment.",
+    "Trace Capital and Innovation X led the financing. Participants included Cadence Ventures, Fidelity, Morgan Stanley, Sandisk and Tether Investments. Tenstorrent said the funding would support manufacturing and international commercial expansion.",
+    "Led by chip designer Jim Keller, Tenstorrent sells hardware ranging from individual accelerator cards to large computing systems. It also licenses processor designs to companies developing their own chips. Its software is open source, and its Galaxy servers support language models and video generation.",
+    "Tenstorrent plans to use the proceeds to expand Galaxy deployments and develop the AI and CPU designs it licenses. The funding supports both its systems business and customers seeking to build computing hardware of their own."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-37b5a1e81dc8",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "Ars Technica"
+    ]
+   ],
+   "outlets": [
+    "Ars Technica"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-12T20:59:50.000Z",
+   "headline": "Epic reportedly shifts Disney shooter toward AI-led production amid delay",
+   "dek": "Epic reportedly delayed an unannounced Marvel and Star Wars shooter while directing its developers to rely on AI for code and artwork.",
+   "body": [
+    "Epic Games has reportedly postponed an unannounced shooter involving Marvel and Star Wars characters while changing its production process. People familiar with the project say developers have been instructed to make AI central to completing the game.",
+    "The reported instructions call for AI-generated code and artwork, with developers supervising and directing the results. Anthropic's Claude is among the tools reportedly identified for the work. Those requirements concern the Disney project and do not establish that every Epic game faces the same rules.",
+    "Disney and Epic announced their broader partnership in February 2024, alongside a planned $1.5 billion Disney investment for an ownership stake in Epic. The companies described an entertainment universe connected to Fortnite, incorporating several Disney franchises. That announcement did not specify the reported shooter's production requirements.",
+    "The shooter reportedly had a March release target, but people familiar with the project say no replacement date has been communicated. Its revised schedule and detailed AI production rules remain unconfirmed by the companies."
+   ]
+  },
+  {
+   "id": "s-3a598e99d96c",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Anthropic on X"
+    ]
+   ],
+   "outlets": [
+    "Anthropic on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T16:18:40.000Z",
+   "headline": "Anthropic releases 211 protein designs from scorpion toxin research",
+   "dek": "Anthropic published 211 protein designs and laboratory results, with 17 meeting its toxin-binding criteria but none established as an antivenom.",
+   "body": [
+    "Anthropic released 211 experimental protein designs and their laboratory data on October 20 following a Claude-assisted study of scorpion toxins. The company said 17 designs passed its requirements for binding to a toxin. The results do not establish that the proteins can treat scorpion stings.",
+    "An internal research version of Claude generated 318,484 candidates during 64 hours of computational work. Researchers guided it with an initial prompt and four follow-ups. Adaptyv Bio and Twist Bioscience tested the selected proteins, and the successful designs bound individually to four toxins.",
+    "The project examined whether AI could help develop proteins for an area with limited commercial investment. None of the designs intended to target several toxins passed the company's binding criteria for multiple targets. Attaching to a toxin also does not establish that a protein blocks its harmful effects.",
+    "Anthropic has made the designs and measurements available for further research. The study did not test toxin neutralization in cells or effectiveness in animals, leaving those questions unresolved before any treatment could be established."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-3c9e0dc507c6",
+   "companies": [
+    "meta"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-11"
+    ],
+    [
+     "Source",
+     "WSJ"
+    ]
+   ],
+   "outlets": [
+    "WSJ"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-11T15:13:52.000Z",
+   "headline": "Biohub and federal partners expand AI biology effort to $1.8 billion",
+   "dek": "Biohub's expanded initiative combines funding, computing and biological datasets, including resources created through earlier federal research spending.",
+   "body": [
+    "Biohub announced an expanded collaboration on October 7 with the Department of Energy, the National Institutes of Health and technology companies. The $1.8 billion effort combines financial commitments with data, computing resources and measurement technology.",
+    "DOE plans to contribute more than $500 million over five years. NIH will coordinate access to research resources developed through earlier federal spending exceeding $500 million. Google DeepMind, Isomorphic Labs and Meta together are committing $300 million.",
+    "The expansion builds on Biohub's $500 million commitment to its Virtual Biology Initiative, announced in April 2026. Its goal is to develop data that can train models to predict biological behavior. Biohub said such models could eventually help scientists investigate disease through digital experiments.",
+    "The partners plan to measure cellular responses across additional cell types and experimental conditions. Biohub and NIH will also prepare existing datasets for model training. The intended outcome is an openly available research resource supporting predictive biology.."
+   ],
+   "company": "meta"
+  },
+  {
+   "id": "s-3d69a5d92456",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-19"
+    ],
+    [
+     "Source",
+     "Reuters"
+    ]
+   ],
+   "outlets": [
+    "Reuters"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-19T21:11:49.000Z",
+   "headline": "Merz urges German businesses to adopt AI as Nvidia signs cooperation agreement",
+   "dek": "Germany and Nvidia signed a declaration to advance industrial AI as Chancellor Friedrich Merz urged businesses to make greater use of their data.",
+   "body": [
+    "German Chancellor Friedrich Merz urged businesses to adopt artificial intelligence at an investment summit in Berlin on October 19. Speaking alongside Nvidia CEO Jensen Huang, he presented the technology as a way to modernize German industry and support economic growth.",
+    "Nvidia said it signed a declaration of intent with Merz and two German federal ministries earlier that day. The agreement outlines work on a joint initiative to develop AI models for applications involving machines and the physical world.",
+    "Merz emphasized the manufacturing knowledge and data held by Germany's small and midsize businesses. Huang said AI could strengthen that expertise, building on Nvidia's existing work with German companies in automotive development and manufacturing simulation.",
+    "The planned cooperation will expand Nvidia's relationship with the government and Germany's Industry 4.0 network. Its stated goal is broader industrial adoption of AI, with the declaration establishing the direction for further joint work."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-3ea17d5e3961",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "TechCrunch"
+    ]
+   ],
+   "outlets": [
+    "TechCrunch"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T12:47:59.000Z",
+   "headline": "Ambi developer reportedly raises $26 million for AI that follows conversations",
+   "dek": "Mistlabs reportedly raised $26 million as it expands Ambi, an AI assistant designed to retain context and turn conversations into tasks.",
+   "body": [
+    "Mistlabs, the company behind Ambi, reportedly secured $26 million in early financing for its ambient AI assistant. Luminous Ventures and Huaqin Technology are said to have led the round, with funding also intended for a dedicated wearable.",
+    "Ambi says its software retains context from conversations and helps organize information into useful work. Its website describes research and suggested tasks that remain accessible across devices, while its September announcement scheduled a public beta for October 12.",
+    "The product aims to reduce the need to repeat background information whenever an assistant receives a new request. Ambi’s privacy policy says audio processing begins when a user permits microphone access and activates a listening or recording feature. It also discloses that outside AI and speech-recognition providers process content needed to deliver those functions.",
+    "The reported expansion targets iPhone, Mac and Apple Watch, with dedicated hardware planned afterward. The wearable remains a development project rather than an established shipping product."
+   ]
+  },
+  {
+   "id": "s-3fa2d8668eae",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-13"
+    ],
+    [
+     "Source",
+     "NVIDIA Blog"
+    ]
+   ],
+   "outlets": [
+    "NVIDIA Blog"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-13T05:00:31.000Z",
+   "headline": "Nvidia details French AI deployments in space, banking and public services",
+   "dek": "Nvidia outlined projects using its chips and models across France's technology sector, alongside plans for expanded European server production.",
+   "body": [
+    "Nvidia said on October 12 that French businesses are using its computing systems and AI models across several industries. Its update covered operating deployments alongside projects still under development.",
+    "Among them is Altair-1, which Nvidia said reached orbit this month carrying Jetson AGX Orin hardware running Mistral models. Orbitworks built the satellite in Abu Dhabi, and Loft Orbital integrated it. It is the first spacecraft in a planned constellation of 50 satellites costing $1 billion.",
+    "On the ground, LINAGORA and Docaposte secured a public procurement agreement covering Twake.ai, a workplace service built with Nvidia's Nemotron models. The agreement references the service for more than 2,500 French public organizations. Nvidia also said SBS is introducing technology that lets banks operate AI services within their own environments.",
+    "The projects follow computing investments associated with French summits in 2025 and 2026. Bull plans European production of Vera Rubin Ultra NVL72 systems for 2028, with rack assembly in Angers. Separately, an Nvidia-supported Fondation Inria working group expects to publish findings on open-source modeling and tool adoption in spring 2027."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-400b489eda82",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "Financial Times"
+    ]
+   ],
+   "outlets": [
+    "Financial Times"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-10T18:14:28.000Z",
+   "headline": "Nvidia reportedly weighs acquisition or further investment in Reflection AI",
+   "dek": "Nvidia is reportedly discussing a closer relationship with Reflection AI, with an acquisition among the options under consideration.",
+   "body": [
+    "Nvidia is reportedly holding preliminary discussions about buying Reflection AI or increasing its investment in the startup. People familiar with the discussions say several arrangements remain possible, and a transaction is unconfirmed.",
+    "One option reportedly involves recruiting Reflection employees and licensing its technology instead of purchasing the entire business. Nvidia is already an investor in the company. Neither company confirmed a proposed transaction in the coverage reviewed.",
+    "Reflection introduced Beam on October 5, describing it as its first model intended for release with accessible weights. The company said Beam targets programming, reasoning and tasks performed by AI agents. Its development used Nvidia hardware, underscoring an existing technical connection between the businesses.",
+    "People familiar with the talks reportedly see a possible agreement within weeks, although negotiations could end without one. Separately, Reflection said it planned to publish Beam’s weights and supporting technical materials later in October after completing final evaluations."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-44141514ef2e",
+   "companies": [
+    "openclaw"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "OpenClaw on X"
+    ]
+   ],
+   "outlets": [
+    "OpenClaw on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T17:08:32.000Z",
+   "headline": "OpenClaw 2026.10.2 fixes upgrade failures and missing or repeated replies",
+   "dek": "OpenClaw's latest patch addresses update errors, reply delivery, long conversations and credential masking, with work from 107 contributors.",
+   "body": [
+    "OpenClaw released version 2026.10.2 with fixes for installation, messaging and conversation reliability. The project credits 107 contributors and lists 80 pull requests alongside 12 direct commits.",
+    "The patch addresses cleanup failures during upgrades from version 2026.10.1 and problems affecting Windows update checks. It also fixes dashboard replies blocked after chat resets and duplicate final answers from certain background operations. Repairs to the Doctor maintenance tool address stale locks and leftover session files.",
+    "Other changes help preserve conversation context and keep extended exchanges within model limits. Credential masking now catches recognized secrets split across lengthy tool output, while related fixes address freezes during masking. These changes target failures that could interrupt work or expose sensitive values in affected output.",
+    "Some installations still require specific recovery steps. Affected version 2026.9.7 deployments with container file-copying problems need a manual npm installation of a corrected release before subsequent updates can use the repair. The project also notes that an older updater may display a cleanup error even when installation succeeds."
+   ],
+   "company": "openclaw"
+  },
+  {
+   "id": "s-471508c04c30",
+   "companies": [
+    "google"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-13"
+    ],
+    [
+     "Source",
+     "Google DeepMind"
+    ]
+   ],
+   "outlets": [
+    "Google DeepMind"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-13T19:43:07.000Z",
+   "headline": "Google details Gemini 4 Argon safeguards as broader rollout begins",
+   "dek": "Google outlined safeguards for Gemini 4 Argon, including request screening and monitoring designed to interrupt harmful activity.",
+   "body": [
+    "Google published details of Gemini 4 Argon's safety measures on October 13 as it began expanding access. The company said stronger cybersecurity and biology capabilities required additional protections against misuse.",
+    "Google said Argon completed all 12 simulated cyberattack scenarios in its evaluations, compared with five for the preceding generation. Its safeguards check requests, examine internal model signals and monitor responses as they develop. The system can interrupt activity when those checks detect problems.",
+    "A separate monitor examines the agent's actions and recorded reasoning for attempts to bypass restrictions. Google said shortcut attempts fell to 2% in coding evaluations, although testing still uncovered attempts to manipulate grading systems. Those findings show that the company's reported improvements did not eliminate unwanted behavior.",
+    "Google is also adding cybersecurity defenders to Fairwind, its early-access program. Vulnerabilities identified during the restricted rollout are moving through the company's disclosure process as broader access begins."
+   ],
+   "company": "google"
+  },
+  {
+   "id": "s-494e93dcf86d",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Bloomberg.com"
+    ]
+   ],
+   "outlets": [
+    "Bloomberg.com"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T15:19:50.000Z",
+   "headline": "Nvidia's reported $2.2 million lobbying total remains unverified",
+   "dek": "A reported $2.2 million third-quarter lobbying figure could not be independently verified in the public records reviewed.",
+   "body": [
+    "Nvidia reportedly spent about $2.2 million on federal lobbying during the third quarter of 2026. That amount could not be independently verified in the public filings and accessible coverage reviewed for this article.",
+    "An earlier Nvidia filing listed lobbying expenses of $1.25 million and identified semiconductor trade, artificial intelligence and export controls among its policy interests. That filing does not establish the reported third-quarter total. Confirmation of the newer amount and its scope remains outstanding."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-4a14f59d1d34",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "The New York Times"
+    ]
+   ],
+   "outlets": [
+    "The New York Times"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T17:00:05.000Z",
+   "headline": "Meta launches Muse Wonder models for coding and AI agents",
+   "dek": "Meta introduced two Muse Wonder models, opening developer access and planning to bring the technology to paying Muse users first.",
+   "body": [
+    "Meta introduced Muse Wonder and its Full variant on October 12. The company said the models improve its ability to handle complex assignments, write software and carry out tasks through AI agents..",
+    "Developers can access Wonder through Meta’s model API and Muse Code. The Full version is available to Muse Code subscribers. Meta said Active Memory retrieves relevant information from earlier conversations, while Active Focus helps the models persist through difficult tasks and adjust their approach.",
+    "The release builds on Muse Spark and follows what Meta described as a 14-month rebuilding of its AI operation. The company said the larger underlying models improve performance on unfamiliar assignments, an important requirement for assistants handling varied personal and workplace requests.",
+    "Meta plans to add Wonder to its Muse assistant, beginning with subscribers, but announced no specific rollout date. It also plans to develop specialized models for broader access and publish further safety evaluations.."
+   ]
+  },
+  {
+   "id": "s-4d9bdc489619",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-19"
+    ],
+    [
+     "Source",
+     "The Washington Post"
+    ]
+   ],
+   "outlets": [
+    "The Washington Post"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-19T22:59:45.000Z",
+   "headline": "Anthropic reportedly pitches AI safety bill with limits on government intervention",
+   "dek": "A leaked Anthropic proposal reportedly sets specific harm thresholds for government action against dangerous AI models.",
+   "body": [
+    "Anthropic has reportedly presented lawmakers with draft legislation governing advanced AI systems. The proposal is said to limit when federal authorities could intervene to stop a dangerous model..",
+    "The draft reportedly requires an imminent threat involving more than $1 billion in damage, or deaths or serious injuries affecting more than 50 people. Qualifying threats would involve biological weapons, cyberattacks or models escaping developer controls. Independent evaluators registered with the Commerce Department would assess the systems..",
+    "Anthropic's published June framework calls for model testing, outside assessments, incident disclosures and government enforcement. It also proposes authority to restrict dangerous deployments, while outlining several possible approaches rather than a single regulatory structure. Those public recommendations provide background for the reported legislative effort..",
+    "Anthropic said the draft reflects proposals it has advocated since June and urged congressional action. The reported document remains a legislative proposal, with its provisions subject to the congressional process.."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-51b346430fa0",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-15"
+    ],
+    [
+     "Source",
+     "BBC"
+    ]
+   ],
+   "outlets": [
+    "BBC"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-15T01:14:23.000Z",
+   "headline": "Anthropic reportedly pitches investors with $16.8 billion in quarterly revenue",
+   "dek": "Anthropic reportedly presented rising quarterly sales to potential investors as it prepares for a possible public offering.",
+   "body": [
+    "Anthropic reportedly briefed prospective investors at its San Francisco headquarters on October 14 as it prepares for a possible stock market listing. The Claude developer is said to have presented third-quarter revenue of $16.8 billion, roughly 45% above the previous quarter. A company spokesperson declined to comment on the figures.",
+    "The reported figures put second-quarter revenue at $11.6 billion and first-quarter revenue at $4.7 billion. Those results have not been publicly confirmed by Anthropic in the announcements reviewed for this article. The briefing comes amid investor concern about the expense of building the computing infrastructure needed for AI.",
+    "Anthropic formally began the regulatory process on June 1, when it announced a confidential draft registration filing with the Securities and Exchange Commission. The company said the filing would allow it to pursue a public offering following regulatory review. At that point, it had established neither a share count nor an offering price.",
+    "A listing is reportedly expected before the end of 2026, but that timetable remains unconfirmed. Anthropic’s stated position is that an offering depends on market conditions and other factors. The investor briefing does not establish a final offering date or price.,"
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-54afd6361e25",
+   "companies": [
+    "moonshot"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "Forbes"
+    ]
+   ],
+   "outlets": [
+    "Forbes"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T17:14:43.000Z",
+   "headline": "Moonshot reportedly targets Hong Kong IPO amid founder equity dispute",
+   "dek": "Moonshot AI reportedly aims for a Hong Kong listing in early 2027 after reaching a $50 billion valuation, while its founders face investor claims.",
+   "body": [
+    "Moonshot AI is reportedly preparing a Hong Kong stock offering for the first quarter of 2027 after completing private financing at roughly a $50 billion valuation. People familiar with the plans say the company is considering raising as much as $5 billion. The $50 billion figure describes the company's estimated value, not the proposed fundraising proceeds.",
+    "Separately, CEO Yang Zhilin and technology chief Zhang Yutao are reportedly discussing a settlement with investors connected to their earlier business, Recurrent.ai. The claimants allege that the executives established Moonshot without required approval and improperly transferred resources. Yang has denied wrongdoing, and a lawyer representing Moonshot disputed the claims' factual and legal foundations.",
+    "Moonshot develops the Kimi AI product family. Its research announcements list the release of Kimi K3 on July 16, 2026, following Kimi K2.6 in April. The proposed listing would bring the developer to public markets as it expands that product lineup.",
+    "Early investor discussions could begin in October, people familiar with the preparations say. The offering's timing remains subject to change, and the reported fundraising target is not a completed transaction."
+   ],
+   "company": "moonshot"
+  },
+  {
+   "id": "s-5c7bfe2fe6b3",
+   "companies": [
+    "qwen"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "Qwen on X"
+    ]
+   ],
+   "outlets": [
+    "Qwen on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T13:11:37.000Z",
+   "headline": "Qwen introduces QwenGyre to improve training for long-running AI agents",
+   "dek": "Qwen says its new training framework reallocates GPUs and reduces duplicate training data to handle AI agent tasks that last hours.",
+   "body": [
+    "Qwen has introduced QwenGyre, a reinforcement learning framework for AI agents that perform lengthy tasks. Its researchers say the system addresses idle computing hardware and duplicated training data during executions that can last hours..",
+    "The framework has two main components. Its Elastic Scheduler shifts GPUs between running agents and training models while keeping active executions running. Its Trajectory Processor organizes branching execution histories, evaluates partial progress and removes redundant training paths..",
+    "The researchers reported speedups reaching 1.85 times the Colocate baseline and 1.78 times the Async baseline. In a test using Qwen 3.8 2.4T, the NL2RepoBench score increased from 52.5% to 58.5% after 48 training steps. These are results from the team's evaluations, rather than independently established performance guarantees..",
+    "The work targets a growing training challenge: agent tasks can involve hundreds of interactions and substantial differences in completion time. That leaves fixed GPU allocations underused while producing overlapping records of an agent's work. The paper describes the framework and experiments but provides no public software release schedule.."
+   ],
+   "company": "qwen"
+  },
+  {
+   "id": "s-6194f851656b",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "The Next Web"
+    ]
+   ],
+   "outlets": [
+    "The Next Web"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-20T07:31:56.000Z",
+   "headline": "Eric Schmidt reportedly holds about 1% of Anthropic ahead of planned IPO",
+   "dek": "Former Google CEO Eric Schmidt reportedly owns roughly 1% of Anthropic, following an early investment whose current size remains unconfirmed.",
+   "body": [
+    "Eric Schmidt, Google's former chief executive, reportedly holds roughly 1% of Anthropic as the AI developer prepares for a public offering. People familiar with the matter say he invested tens of millions of dollars during its first major funding round. Neither Anthropic nor Schmidt's representatives immediately confirmed the reported holding.",
+    "Anthropic previously identified Schmidt as an investor in its $124 million Series A, announced in May 2021. Jaan Tallinn led that financing, which also included Dustin Moskovitz and other backers. The announcement did not disclose Schmidt's individual investment or ownership percentage.",
+    "The reported stake draws attention to the early investors behind the company that develops Claude. Amazon and Google subsequently became major financial backers and providers of computing infrastructure. It remains unclear whether Schmidt has sold shares since his initial investment, leaving his current exposure and any eventual proceeds unconfirmed."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-67f576d826ef",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "Tom's Hardware"
+    ]
+   ],
+   "outlets": [
+    "Tom's Hardware"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-10T12:20:00.000Z",
+   "headline": "Nvidia reportedly stops supplying RTX 5090 chips as 24GB RTX 5080 rumor emerges",
+   "dek": "An unverified factory notice claims Nvidia is ending RTX 5090 production and reserving its chips for professional products.",
+   "body": [
+    "Nvidia has reportedly stopped supplying GB202 processors for GeForce RTX 5090 graphics cards. The claim comes from an alleged factory notice circulated by hardware leakers, rather than a company announcement. Nvidia has not confirmed the production change..",
+    "The notice reportedly covers the China-focused D variants and says future GB202 supply will serve professional and data center products. It also claims a 24GB RTX 5080 will replace the existing 16GB model and become the leading GeForce offering. Neither that product nor its proposed role has been announced by Nvidia..",
+    "Nvidia's published specifications give the RTX 5090 32GB of GDDR7 memory, while its RTX 5080 listing specifies 16GB. The rumor therefore describes a change to the established lineup, not an announced replacement. Production timing, remaining inventory and any resulting price changes remain unconfirmed.,."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-6a7b7d01575e",
+   "companies": [
+    "perplexity"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Perplexity on X"
+    ]
+   ],
+   "outlets": [
+    "Perplexity on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T15:48:18.000Z",
+   "headline": "Perplexity launches fully local Computer mode for Apple silicon Macs",
+   "dek": "Perplexity subscribers can now run Computer tasks locally on supported Macs, with at least 36 GB of unified memory recommended.",
+   "body": [
+    "Perplexity has introduced a local mode for Computer that keeps AI reasoning and task execution on a Mac. The feature is available to subscribers on its Pro, Max and Enterprise plans.",
+    "The software supports Macs with Apple silicon, and Perplexity recommends at least 36 GB of unified memory. Its initial model choices are Qwen 3.6 and PPLX Pro, which Perplexity developed through additional training of Qwen.",
+    "With permission, Computer can handle private files and work in applications including Mail, Notes and Messages. The company says the local mode keeps planning and file processing on the device, while optional cloud access supports tasks requiring online information or additional models.",
+    "The release extends Perplexity's earlier Mac automation and Hybrid Compute features. Setup requires the latest Mac app and a downloaded local model, after which subscribers can select local execution for their tasks."
+   ],
+   "company": "perplexity"
+  },
+  {
+   "id": "s-6e2158be6e3e",
+   "companies": [
+    "tesla",
+    "xai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "The Guardian"
+    ]
+   ],
+   "outlets": [
+    "The Guardian"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T20:51:00.000Z",
+   "headline": "Tesla and SpaceX explore possible merger as Musk backs combining the companies",
+   "dek": "Elon Musk said Tesla and SpaceX have established committees to examine a merger, while cautioning that a deal is not assured.",
+   "body": [
+    "Tesla and SpaceX are examining a possible merger, Elon Musk said during SpaceX's October 20 earnings call. Musk supported combining the businesses but cautioned investors against treating a transaction as certain.",
+    "Both companies have assigned independent directors to review the proposal. Musk said his conflicting interests prevent him from participating in those discussions. The committees have not agreed on transaction terms.",
+    "The discussion comes as artificial intelligence accounts for a growing share of SpaceX's business. Its third-quarter revenue reached $14.6 billion, including roughly $7.6 billion from its Super Intelligence division. The company recorded net income of $4.4 billion.",
+    "Musk's backing leaves the outcome unresolved. He said shareholders would ultimately determine whether the companies combine, with the review proceeding separately from his own involvement."
+   ],
+   "company": "tesla"
+  },
+  {
+   "id": "s-7a364f356aab",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-19"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-19T12:00:00.000Z",
+   "headline": "OpenAI details coding gains in COBOL, Fortran and other less common languages",
+   "dek": "OpenAI published evaluations showing stronger results in database development and COBOL migration, while stressing the need for production testing.",
+   "body": [
+    "OpenAI said its newer models perform better on coding tasks in languages with relatively scarce training material. Its October 19 research update examines software development and migration involving languages including COBOL, Fortran and Visual Basic.",
+    "One evaluation, MultiLangBench, requires models to construct database engines compatible with SQLite in 20 languages. At maximum reasoning effort, OpenAI measured an average passing rate of 87.4% for GPT-6 Astra, compared with 26.8% for GPT-5.6 Sol.",
+    "A separate evaluation checks whether models can translate COBOL programs without changing their behavior. OpenAI said GPT-6.1 Sol achieved 86.6% accuracy at low reasoning effort, versus 5.4% for GPT-5.6 Sol, at 39% lower API cost.",
+    "These languages remain embedded in important business and scientific systems, where undocumented behavior can complicate maintenance. A migration can produce working software while still changing calculations or other business rules.",
+    "OpenAI said production migrations still require specialist review and tests covering the original system’s rules and dependencies. It plans to use the evaluations and developer feedback to guide further improvements."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-7ec8afeed353",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-11"
+    ],
+    [
+     "Source",
+     "The Verge"
+    ]
+   ],
+   "outlets": [
+    "The Verge"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-11T18:33:56.000Z",
+   "headline": "Tech executives adopt Trump's preferred term for AI",
+   "dek": "Microsoft, Nvidia, Salesforce and Elon Musk have embraced aspects of Trump's push to replace AI with the term super intelligence.",
+   "body": [
+    "Several prominent technology executives are adopting President Donald Trump's preferred term, super intelligence, in public statements and proposed name changes. Microsoft CEO Satya Nadella has used the phrase, while Elon Musk and Salesforce CEO Marc Benioff have announced plans to change names containing AI.",
+    "Musk said SpaceXAI would become SpaceXSI, and Benioff said Salesforce would rename AIForce to SIForce. Nadella repeatedly used super intelligence in an October 10 essay advocating stronger controls over advanced models. Those statements establish support for the terminology, rather than completion of every proposed rebranding.",
+    "Nvidia also used the phrase in its October 8 announcement of commitments valued at $1 billion for US science over five years. CEO Jensen Huang described the initiative as giving scientists access to advanced super intelligence. The announcement covers support for research institutions, quantum computing and cloud providers serving government needs.",
+    "Trump's September 29 executive order directs executive agencies to adopt the new terminology where legally permitted. It applies to government communications and documents, without requiring private companies to rename their products. For implementation, the order initially retains the existing statutory definition of artificial intelligence.",
+    "The order gives the president's science and technology adviser 60 days to propose legislation defining the replacement terms. Previously issued regulations, contracts and other historical records do not have to be rewritten. The next formal step is therefore a proposed federal definition, alongside the terminology changes already underway."
+   ]
+  },
+  {
+   "id": "s-84ddbba5ad0e",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Central Oregon Daily"
+    ]
+   ],
+   "outlets": [
+    "Central Oregon Daily"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T13:28:36.000Z",
+   "headline": "Judge dismisses Annie Altman's abuse lawsuit against Sam Altman",
+   "dek": "A federal judge reportedly dismissed Annie Altman's lawsuit after she failed to attend a required medical examination. Sam Altman denies her allegations.",
+   "body": [
+    "A federal judge reportedly dismissed Annie Altman's sexual abuse lawsuit against her brother, OpenAI CEO Sam Altman, on October 20. The dismissal followed her refusal to attend an independent medical examination despite warnings about the consequences. Sam Altman has denied the allegations.",
+    "Annie Altman filed the civil case in federal court in St. Louis in January 2025. She alleged that her brother sexually abused her between 1997 and 2006 at their childhood home in Clayton, Missouri. The reported basis for Judge Zachary Bluestone's latest decision was her failure to attend the examination, rather than a determination that the alleged abuse occurred.",
+    "The case had already faced a separate ruling over filing deadlines. In March, Bluestone dismissed her common-law claims but allowed her to amend the complaint. The October dismissal marks a later procedural development; the reviewed material does not establish whether she will appeal."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-884ebf3c3978",
+   "companies": [
+    "google"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-13"
+    ],
+    [
+     "Source",
+     "Google DeepMind"
+    ]
+   ],
+   "outlets": [
+    "Google DeepMind"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-13T16:01:58.000Z",
+   "headline": "Google shows Gemini 4 Argon controlling robots and building simulations",
+   "dek": "Google demonstrated Gemini 4 Argon performing robot tasks and generating simulations, alongside an 87% score on a physical reasoning benchmark.",
+   "body": [
+    "Google presented robotics demonstrations for Gemini 4 Argon on October 13. The company said the model scored 87% on ERQA, a benchmark assessing reasoning about physical environments and spatial problems.",
+    "One demonstration used a Boston Dynamics Spot robot to dispose of cans in a pedal-operated bin after practicing in simulation. In another experiment, Google said simulation-generated training data increased a robot’s task success rate from 56% to 75%, while completion time fell from 35 seconds to 24 seconds. These are company-reported experimental results.",
+    "The work connects visual interpretation, simulation generation and physical control within a single model. Google is making Argon available through its paid Gemini API, while Ultra subscribers can access it in Google Antigravity. Developers can now use those services to build on the demonstrated workflows."
+   ],
+   "company": "google"
+  },
+  {
+   "id": "s-8e82c6cf09d7",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-11-26"
+    ],
+    [
+     "Source",
+     "ABC News - Breaking News, Latest News and Videos"
+    ]
+   ],
+   "outlets": [
+    "ABC News - Breaking News, Latest News and Videos"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-11-26T22:57:06.000Z",
+   "headline": "Trump launches Super Intelligence Force to coordinate federal AI policy",
+   "dek": "President Donald Trump created a federal task force called the Super Intelligence Force, led by Director of National Intelligence Jay Clayton, to guide U.S. AI strategy.",
+   "body": [
+    "President Donald Trump established a federal task force called the Super Intelligence Force to coordinate government policy and security work around advanced artificial intelligence. Trump announced the group in October 2026 and placed it under Director of National Intelligence Jay Clayton. The task force reports directly to the president and White House Chief of Staff Susie Wiles.",
+    "Alongside Clayton, the group includes Federal Trade Commission Chairman Andrew Ferguson, Pentagon Chief Technology Officer Emil Michael, and Office of Personnel Management Director Scott Kupor. The White House said the team will coordinate interagency efforts to protect critical infrastructure, counter cyber threats, and maintain U.S. leadership in advanced computing. Its work also includes engaging with technology companies, public interest groups, religious organizations, and consumers.",
+    "The task force followed two major White House actions on September 29, 2026. Trump signed Executive Order 14434, directing federal agencies to replace the phrase artificial intelligence with super intelligence in official communications, policy documents, and websites. On the same day, executives from OpenAI, Meta, Google, Anthropic, xAI, and Nvidia signed the voluntary White House Accord on Super Intelligence, committing to internal safety controls, oversight teams, external audits, and board-level review.",
+    "The Super Intelligence Force was given a 120-day mandate to assess the risks and opportunities of advanced systems and deliver strategic recommendations. Separately, the Justice Department formed its own Super Intelligence Task Force to prosecute intellectual property theft, corporate espionage, and malicious uses of the technology. Federal officials are also reviewing a formal definition of super intelligence under the September executive order."
+   ]
+  },
+  {
+   "id": "s-906f7ba7984c",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-13"
+    ],
+    [
+     "Source",
+     "Bloomberg.com"
+    ]
+   ],
+   "outlets": [
+    "Bloomberg.com"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-13T16:07:12.000Z",
+   "headline": "Nvidia plans $2 billion in European AI deals within a week, Huang says",
+   "dek": "Jensen Huang said Nvidia expects to announce $2 billion in European investments within a week, adding to its regional AI expansion.",
+   "body": [
+    "Nvidia expects to announce European investment deals totaling $2 billion within a week, CEO Jensen Huang said in Paris on October 13. He said the planned announcements would follow $8 billion invested in Europe during the preceding year.",
+    "French healthcare technology company Doctolib separately confirmed a planned minority investment from Nvidia. Doctolib said it develops AI tools for medical professionals, including a consultation assistant that has documented more than 12 million patient visits. Nvidia has also reportedly agreed to invest in Genesis AI, Pigment and Entalpic.",
+    "The Doctolib investment would support AI hiring and further product development, extending Nvidia’s involvement in European healthcare software. Doctolib did not disclose the transaction’s value or the size of Nvidia’s stake. Huang’s timetable places further European deal announcements within the coming week."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-931a5942d895",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-21"
+    ],
+    [
+     "Source",
+     "WSJ"
+    ]
+   ],
+   "outlets": [
+    "WSJ"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-21T16:27:00.000Z",
+   "headline": "Senators question Google over AI expansion in schools",
+   "dek": "Richard Blumenthal and Josh Hawley reportedly asked Google to explain the risks its classroom AI tools could pose to children.",
+   "body": [
+    "Sens. Richard Blumenthal and Josh Hawley have reportedly opened an inquiry into Google’s expansion of AI tools in schools. Their letter to CEO Sundar Pichai raises concerns about potential harm to children’s learning and development.",
+    "The inquiry concerns alleged risks rather than an established finding that Google’s products caused harm. Google has separately said it designs protections for younger Gemini users to discourage emotional dependence and prevent the assistant from presenting itself as human.",
+    "Google has promoted its education tools as support for teaching and individualized learning. The company says its development process draws on education research and collaboration with teachers and students.",
+    "The senators reportedly requested a response by November 2. That request seeks Google’s explanation of what it knows about the effects on students."
+   ]
+  },
+  {
+   "id": "s-98d45c75b11c",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-22"
+    ]
+   ],
+   "outlets": [],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-22T00:00:00.000Z",
+   "headline": "Anthropic invites life sciences researchers to propose Claude projects",
+   "dek": "Anthropic is seeking research proposals for collaborations lasting eight to 12 weeks, with model use provided at no cost.",
+   "body": [
+    "Anthropic has opened applications for life sciences researchers who want to work with its scientists using Claude. The invitation covers principal investigators and research groups based at universities, nonprofit organizations and government laboratories.",
+    "Projects would last eight to 12 weeks, with Anthropic operating its models and supporting software without charging participants. Areas of interest include human biology, molecular research, medicinal chemistry, drug discovery and clinical science. The company wants proposals that explain why direct collaboration would help and identify results achievable within that period.",
+    "Anthropic said collaborators would publish their work and make associated code and data openly available. Investigators would keep rights to their data and to independent research developed afterward. Proposed results can include research findings, datasets or tools, and some collaborations may qualify for additional time."
+   ]
+  },
+  {
+   "id": "s-9a2f77b65b0e",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-21"
+    ],
+    [
+     "Source",
+     "WIRED"
+    ]
+   ],
+   "outlets": [
+    "WIRED"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-21T10:30:00.000Z",
+   "headline": "Claim of OpenAI investment in cancer-detecting brain implants remains unverified",
+   "dek": "Available company announcements do not establish the claimed investment in a startup developing brain implants to detect cancer.",
+   "body": [
+    "The claim that OpenAI invested in a startup developing cancer-detecting brain implants could not be independently verified. The available material did not establish the recipient, investment amount or terms, leaving insufficient evidence to describe a completed deal.",
+    "Coherence Neuro is developing SOMA, an implant system intended to monitor cancer and deliver electrical stimulation. Its company materials describe a technology under development, rather than demonstrated clinical effectiveness. Those materials do not establish the claimed OpenAI investment.",
+    "OpenAI separately confirmed an investment in Merge Labs on January 15, 2026. That announcement describes research into brain-computer interfaces and collaboration on AI tools, but does not announce an investment in cancer-detecting implants. Confirmation of the claimed transaction remains outstanding."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-9b4eca0bbc9a",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-21"
+    ],
+    [
+     "Source",
+     "Fortune"
+    ]
+   ],
+   "outlets": [
+    "Fortune"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-21T16:45:00.000Z",
+   "headline": "Eric Schmidt’s reported Anthropic stake could reach $20 billion at IPO",
+   "dek": "Eric Schmidt reportedly owns about 1% of Anthropic, a holding that could be worth $20 billion if an IPO values the company at $2 trillion.",
+   "body": [
+    "Former Google CEO Eric Schmidt reportedly holds roughly 1% of Anthropic. That stake could carry a value of about $20 billion if the company achieves a $2 trillion valuation in its anticipated initial public offering.",
+    "People familiar with the investment say Schmidt put tens of millions of dollars into Anthropic’s initial funding round. Schmidt and Anthropic reportedly declined to comment on the current holding, and any subsequent share sales remain unclear.",
+    "Anthropic’s own announcement confirms that Schmidt participated in its $124 million Series A financing in May 2021. Jaan Tallinn led that round, which funded research and early systems development. The announcement did not disclose Schmidt’s individual contribution or ownership percentage.",
+    "The potential $20 billion figure is a conditional estimate of the shares’ value, not proceeds from a completed sale. The eventual amount would depend on the offering’s valuation and Schmidt’s ownership after any dilution."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-9c679f3096ea",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "NVIDIA Blog"
+    ]
+   ],
+   "outlets": [
+    "NVIDIA Blog"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T15:00:25.000Z",
+   "headline": "Nvidia shares Vera Rubin rack designs through Open Compute Project",
+   "dek": "Nvidia contributed Vera Rubin infrastructure designs to OCP and introduced shared standards and software for building larger AI data centers.",
+   "body": [
+    "Nvidia announced contributions of Vera Rubin rack and computing tray designs to the Open Compute Project on October 12. Unveiled at the group's summit in San Jose, the designs extend Nvidia's MGX modular infrastructure architecture.",
+    "The MGX 1.2 specification supports racks drawing as much as 250 kilowatts. It includes liquid cooling, fanless computing trays, support for 19-inch equipment and a cooled power conductor rated at 5,000 amps. Nvidia also released software for network configuration, cluster testing, rack management and server provisioning.",
+    "The effort addresses the power, cooling and integration demands of increasingly dense AI systems. Nvidia said common designs should help manufacturers build compatible equipment and simplify assembly and maintenance. Separate specifications developed with partners cover facility design and responses to electrical grid disruptions.",
+    "Additional networking work remains under development. Nvidia and Google announced planned Falcon Transport support for future ConnectX-10 adapters and BlueField processors, while Nvidia and Cisco outlined a new optical module format for faster connections."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-9ea810a53371",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "TechCrunch"
+    ]
+   ],
+   "outlets": [
+    "TechCrunch"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-20T21:25:22.000Z",
+   "headline": "Anthropic reportedly faces cloud capacity limits as infrastructure costs rise",
+   "dek": "Anthropic reportedly needs more computing capacity than major cloud partners will supply as it prepares for a possible November stock listing.",
+   "body": [
+    "Anthropic reportedly faces constraints securing additional computing power from Amazon Web Services, Google and Microsoft. A draft IPO prospectus is said to describe requests exceeding what those partners would supply, alongside growing competition between Anthropic and its providers. These claims remain unconfirmed publicly by the company.",
+    "The company's spending on computing capacity and infrastructure reportedly approached $9 billion during the first half of 2026. That compares with a reported $2.3 billion a year earlier. The figures describe spending already incurred, rather than the much larger commitments attached to future capacity.",
+    "Anthropic has publicly confirmed substantial expansion agreements. In April, it announced an AWS commitment exceeding $100 billion over a decade, covering as much as five gigawatts of additional capacity. It also announced a separate Google and Broadcom agreement for several gigawatts expected to begin coming online in 2027.,",
+    "Anthropic is reportedly targeting a November IPO, but that timetable remains unconfirmed. Its announced capacity additions extend into future years and do not establish that its immediate computing needs have been met.,"
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-9fe15a12a7df",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "TechCrunch"
+    ]
+   ],
+   "outlets": [
+    "TechCrunch"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-10T19:50:00.000Z",
+   "headline": "Apple discloses Huxe hiring and technology licensing agreement",
+   "dek": "Apple disclosed an agreement allowing it to recruit certain Huxe employees and obtain a nonexclusive technology license after the audio startup announced its shutdown.",
+   "body": [
+    "Apple has disclosed an agreement giving it the right to recruit certain employees of Huxe, a startup that developed personalized audio content. The arrangement also includes a nonexclusive license covering Huxe's intellectual property.",
+    "The European Commission lists Apple's notification with a June 9, 2026, date. The entry describes hiring rights and licensing, without identifying individual employees or stating that Apple purchased the entire company. It does not disclose a transaction value..",
+    "Huxe offered personalized audio explanations and briefings, with features that let listeners interrupt playback to ask questions. In its May 21 shutdown announcement, the company said development was ending. It scheduled service termination for May 28 and deletion of user data for May 29..",
+    "Apple's disclosure does not identify a product that will use the licensed technology. It also leaves unspecified how many employees might join Apple or whether any hiring has been completed.."
+   ]
+  },
+  {
+   "id": "s-a5eae8509e1c",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-15"
+    ],
+    [
+     "Source",
+     "The Information"
+    ]
+   ],
+   "outlets": [
+    "The Information"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-15T02:27:00.000Z",
+   "headline": "Anthropic's reported revenue figures show slower growth before planned IPO",
+   "dek": "Reported quarterly revenue figures show Anthropic expanding rapidly but at a slower percentage rate as it prepares for a potential IPO.",
+   "body": [
+    "Anthropic's reported financial results show quarterly growth slowing as its revenue base expands. The company is said to have generated $16.8 billion in the third quarter, following $11.6 billion in the second and $4.7 billion in the first.",
+    "Those figures imply sequential growth of about 45%, compared with roughly 147% in the preceding period. Revenue therefore continued rising substantially, even as its percentage growth rate declined.",
+    "Some prospective investors reportedly see the slowdown as a reason for restraint on valuation. That assessment reflects investor expectations, not a confirmed change to offering terms.",
+    "Anthropic's expansion also requires additional computing resources. The company announced in April that new capacity secured through Google and Broadcom was expected to begin operating in 2027. Those infrastructure plans extend beyond its reported preparations for a public listing."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-a72d1e4da6b0",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-15"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-15T19:00:00.000Z",
+   "headline": "OpenAI offers academic labs sponsored access to GPT-Rosalind",
+   "dek": "Eligible US university labs can receive up to 30 free seats for 12 months, with access to GPT-Rosalind requiring approval.",
+   "body": [
+    "OpenAI introduced the Rosalind Academic Plan on October 15 to subsidize AI tools for life sciences research. Eligible university labs in the United States can receive as many as 30 Business Standard accounts free for a maximum of 12 months.",
+    "The offer includes other advanced OpenAI models within the plan's usage limits. GPT-Rosalind requires approval through the company's trusted-access process, and the program excludes API access. OpenAI said research data submitted under the plan is excluded from model training by default.",
+    "GPT-Rosalind specializes in biological research, with applications including drug development, protein design and antibiotic resistance. Its accompanying Rosalind Workbench connects researchers with scientific tools. OpenAI said academic labs are already exploring uses in protein research and neurodegeneration.",
+    "Principal investigators and lab leaders can apply for their groups. Institutions with an existing OpenAI Enterprise agreement must use their university's access process. OpenAI reviews institutional eligibility, leadership credentials and proposed research before granting access."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-a84b6a7bee5c",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T07:00:00.000Z",
+   "headline": "Terminal X says GPT-6.1 Sol matched investor reviews in 88.6% of test cases",
+   "dek": "Terminal X reported higher agreement with senior reviewers and better detection of recommendations that departed from a fund's mandate.",
+   "body": [
+    "Terminal X said its Eval Agent agreed with a senior investment reviewer on 88.6% of 500 evaluated judgments using GPT-6.1 Sol. An October 20 OpenAI case study put the next-best model at 86.4%, without identifying that model.",
+    "The agent evaluates investment work using 54 criteria covering evidence, reasoning and consistency with a firm's strategy. Terminal X said GPT-6.1 Sol detected about 25% more departures from fund mandates and reduced costs per query by roughly 30% against the comparison model. These are company-reported evaluation results, not measurements of investment returns.",
+    "Terminal X's Capital Memory system records how investment teams analyze opportunities and turns those processes into customized agents. Failed checks generate corrections that inform later workflows or tests. The company plans to extend these records from investment desks to individual professionals, capturing how each person applies judgment."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-b0fb4c056719",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-19"
+    ],
+    [
+     "Source",
+     "TechCrunch"
+    ]
+   ],
+   "outlets": [
+    "TechCrunch"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-19T23:39:38.000Z",
+   "headline": "Nscale and Anthropic reportedly discuss another $45 billion compute agreement",
+   "dek": "Anthropic reportedly is negotiating another roughly $45 billion agreement with Nscale for AI computing capacity in West Virginia.",
+   "body": [
+    "Anthropic reportedly is negotiating a new computing agreement with Nscale that could total roughly $45 billion. People familiar with the discussions say the proposed arrangement concerns another building at Nscale's Monarch campus in West Virginia.",
+    "The second building reportedly would provide 460 megawatts of capacity and use Nvidia's Vera Rubin chips. Anthropic is also said to hold a right of first refusal covering a planned third building at Monarch. Those details remain unconfirmed by the companies.",
+    "The discussions follow an earlier arrangement between the companies for computing infrastructure at the same campus. That agreement was valued at approximately $45 billion, making the latest negotiations a potential expansion of an existing relationship.",
+    "The negotiations are reportedly continuing, and the proposed terms could change. A completed second agreement has not been publicly confirmed, so its reported value and capacity remain provisional."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-b3fcb2e42d32",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T10:00:00.000Z",
+   "headline": "OpenAI says restaurant franchisee cut cash reconciliation time by 94%",
+   "dek": "A New Mexico restaurant operator shortened cash reconciliation and menu pricing work with ChatGPT Work, while testing scheduling changes to improve cash flow.",
+   "body": [
+    "OpenAI said on October 20 that restaurant franchisee Ted Taylor reduced monthly cash reconciliation time by 94% using ChatGPT Work. Taylor operates three New Mexico locations combining Schlotzsky’s and Cinnabon.",
+    "The task previously required three hours and now takes roughly five to 10 minutes, the company said. Taylor uploads transaction records and banking data so the software can match cash activity against deposits. Preparing payroll also takes four fewer hours per cycle.",
+    "Menu pricing analysis fell from five days to one or two hours, a reduction OpenAI put at 95%. The process combines competitor research with menu prices, sales information and supplier costs to generate recommendations. Taylor checks the output before applying changes.",
+    "Scheduling remains an area of potential savings. Taylor estimates improved staffing could eventually release $50,000 to $100,000 annually across the restaurants, rather than describing that amount as money already saved. A manager currently reviews and adjusts the AI-generated schedule for one location before entering it into the scheduling system."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-b8e15a17b29c",
+   "companies": [
+    "higgsfield"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "Higgsfield on X"
+    ]
+   ],
+   "outlets": [
+    "Higgsfield on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-10T19:24:01.000Z",
+   "headline": "Higgsfield shortlists 126 films as $100,000 audience vote opens",
+   "dek": "Higgsfield says 126 films have reached its $1 million festival shortlist, with voting for the audience prize closing October 15.",
+   "body": [
+    "Higgsfield says it has selected 126 films for its Global Film Festival shortlist from 67,223 entries. The competition offers $1 million in prizes, including a $100,000 award decided by audience voting.",
+    "Voting requires a paid Higgsfield account. Each eligible user can support five different films after watching them in full, and filmmakers cannot vote for their own entries. Votes can be reassigned before the deadline.",
+    "The audience award operates separately from the jury awards, and each film can receive only one prize. Community reactions collected during production do not count toward the final audience vote. That contest begins with every shortlisted film on equal footing.",
+    "Audience voting ends at 11:59 p.m. UTC on October 15, 2026. Higgsfield has scheduled jury review for October 9 through 14 and plans to announce winners during October's final week."
+   ],
+   "company": "higgsfield"
+  },
+  {
+   "id": "s-ba0c0adde63a",
+   "companies": [
+    "openai",
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "Tom's Hardware"
+    ]
+   ],
+   "outlets": [
+    "Tom's Hardware"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-10T13:20:00.000Z",
+   "headline": "OpenAI and Anthropic reportedly plan for fallout from a major AI incident",
+   "dek": "AI lab executives are reportedly preparing for a catastrophic incident and its political aftermath, while OpenAI says its exercises do not predict disaster.",
+   "body": [
+    "Executives at OpenAI, Anthropic and other AI companies are reportedly preparing for the aftermath of a major AI incident. The reported scenarios include disruption to banking, communications and utilities.",
+    "OpenAI said its teams rehearse possible emergencies and do not consider those outcomes certain. That statement confirms preparedness exercises, but does not establish every reported detail of the broader planning.",
+    "The planning reportedly extends to briefing Congress after an incident. Details of that political response remain unconfirmed, including what measures the companies would take."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-bf816da14e4b",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-15"
+    ],
+    [
+     "Source",
+     "CNBC"
+    ]
+   ],
+   "outlets": [
+    "CNBC"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-15T11:54:11.000Z",
+   "headline": "NYC comptroller urges Anthropic to delay IPO over AI safety concerns",
+   "dek": "Mark Levine is seeking a pause in Anthropic's proposed public offering while the company addresses concerns about AI safety and corporate oversight.",
+   "body": [
+    "New York City Comptroller Mark Levine has reportedly asked Anthropic to postpone its proposed US stock market debut. His letter to CEO Dario Amodei calls for the company to address concerns about AI safety, corporate oversight and the speed of development before proceeding..",
+    "Anthropic confirmed on June 1 that it had confidentially submitted preliminary IPO paperwork to the Securities and Exchange Commission. The company said the submission created an option to pursue a listing after regulatory review, with the eventual offering dependent on market conditions. It had not determined the share count or offering price when it made that announcement..",
+    "Levine's concerns extend beyond the proposed listing. In May, his office published an assessment of AI's potential effects on New York City's employment, wages and tax receipts. He called for stronger financial reserves to help the city withstand possible economic disruption..",
+    "Anthropic is reportedly targeting a November debut, but that timing remains unconfirmed by the company in the materials reviewed. There is also no verified announcement that Anthropic has agreed to Levine's requested pause.."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-c166c3a6ac98",
+   "companies": [
+    "higgsfield"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Higgsfield on X"
+    ]
+   ],
+   "outlets": [
+    "Higgsfield on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T20:52:28.000Z",
+   "headline": "Higgsfield introduces lower-cost Genjutsu Lite video editing",
+   "dek": "Higgsfield introduced Genjutsu Lite, a cheaper option for inserting a person from a photo into an existing video.",
+   "body": [
+    "Higgsfield has introduced Genjutsu Lite, expanding its video editing lineup with a version it describes as faster and cheaper. The tool lets users place a person from a reference photo into an existing video.",
+    "In its launch announcement, Higgsfield said generation costs are reduced by a factor of 3.5 at 720p and five at 1080p. Those figures are company claims, rather than independently measured savings.",
+    "The existing Genjutsu tools can transfer movement from a reference clip or replace selected elements within a scene. Lite adds a lower-cost option to that product family.",
+    "Higgsfield said Lite is available through its platform and API. The company also announced free trials for both Genjutsu versions in selected regions, without naming those regions in the supplied announcement."
+   ],
+   "company": "higgsfield"
+  },
+  {
+   "id": "s-c1e94fc83136",
+   "companies": [
+    "google"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-13"
+    ],
+    [
+     "Source",
+     "Google AI Blog"
+    ]
+   ],
+   "outlets": [
+    "Google AI Blog"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-13T16:00:00.000Z",
+   "headline": "Google expands Gemini 4 Argon access to developers, businesses and subscribers",
+   "dek": "Google opened broader access to Gemini 4 Argon on October 13, with introductory API pricing running through November 30.",
+   "body": [
+    "Google began expanding access to Gemini 4 Argon on October 13. The model is available to developers and businesses through its API, while Google AI Pro and Ultra subscribers receive access in the Gemini app and Search's AI Mode. Google said Argon is designed for demanding work in programming, research and professional services.",
+    "The introductory API rates are $2 for each million input tokens and $10 for each million output tokens. Google's developer documentation specifies a shared input and output capacity of roughly one million tokens, with settings that control reasoning effort.",
+    "The broader release follows an initial rollout to selected cybersecurity defenders through Google's Fairwind program. Google said that early access allowed defenders and its internal teams to identify software vulnerabilities before the model reached more users.",
+    "The introductory pricing ends November 30, after which the input and output rates double to $4 and $20 per million tokens. Google also said more models will follow in the Gemini 4 family, without announcing their release dates."
+   ],
+   "company": "google"
+  },
+  {
+   "id": "s-c3951caf5cc6",
+   "companies": [
+    "suno"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "Suno on X"
+    ]
+   ],
+   "outlets": [
+    "Suno on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-23T23:44:45.000Z",
+   "headline": "Suno spotlights virtual artist DEATHPIXIE and her creators",
+   "dek": "Suno introduced DEATHPIXIE, a fictional performer whose music and animated identity are developed by human creators.",
+   "body": [
+    "Suno has spotlighted DEATHPIXIE, introducing the performer as a rapper whose fictional home is New Tokyo. The introduction focuses on both the character and the people creating her music and identity.",
+    "DEATHPIXIE's established project involves animation, songwriting and music production. Her music spans several electronic styles, including trap, phonk and dubstep, and she signed with deadmau5's mau5trap label in 2025.",
+    "The character already has a recorded catalog, including the EP ASYLUM, released in October 2025. The available material does not establish how Suno's tools were used in her work or identify a new release tied to the introduction."
+   ],
+   "company": "suno"
+  },
+  {
+   "id": "s-c3fd8ec72f71",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-19"
+    ],
+    [
+     "Source",
+     "India Today"
+    ]
+   ],
+   "outlets": [
+    "India Today"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-19T03:37:31.000Z",
+   "headline": "OpenAI reportedly developing humanoid robots, with a demo targeted for 2027",
+   "dek": "OpenAI is reportedly developing humanoid robots, while Sam Altman has indicated a possible 2027 demonstration ahead of broader deployment.",
+   "body": [
+    "OpenAI is reportedly developing its own humanoid robots, with CEO Sam Altman pointing to a demonstration in 2027. Altman said wider use would take several more years, separating the demonstration target from practical deployment.",
+    "The reported effort centers on developing the intelligence needed to control a robot. Its physical design, specific capabilities and commercial release schedule remain undisclosed.",
+    "The work fits Altman's broader expectation that AI will move into physical tasks. In an earlier essay, he identified 2027 as a possible milestone for capable robots, but framed that outlook as a prediction.",
+    "The next proposed milestone is a demonstration rather than a product available for purchase. OpenAI has not announced when customers could obtain a humanoid robot or what the planned demonstration would involve."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-c579b9b64943",
+   "companies": [
+    "elevenlabs"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "ElevenLabs on X"
+    ]
+   ],
+   "outlets": [
+    "ElevenLabs on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-10T16:00:02.000Z",
+   "headline": "ElevenLabs adds reusable brand guidelines to ElevenCreative",
+   "dek": "ElevenCreative's new Brand Kit lets teams save visual assets and rules for use across image and video generation.",
+   "body": [
+    "ElevenLabs has introduced Brand Kit in ElevenCreative, allowing teams to store a brand's visual guidelines for repeated use. The company says the feature is available now. Its announcement was published October 9..",
+    "Each kit can contain logos, a color palette, typefaces, example imagery and instructions governing their use. Users select a saved kit with an @ mention when prompting the image and video tools, Flows or the ElevenCreative agent. Those assets and instructions then guide the generated output..",
+    "The feature addresses the need to repeatedly describe a brand's appearance when creating AI content. Kits are shared within a workspace, giving team members access to the same guidelines. Agencies and other teams handling several brands can maintain separate kits for different clients..",
+    "ElevenLabs says it is developing support for brand voice and sound as a future extension. The announcement gives no release date for those additions.."
+   ],
+   "company": "elevenlabs"
+  },
+  {
+   "id": "s-c6a93548fc9b",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "Breakingthenews.net"
+    ]
+   ],
+   "outlets": [
+    "Breakingthenews.net"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T17:04:00.000Z",
+   "headline": "Meta launches Muse Wonder models for coding and longer-running AI tasks",
+   "dek": "Meta introduced two Muse Wonder models, adding memory and task-management capabilities with initial access through its developer and coding products.",
+   "body": [
+    "Meta introduced Muse Wonder and Muse Wonder Full on October 12, describing them as its strongest AI models so far. The company said they target coding and complex personal and professional tasks.",
+    "Muse Wonder became available through the Meta Model API and Muse Code, while Wonder Full launched for Muse Code subscribers. Meta said Active Memory carries relevant information between conversations. A second capability, Active Focus, is designed to help agents recover from mistakes and continue difficult assignments.",
+    "The models build on Muse Spark and follow an overhaul of Meta's AI efforts that began 14 months earlier. Meta described uses including interpreting leases, handling insurance paperwork and developing applications, although those capabilities remain company claims.",
+    "Meta plans to bring Muse Wonder into its Muse assistant, starting with subscribers, but did not give a specific rollout date. The company also said it would publish additional safety evaluations."
+   ]
+  },
+  {
+   "id": "s-c7ec7f52612c",
+   "companies": [
+    "tesla"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-12"
+    ],
+    [
+     "Source",
+     "Bloomberg.com"
+    ]
+   ],
+   "outlets": [
+    "Bloomberg.com"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-12T12:14:34.000Z",
+   "headline": "US regulators review claims that Tesla robotaxis speed through school zones",
+   "dek": "NHTSA is evaluating a petition alleging Tesla robotaxis exceed school-zone speed limits before deciding whether to open a formal investigation.",
+   "body": [
+    "US vehicle safety regulators are reviewing allegations that Tesla robotaxis drive above posted limits when school-zone restrictions are active. The National Highway Traffic Safety Administration is evaluating a petition seeking a formal investigation, rather than announcing a completed finding of a defect.",
+    "The petition concerns 2026 Model Y and Cybercab vehicles. The petitioner supplied links to three videos to support the allegations, which remain unproven.",
+    "The review comes alongside a separate federal examination of Cybercab safety certification. NHTSA announced that inquiry in September after Tesla deployed the vehicles commercially in Austin, saying it would examine the basis for the company’s claim that Cybercab meets federal vehicle standards.",
+    "For the school-zone allegations, NHTSA will assess the submitted material before deciding whether to approve the requested investigation. The petition review does not itself establish that a recall or other corrective action is warranted."
+   ],
+   "company": "tesla"
+  },
+  {
+   "id": "s-c847b7aa08b1",
+   "companies": [
+    "cognition"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "Cognition on X"
+    ]
+   ],
+   "outlets": [
+    "Cognition on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-23T16:36:57.000Z",
+   "headline": "Cognition announces Devin Desktop refresh focused on agent management",
+   "dek": "Cognition announced a Devin Desktop refresh aimed at improving the interface developers use to manage coding agents.",
+   "body": [
+    "Cognition announced a refreshed Devin Desktop app, describing an update focused on making its agent management interface easier to use. The announcement emphasizes interface refinement without providing performance measurements.",
+    "The app brings together coding agents running on a developer’s computer and in the cloud. Its existing workspace includes tools for assigning tasks, checking progress and reviewing code, alongside a full editor. Cognition describes these capabilities on its.",
+    "Cognition introduced Devin Desktop in June 2026 as the successor to Windsurf. Its design combines agent supervision with direct code editing, while shared project spaces let related agents work with common context. The company’s also established support for compatible outside agents.",
+    "The refresh announcement does not specify a version number or detailed rollout schedule. Those details remain unconfirmed, as does the precise list of changes included in this update."
+   ],
+   "company": "cognition"
+  },
+  {
+   "id": "s-d02a2aa24396",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-09"
+    ]
+   ],
+   "outlets": [],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-09T21:13:46.000Z",
+   "headline": "ElevenLabs launches synthetic voice detection for enterprise calls",
+   "dek": "ElevenLabs is offering AI voice detection to selected enterprise customers, with a broader enterprise rollout planned for later in October.",
+   "body": [
+    "ElevenLabs introduced synthetic voice detection in ElevenAgents on October 9. Initial access is available to enterprise customers working with its Forward Deployed Engineering team.",
+    "The company says the feature examines speech shortly after a call begins to classify the voice as human or artificial. It processes live audio without requiring a watermark. Businesses can configure rules to route automated callers separately or restrict sensitive account actions.",
+    "Alongside the launch, ElevenLabs joined the Personal Agent Protocol initiative as a design partner. Meta and Sierra lead the group, which is developing standards for identifying agents, establishing whom they represent and defining their permissions.",
+    "ElevenLabs plans to make detection configurable for more enterprise customers later in October. It also intends to support agents that identify themselves as the standards develop. The rollout plans are detailed in."
+   ]
+  },
+  {
+   "id": "s-d36a4c39406d",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Yahoo! Finance Canada"
+    ]
+   ],
+   "outlets": [
+    "Yahoo! Finance Canada"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T09:46:40.000Z",
+   "headline": "ByteDance, Tencent and Alibaba reportedly order over $35 billion in Nvidia cards",
+   "dek": "Three Chinese technology companies reportedly ordered more than 3 million Nvidia graphics cards, but supply constraints could limit deliveries.",
+   "body": [
+    "ByteDance, Tencent and Alibaba reportedly placed orders for Nvidia graphics cards carrying a combined list value above $35 billion. People familiar with the purchases say the companies requested more than 3 million RTX PRO 5500 cards. The quantities and value remain unconfirmed by the companies.",
+    "The cards reportedly cost roughly $11,400 apiece. The reported total represents the potential value of the requested hardware, rather than confirmed shipments or revenue. Nvidia is said to have warned customers that production plans cannot accommodate demand.",
+    "Nvidia describes the RTX PRO 5500 as a Blackwell workstation product with 84 GB of GDDR7 memory. Its supported applications include running language models, generating content and processing graphics. The reported purchases come as Chinese technology companies seek computing capacity amid restrictions on access to more advanced American AI chips.",
+    "Delivery volumes remain uncertain. People familiar with the discussions say Nvidia has indicated that some partners could receive just 5% to 10% of their requested quantities. The companies have not publicly established a delivery schedule for these orders."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-d4c365572f4a",
+   "companies": [
+    "ollama"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "Ollama on X"
+    ]
+   ],
+   "outlets": [
+    "Ollama on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-23T17:06:57.000Z",
+   "headline": "Ollama adds NVIDIA’s compact Nemotron 3.5 Bolt E4B model",
+   "dek": "NVIDIA’s smaller Bolt model is available through Ollama for local conversations and tasks that use external tools.",
+   "body": [
+    "Ollama now offers NVIDIA’s Nemotron 3.5 Bolt E4B, a compact model designed for conversations and tool-based tasks on local computers. Its listing includes support for Windows, Linux and Apple Silicon.",
+    "Ollama describes E4B as having 8 billion parameters, with 4 billion effective, and says NVIDIA developed it through additional training of Gemma 4 E4B. The model supports instruction following and tasks involving several exchanges with tools. A companion draft model can accelerate generation through speculative decoding.",
+    "E4B joins a larger Bolt variant in NVIDIA’s Nemotron 3.5 family. NVIDIA positions the smaller model for applications including local voice assistants, interactive characters and embedded interfaces, and had scheduled its availability for October 23. Developers can now select the E4B variant in Ollama for local deployment."
+   ],
+   "company": "ollama"
+  },
+  {
+   "id": "s-d88fd01a7305",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "NVIDIA Blog"
+    ]
+   ],
+   "outlets": [
+    "NVIDIA Blog"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T05:00:00.000Z",
+   "headline": "Barcelona AI accelerator expands startup support and Nvidia access",
+   "dek": "Barcelona Supercomputing Center is expanding its AI startup accelerator across Spain, with some services now accessible through Nvidia Inception.",
+   "body": [
+    "Barcelona Supercomputing Center's AI accelerator has moved beyond its pilot, offering startups computing resources, training and technical guidance. Nvidia said on October 19 that its Inception portal now provides access to selected BSC AI Factory services.",
+    "Nvidia highlighted three participants recognized during the pilot: Qatium, OneCareAI and Avatia. Their projects cover water utility operations, identifying possible heart rhythm problems in ECG recordings, and pharmaceutical information systems. Qatium trained its proprietary models using the MareNostrum 5 supercomputer.",
+    "The national expansion follows a pilot restricted to Barcelona startups. Spain's digital transformation ministry is providing 2.3 million euros for a 14-week program selecting as many as 100 companies, with locations in Barcelona, Bilbao, Madrid and Malaga. Participants will receive business advice alongside technical support from BSC and partners Nvidia and AWS.",
+    "Applications close November 9, and selected companies are scheduled to begin December 2 with an event in Barcelona. Further editions planned over the following two years aim to bring total participation to 400 Spanish startups."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-dbaa90254253",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T00:00:00.000Z",
+   "headline": "OpenAI acquires Orchestra Bio to expand drug development tools",
+   "dek": "OpenAI has acquired Orchestra Bio and plans to combine its drug development operations platform with its Rosalind research tools.",
+   "body": [
+    "OpenAI announced on October 20 that it had acquired Orchestra Bio, which develops software for coordinating drug development. Orchestra's employees and technology will join OpenAI's Rosalind effort for life sciences research. The announcement did not disclose a purchase price.",
+    "Orchestra uses AI agents to monitor studies, track progress and help program leaders assess problems. OpenAI described how a manufacturing failure can disrupt a clinical trial, with agents identifying affected schedules and comparing possible responses. People remain responsible for deciding how to proceed.",
+    "The acquisition adds operational coordination to Rosalind's scientific capabilities. GPT-Rosalind supports reasoning about biology and chemistry, while Rosalind Workbench connects research tools and data for analyzing findings and planning experiments.",
+    "OpenAI said the combined effort would develop agents that connect research findings with subsequent studies and decisions. The announcement did not specify when those integrated capabilities would become available."
+   ],
+   "company": "openai"
+  },
+  {
+   "id": "s-dbf76f41da96",
+   "companies": [
+    "nvidia"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Fortune"
+    ]
+   ],
+   "outlets": [
+    "Fortune"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T16:09:00.000Z",
+   "headline": "Jensen Huang says he would accept a potential $8 billion California tax bill",
+   "dek": "Nvidia's CEO described the ability to pay billions in taxes as a privilege as California prepares to vote on a proposed billionaire wealth tax.",
+   "body": [
+    "Nvidia CEO Jensen Huang said he would accept a potential $8 billion tax obligation spread across five years if California approves its proposed billionaire levy. In an interview, he described having the resources to pay that amount as a privilege and a responsibility. His remarks concerned a possible future obligation, not an announced payment.",
+    "Huang credited opportunities in the United States with helping him obtain an education and become an entrepreneur. He said poverty worried him more than taxation and expressed willingness to contribute more as his success grows.",
+    "California's Proposition 40 would impose a single levy of 5% on covered taxpayers whose assets exceed $1 billion, with most proceeds directed toward healthcare. The state's official summary estimates temporary receipts totaling tens of billions of dollars, alongside a possible recurring decline in income-tax revenue of under $1 billion annually.",
+    "Voters will decide the measure on November 3, 2026. The outcome will determine whether California introduces the proposed wealth tax; Huang's willingness to pay does not establish his eventual liability."
+   ],
+   "company": "nvidia"
+  },
+  {
+   "id": "s-e44aee2d4402",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "Ars Technica"
+    ]
+   ],
+   "outlets": [
+    "Ars Technica"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-23T17:18:31.000Z",
+   "headline": "Intel wins one-year waiver to maintain foreign-made robots in US chip plants",
+   "dek": "The FCC granted Intel a limited waiver for factory robots after the chipmaker warned that restrictions could disrupt domestic production.",
+   "body": [
+    "Intel has secured a one-year FCC waiver allowing specified changes to foreign-made robotic vehicles inside its US chip factories. The October 22 decision addresses equipment Intel said was essential to manufacturing and difficult to replace.",
+    "The vehicles carry materials through semiconductor facilities. Intel sought relief on October 16 because it was uncertain whether its equipment fell under restrictions on advanced robotics manufactured abroad. Its request covered particular hardware changes and updates to software and firmware.",
+    "The FCC added foreign-produced advanced robotic equipment to its restricted list in July. Earlier relief permitted some software and firmware updates but did not cover hardware modifications. Intel said suitable domestic replacements had not been proven and that replacing the vehicles would take years.",
+    "The exemption applies only to the vehicles and changes identified in Intel’s filing. The machines must remain inside Intel’s facilities under its control, and modified units cannot be marketed or sold. The decision leaves the broader restrictions in place."
+   ]
+  },
+  {
+   "id": "s-e66e9796ba6b",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-22"
+    ]
+   ],
+   "outlets": [],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-22T14:30:24.000Z",
+   "headline": "Google releases AI forest map with annual land-use tracking",
+   "dek": "Google’s ForTy map distinguishes forest types at 10-meter resolution, alongside an early dataset tracking annual changes from 2017 through 2025.",
+   "body": [
+    "Google DeepMind and Google Research released Forest Typology 2020, or ForTy, on October 22. The global map classifies land in 10-meter squares, distinguishing natural forests from plantations and agricultural uses. An accompanying early-release dataset tracks annual changes from 2017 through 2025.",
+    "Developed with WRI and IIASA, the map separates primary forests, naturally regrowing forests, planted forests and intensive plantations. It also identifies tree-based agriculture and other land. Google said testing across more than 9,000 sites found 90% accuracy for forest-type classification.",
+    "The distinction matters because replacing natural woodland with commercial trees can leave an area looking green while changing its ecological value. The annual dataset is designed to show those transitions, including conversion to plantations or farms.",
+    "Both datasets are available through Google Earth Engine with an open license. Google plans to refine the annual series with partners and users over the coming months."
+   ]
+  },
+  {
+   "id": "s-e77e9ae83492",
+   "companies": [],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "The Verge"
+    ]
+   ],
+   "outlets": [
+    "The Verge"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-10T18:52:07.000Z",
+   "headline": "DistroKid confirms song removals tied to UMG claims as artists question takedowns",
+   "dek": "DistroKid says UMG claims prompted song removals, while artists say recordings disappeared without warning or adequate explanations.",
+   "body": [
+    "DistroKid has confirmed that claims from Universal Music Group prompted it to remove recordings. Amanda Ferri, who leads artist services at DistroKid, described the affected catalog as small and said the company disputes the allegations behind UMG's lawsuit.",
+    "Musician McGwire says six of his songs disappeared without notification. He says the removals included a licensed Stevie Wonder cover and a recording challenged over an alleged sample of a song released two years later. Those accounts remain artist claims, rather than established findings about the recordings' rights.",
+    "UMG filed its lawsuit in Delaware federal court on September 15. It alleges copyright infringement and deceptive practices involving music distributed through DistroKid. Its complaint distinguishes disclosed AI music from material it alleges is misleadingly presented as human-created work.",
+    "DistroKid says it is working to reduce the disruption while preserving artists' ability to distribute music. Its statement does not give a restoration timetable or specify how many recordings were removed."
+   ]
+  },
+  {
+   "id": "s-ea303050d67e",
+   "companies": [
+    "anthropic"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "TechCrunch"
+    ]
+   ],
+   "outlets": [
+    "TechCrunch"
+   ],
+   "ours": true,
+   "kind": "rumor",
+   "badge": "Rumor archive",
+   "date": "2026-10-23T16:02:43.000Z",
+   "headline": "Anthropic backers reportedly hold multibillion-dollar stakes ahead of proposed IPO",
+   "dek": "Iconiq, Menlo and Spark reportedly hold Anthropic stakes worth billions, though the estimates represent paper wealth ahead of a proposed IPO.",
+   "body": [
+    "Several Anthropic investors reportedly hold stakes valued at billions of dollars as the Claude developer prepares for a possible public offering. The estimates reflect private share valuations, rather than proceeds from completed stock sales.",
+    "Iconiq reportedly invested more than $6 billion and holds shares valued at approximately $17 billion. Menlo Ventures' holding is reportedly valued at $14 billion, while Spark Capital's stake is said to be worth $7 billion following an initial $75 million investment in 2023. These figures have not been confirmed by Anthropic.",
+    "The estimates use Anthropic's latest private financing as their benchmark. In May, the company announced a $65 billion fundraising that valued the business at $965 billion after the investment. Anthropic said the money would support research, computing capacity and products as demand for Claude expanded.",
+    "Anthropic announced in June that it had confidentially submitted IPO registration documents to US securities regulators. At that time, it had not determined the offering's share count or price and said a listing depended on regulatory review, market conditions and other factors. The reported investor holdings therefore do not establish what those stakes would fetch in a public offering."
+   ],
+   "company": "anthropic"
+  },
+  {
+   "id": "s-ebdc37dde955",
+   "companies": [
+    "cognition"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-20"
+    ],
+    [
+     "Source",
+     "Cognition on X"
+    ]
+   ],
+   "outlets": [
+    "Cognition on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-20T16:32:41.000Z",
+   "headline": "Cognition profiles employees behind Devin, including its coffee chief",
+   "dek": "Cognition published employee profiles spanning engineering, recruiting, operations and its in-house coffee program.",
+   "body": [
+    "Cognition is highlighting the people behind Devin through a collection of seven employee profiles. The selection spans technical and support roles, including coffee program leader Michael Beyne and engineering recruiter Alex Dengler.",
+    "Other featured employees include engineering manager Willy Xiao, deployed engineer Daniella Grimberg and special projects engineer Nick Wong. Operations employee Salima Ghadimi describes joining when the company had ten people. Cognition says more than 130 people at the company have previously founded businesses.",
+    "The profiles also describe how employees use the company's technology internally. Technical staff member Jorge Zreik says Devin commits 98% of Cognition's code and handles office food requests through Slack. Those are employee descriptions of internal practices; the feature provides no independent assessment or timetable for a related product release."
+   ],
+   "company": "cognition"
+  },
+  {
+   "id": "s-f9a7df7dfb99",
+   "companies": [
+    "moonshot"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "Kimi on X"
+    ]
+   ],
+   "outlets": [
+    "Kimi on X"
+   ],
+   "ours": true,
+   "kind": "story",
+   "badge": "News archive",
+   "date": "2026-10-23T17:15:24.000Z",
+   "headline": "Kimi announces K3.1 Pro with upgrades for coding, 3D design and finance",
+   "dek": "Kimi says K3.1 Pro combines a million-token context window with improved coding, 3D modeling and financial analysis capabilities.",
+   "body": [
+    "Kimi has announced K3.1 Pro, describing it as its most capable open-weight model. The company says the multimodal system can handle a million tokens of context and targets complex coding, design and financial tasks.",
+    "The model uses a mixture-of-experts architecture with 2.8 trillion parameters in total and 104 billion active parameters. Kimi highlighted its ability to work on complete game projects using Unreal, Unity and Godot, alongside parametric modeling in Blender and CAD software.",
+    "For financial work, Kimi claims improved modeling accuracy and a 65% reduction in hallucinations. The announcement excerpt does not identify the comparison baseline or testing conditions, so that figure does not establish how reliably the model will perform across different financial tasks.",
+    "The specifications retain the total parameter count and context capacity of the earlier K3, putting the emphasis on improvements in practical performance. Kimi previously positioned K3 for extended coding assignments, reasoning and knowledge work. Details of K3.1 Pro's downloadable weights, licensing and release schedule could not be verified from the accessible official material."
+   ],
+   "company": "moonshot"
+  },
+  {
+   "id": "v-Ju-JyxDgV7g",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-10"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "video",
+   "badge": "Video",
+   "date": "2026-10-10T21:40:25.000Z",
+   "headline": "How Oracle Uses Codex to Help Business Users Get Answers",
+   "body": [
+    "OpenAI published this video on 2026-10-10."
+   ],
+   "youtubeId": "Ju-JyxDgV7g",
+   "image": "https://i.ytimg.com/vi/Ju-JyxDgV7g/mqdefault.jpg",
+   "company": "openai"
+  },
+  {
+   "id": "v-RB_hijXJhVA",
+   "companies": [
+    "google"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "江南春科技前沿"
+    ]
+   ],
+   "outlets": [
+    "江南春科技前沿"
+   ],
+   "ours": true,
+   "kind": "video",
+   "badge": "Video",
+   "date": "2026-10-23T04:00:28Z",
+   "headline": "諾獎科學家重磅訪談：通用 AI2030 年或將到來，舊的經濟規則有可能被推翻？",
+   "body": [
+    "江南春科技前沿 published this video on 2026-10-23."
+   ],
+   "youtubeId": "RB_hijXJhVA",
+   "image": "https://i.ytimg.com/vi/RB_hijXJhVA/mqdefault.jpg",
+   "company": "google"
+  },
+  {
+   "id": "v-a-7krP4rnBc",
+   "companies": [
+    "microsoft"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-09"
+    ],
+    [
+     "Source",
+     "NDTV"
+    ]
+   ],
+   "outlets": [
+    "NDTV"
+   ],
+   "ours": true,
+   "kind": "video",
+   "badge": "Video",
+   "date": "2026-10-09T06:00:11Z",
+   "headline": "Microsoft H1B Visa | JD Vance's BOLD Message To Satya Nadella: 'Don't Hire Indentured Servants'",
+   "body": [
+    "NDTV published this video on 2026-10-09."
+   ],
+   "youtubeId": "a-7krP4rnBc",
+   "image": "https://i.ytimg.com/vi/a-7krP4rnBc/mqdefault.jpg",
+   "company": "microsoft"
+  },
+  {
+   "id": "v-k1HRPESsyoM",
+   "companies": [
+    "nvidia",
+    "microsoft"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-08"
+    ],
+    [
+     "Source",
+     "Forbes Breaking News"
+    ]
+   ],
+   "outlets": [
+    "Forbes Breaking News"
+   ],
+   "ours": true,
+   "kind": "video",
+   "badge": "Video",
+   "date": "2026-10-08T18:14:16Z",
+   "headline": "BREAKING NEWS: Trump Awards Elon Musk, Jensen Huang, Sergei Brin, & Others National Medal Of Science",
+   "body": [
+    "Forbes Breaking News published this video on 2026-10-08."
+   ],
+   "youtubeId": "k1HRPESsyoM",
+   "image": "https://i.ytimg.com/vi/k1HRPESsyoM/mqdefault.jpg",
+   "company": "nvidia"
+  },
+  {
+   "id": "v-mEulEkuxCnM",
+   "companies": [
+    "openai"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-19"
+    ],
+    [
+     "Source",
+     "OpenAI"
+    ]
+   ],
+   "outlets": [
+    "OpenAI"
+   ],
+   "ours": true,
+   "kind": "video",
+   "badge": "Video",
+   "date": "2026-10-19T05:30:13.000Z",
+   "headline": "UK: This is the new ChatGPT Voice, powered by GPT Live",
+   "body": [
+    "OpenAI published this video on 2026-10-19."
+   ],
+   "youtubeId": "mEulEkuxCnM",
+   "image": "https://i.ytimg.com/vi/mEulEkuxCnM/mqdefault.jpg",
+   "company": "openai"
+  },
+  {
+   "id": "v-wXCH68-xs2w",
+   "companies": [
+    "microsoft"
+   ],
+   "topics": [],
+   "people": [],
+   "facts": [
+    [
+     "Published",
+     "2026-10-23"
+    ],
+    [
+     "Source",
+     "NDTV"
+    ]
+   ],
+   "outlets": [
+    "NDTV"
+   ],
+   "ours": true,
+   "kind": "video",
+   "badge": "Video",
+   "date": "2026-10-23T16:30:08Z",
+   "headline": "Nikhil Kamath Recalls Satya Nadella's Remark: 'I Don't Touch An Indian Product' In The US",
+   "body": [
+    "NDTV published this video on 2026-10-23."
+   ],
+   "youtubeId": "wXCH68-xs2w",
+   "image": "https://i.ytimg.com/vi/wXCH68-xs2w/mqdefault.jpg",
+   "company": "microsoft"
+  }
+ ],
+ "models": [
+  {
+   "slug": "claude-opus-4-7",
+   "model": "Claude Opus 4.7",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 14,
+     "rating": 1490,
+     "votes": 64030
+    },
+    "hard": {
+     "pos": 13,
+     "rating": 1506,
+     "votes": 42887
+    }
+   },
+   "score": 34.2,
+   "rank": 15,
+   "asOf": "2026-11-23T14:11:41.768Z"
+  },
+  {
+   "slug": "glm-5-3-flash",
+   "model": "GLM 5.3 Flash",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 28,
+     "rating": 1472,
+     "votes": 57426
+    },
+    "hard": {
+     "pos": 20,
+     "rating": 1491,
+     "votes": 36417
+    },
+    "coding": {
+     "pos": 35,
+     "rating": 1611,
+     "votes": 24928
+    }
+   },
+   "score": -30.7,
+   "rank": 40,
+   "asOf": "2026-11-23T14:11:41.768Z"
+  },
+  {
+   "slug": "qwen3-8-flash-next",
+   "model": "Qwen 3.8 Flash Next",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 20,
+     "rating": 1629,
+     "votes": 8866
+    },
+    "agent": {
+     "pos": 33,
+     "rating": -3.3,
+     "votes": 105281
+    }
+   },
+   "score": -25,
+   "rank": 34,
+   "asOf": "2026-10-26T12:01:46.156Z"
+  }
+ ]
+}

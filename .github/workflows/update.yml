@@ -100,6 +100,17 @@ jobs:
       - name: Verify build
         run: node scripts/verify-build.mjs
 
+      - name: Preserve published pages before deploying
+        working-directory: data
+        run: |
+          mv ../out/data/published-pages.json published-pages.json
+          git add published-pages.json
+          if ! git diff --cached --quiet; then
+            git commit -qm "Preserve published page history"
+            for i in 1 2 3; do git push origin HEAD:data && exit 0; sleep 5; done
+            exit 1
+          fi
+
       - name: Publish status file
         run: node -e 'const m=require("./data/meta.json");require("fs").writeFileSync("out/status.json",JSON.stringify({lastUpdated:m.lastUpdated,lastAttempt:m.lastAttempt,lastAttemptOk:m.lastAttemptOk,counts:m.counts,failing:m.failing,rankingsAt:(()=>{try{return require("./data/rankings.json").generatedAt}catch{return null}})(),marketsAt:(()=>{try{return require("./data/markets.json").generatedAt}catch{return null}})(),resetsAt:(()=>{try{return require("./data/xresets.json").fetchedAt}catch{return null}})(),labxAt:(()=>{try{return require("./data/labx.json").fetchedAt}catch{return null}})(),copyAt:(()=>{try{return require("./copy/copy.json").updatedAt}catch{return null}})(),copyBacklog:(()=>{try{return require("./out/data/copy-queue.json").count}catch{return null}})(),digestDay:(()=>{try{return require("./data/notify-state.json").digestDay??null}catch{return null}})(),digestRecipients:(()=>{try{return require("./data/notify-state.json").digestRecipients??0}catch{return 0}})(),emailsToday:(()=>{try{return require("./data/notify-state.json").sentToday??0}catch{return 0}})()}))'
 

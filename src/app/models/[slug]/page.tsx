@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { board, boardsPublished, companyBySlug, frontier, frontierBySlug, releaseFor, stories, type FrontierModel } from "@/lib/data";
+import { historicalModels, allModels, board, boardsPublished, companyBySlug, frontier, frontierBySlug, releaseFor, stories, type FrontierModel } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
 import { Section, Stat } from "@/components/Blocks";
 import { StoryList } from "@/components/Story";
@@ -10,10 +10,13 @@ import { Logo } from "@/components/Logo";
 // A reference page for each model on the frontier list.
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return frontier.map((m) => ({ slug: m.slug }));
+  return allModels.map((m) => ({ slug: m.slug }));
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const m = frontierBySlug((await params).slug);
+  const { slug } = await params;
+  const m = frontierBySlug(slug);
+  const past = historicalModels.find(x => x.slug === slug);
+  if (past) return { title: `${past.model} ranking on ${fmtDate(past.asOf)}`, description: `Archived ${past.orgName} benchmark results for ${past.model} and the latest model leaderboard.`, alternates: { canonical: `/models/${past.slug}/` } };
   return m ? { title: `${m.model}: #${m.rank} Frontier AI Model, Rankings and Release`, description: `How ${m.model} by ${m.orgName} ranks right now: #${m.rank} on the frontier list, its placing for coding, agents, overall chat and hard prompts, when it was released and the latest news.`, alternates: { canonical: `/models/${m.slug}/` } } : {};
 }
 
@@ -55,8 +58,23 @@ function boardBars(m: FrontierModel, id: string): Bar[] {
 }
 
 export default async function ModelPage({ params }: { params: Promise<{ slug: string }> }) {
-  const m = frontierBySlug((await params).slug);
-  if (!m) notFound();
+  const { slug } = await params;
+  const m = frontierBySlug(slug);
+  if (!m) {
+    const past = historicalModels.find(x => x.slug === slug);
+    if (!past) notFound();
+    return <article className="mx-auto max-w-2xl py-6">
+      <div className="kicker">Ranking archive · {fmtDate(past.asOf)}</div>
+      <h1 className="mt-2 text-3xl font-extrabold">{past.model}</h1>
+      <p className="mt-3 text-muted">{past.orgName} ranked #{past.rank} with this model in our {fmtDate(past.asOf)} snapshot. The current list has changed since then.</p>
+      <div className="card my-6 divide-y divide-line">
+        {Object.entries(past.boards).map(([key, row]) => <div key={key} className="flex justify-between gap-3 p-4">
+          <span className="capitalize">{board(key)?.label ?? key}</span><strong>#{row.pos} · {row.votes.toLocaleString("en-US")} votes</strong>
+        </div>)}
+      </div>
+      <Link href="/models/" className="font-bold text-accent">Compare current AI models →</Link>
+    </article>;
+  }
   const co = m.company ? companyBySlug(m.company) : undefined;
   const rel = releaseFor(m.model);
   const words = m.model.toLowerCase();

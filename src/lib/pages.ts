@@ -1,5 +1,5 @@
 import { resetPageTitle } from "./resetSeo";
-import { NOW, foldedInto, allReleases, companyBySlug, pageId, releaseLines, resetHistory, rumors, stories, videos, type Story } from "./data";
+import { priorPages, NOW, foldedInto, allReleases, companyBySlug, pageId, releaseLines, resetHistory, rumors, stories, videos, type Story } from "./data";
 import { allUpdates, cleanTitle } from "./updates";
 import { majorOutlets } from "./major";
 import { daysBetween, fmtDate } from "./format";
@@ -138,6 +138,15 @@ export function pageItems(): PageItem[] {
     });
   }
 
+  // Keep published URLs independent of the news window and release rankings.
+  // A partial feed item cannot displace a previously complete article.
+  const saved = new Map<string, PageItem>();
+  for (const p of priorPages) if (!saved.has(pageId(p.id))) saved.set(pageId(p.id), p);
+  for (let i = 0; i < out.length; i++) {
+    const previous = saved.get(pageId(out[i].id));
+    if (previous && !isIndexablePage(out[i])) out[i] = previous;
+  }
+  out.push(...saved.values());
   const ids = new Set<string>();
   cache = out.filter((p) => { const k = pageId(p.id); if (ids.has(k)) return false; ids.add(k); return true; });
   return cache;

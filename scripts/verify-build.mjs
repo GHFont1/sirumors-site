@@ -56,3 +56,14 @@ for (const [slug, company] of [["codex", "openai"], ["claude", "anthropic"]]) {
   }
 }
 console.log(`Verified ${urls.length} sitemap destinations and ${xr.events.length} reset records`);
+const archive = JSON.parse(readFileSync("out/data/published-pages.json", "utf8"));
+const prior = existsSync("data/published-pages.json") ? JSON.parse(readFileSync("data/published-pages.json","utf8")) : { pages: [], models: [] };
+const restored = JSON.parse(readFileSync("config/recovered-pages.json","utf8"));
+const paths = new Set(urls.map(u => new URL(u).pathname));
+const archived = new Set([...archive.pages.map(p => `/n/${p.id.replace(/[^a-zA-Z0-9._-]/g, "-")}/`), ...archive.models.map(m => `/models/${m.slug}/`)]);
+for (const snapshot of [prior, restored, archive]) {
+  for (const path of [...snapshot.pages.map(p => `/n/${p.id.replace(/[^a-zA-Z0-9._-]/g, "-")}/`), ...snapshot.models.map(m => `/models/${m.slug}/`)]) {
+    if (!paths.has(path) || !archived.has(path)) throw new Error(`Lost published page: ${path}`);
+  }
+}
+console.log(`Archive covers ${archived.size} published pages`);

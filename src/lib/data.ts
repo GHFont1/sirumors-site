@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import type { PageItem } from "./pages";
 import entities from "../../config/entities.json";
 import { isMajor, majorOutlets } from "./major";
 import { sig, similar } from "./similar";
@@ -151,6 +152,17 @@ export type Outcome = { name: string; yes: number; change: number | null; volume
 export type Market = { id: string; slug: string; title: string; url: string; image: string | null; volume: number; volume24h: number; endDate: string | null; binary: boolean; outcomes: Outcome[]; priority: number };
 const rankingsData = load<{ generatedAt?: string; published?: string; boards: Board[]; frontier?: FrontierModel[]; labs?: FrontierModel[] }>("rankings.json", { boards: [] });
 export const frontier = rankingsData.frontier ?? [];
+type HistoricalModel = FrontierModel & { asOf: string };
+type PageArchive = { pages: PageItem[]; models: HistoricalModel[] };
+// Never silently replace a damaged archive with an empty snapshot.
+const recovered: PageArchive = JSON.parse(readFileSync(join(process.cwd(), "config", "recovered-pages.json"), "utf8"));
+const archiveFile = join(DATA, "published-pages.json");
+const archive: PageArchive = existsSync(archiveFile) ? JSON.parse(readFileSync(archiveFile, "utf8")) : { pages: [], models: [] };
+export const priorPages = [...archive.pages, ...recovered.pages];
+const currentSlugs = new Set(frontier.map(m => m.slug));
+export const historicalModels = [...new Map([...recovered.models, ...archive.models]
+  .filter(m => !currentSlugs.has(m.slug)).map(m => [m.slug, m])).values()];
+export const allModels = [...frontier, ...historicalModels];
 /** Each lab's best model and its place on the full frontier list (Grok, DeepSeek and the rest included). */
 export const labBest = rankingsData.labs ?? [];
 export const frontierBySlug = (s: string) => frontier.find((m) => m.slug === s);
