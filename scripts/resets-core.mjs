@@ -43,6 +43,8 @@ const SOON = /(global )?reset (landing|coming|by eod)|we.?ll reset usage limits|
 const GEN = /\b(we(.ve| have)? (also |just )?reset|reset (all |your |usage |rate |the )*limits|limits (are|have been|were) (now )?reset|rate.?limit reset|usage reset|reset tokens?)\b/i;
 const BANKED = /banked|save and use|whenever you (choose|want)|reset token/i;
 export function classify(t) {
+  // A listing in a third-party calendar does not confirm delivery.
+  if (t.curated && /^(?:landing|lands) tomorrow\b/i.test(t.text.trim())) return "soon";
   if (t.curated) return "done";
   if (!/reset/i.test(t.text) || NOT.test(t.text)) return null;
   if (t.company !== "openai" || !["thsottiaux", "codexresets_"].includes(t.handle)) return GEN.test(t.text) && !/\?\s*$/.test(t.text.trim()) ? "done" : null;
@@ -63,10 +65,10 @@ export function headline(list) {
     const base = list.some((t) => BANKED.test(t.text)) ? `${p}: a banked usage reset you can use any time` : `${p} usage limits reset for all users`;
     return why ? `${base} (${why})` : base;
   }
-  const banked = list.some((t) => t.curated === "banked" || /banked reset/i.test(t.text));
+  const banked = list.some(isBanked);
   const day = list.map((t) => t.text.match(/^day (\d+)\s*\//i)?.[1]).find(Boolean);
   const pro = list.find((t) => /pro 500/i.test(t.text));
-  if (banked) return "Banked reset loaded into every paid account";
+  if (banked) return "Codex banked reset for eligible accounts";
   if (list.some((t) => /vote|demands a reset/i.test(t.text))) return "Community vote: full usage reset for paid plans";
   if (day) return `Day ${day} of "28 Days": full usage reset for paid plans`;
   if (list.some((t) => /all paid|paid users|paid chatgpt/i.test(t.text))) return "Global usage reset for all paid ChatGPT and Codex plans";
@@ -74,7 +76,7 @@ export function headline(list) {
   return "Global Codex usage reset";
 }
 
-const isBanked = (t) => t.curated === "banked" || /banked/i.test(t.text);
+const isBanked = (t) => t.curated === "banked" || (/banked/i.test(t.text) && !/^.{0,6}Codex limits just reset\./iu.test(t.text));
 export function events(tweets) {
   const hits = tweets.map((t) => ({ ...t, kind: classify(t) })).filter((t) => t.kind).sort((a, b) => a.at.localeCompare(b.at));
   const groups = [];
@@ -82,7 +84,9 @@ export function events(tweets) {
     // Each lab's resets cluster on their own.
     const g = [...groups].reverse().find((x) => x[0].company === t.company);
     // An announcement and its "propagated" follow-up belong to one reset.
-    if (g && Date.parse(t.at) - Date.parse(g[g.length - 1].at) < 20 * 3600000 && !(g.some((x) => x.kind === "done") && isBanked(t) !== g.some(isBanked))) g.push(t);
+    // Keep independently catalogued announcements at their published URLs.
+    const standalone = (post) => post.curated && post.kind === "soon";
+    if (g && !standalone(t) && !g.some(standalone) && Date.parse(t.at) - Date.parse(g[g.length - 1].at) < 20 * 3600000 && !(g.some((x) => x.kind === "done") && isBanked(t) !== g.some(isBanked))) g.push(t);
     else groups.push([t]);
   }
   return groups.map((g) => {
@@ -92,8 +96,8 @@ export function events(tweets) {
     return {
       id: `x-${g[0].id}`, company: g[0].company, product: PRODUCT[g[0].company] ?? g[0].company,
       date: (done ?? g[0]).at, announcedAt: g[0].at, status: done ? "done" : "coming",
-      banked: g.some((t) => t.curated === "banked" || (t.company === "openai" ? /banked/i : BANKED).test(t.text)),
-      title: headline(g), quote: tidy(src.text).slice(0, 220), url: src.url, by: src.handle, byName: src.name ?? src.handle,
+      banked: g.some((t) => t.company === "openai" ? isBanked(t) : BANKED.test(t.text)),
+      title: done ? headline(g) : (PRODUCT[g[0].company] ?? g[0].company) + " reset announcement", quote: tidy(src.text).slice(0, 220), url: src.url, by: src.handle, byName: src.name ?? src.handle,
       tweets: g.map((t) => ({ handle: t.handle, url: t.url, at: t.at })),
     };
   }).sort((a, b) => b.date.localeCompare(a.date));

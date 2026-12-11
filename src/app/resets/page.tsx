@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { resetSnippet } from "@/lib/resetSeo";
-import { ResetQuestions, ResetStatus } from "@/components/ResetAnswers";
+import { resetFacts, resetSnippet } from "@/lib/resetSeo";
+import { ResetStatus } from "@/components/ResetAnswers";
 import { NOW, resetHistory } from "@/lib/data";
-import { LabResets, RESET_LABS, ResetList } from "@/components/Boards";
-import { daysBetween } from "@/lib/format";
+import { LabResets, ResetList } from "@/components/Boards";
 import { Section, Stat } from "@/components/Blocks";
 
 const snippet = resetSnippet("resets");
@@ -17,23 +16,21 @@ export default function ResetsPage() {
   const all = resetHistory();
   const done = all.filter((r) => r.status === "done");
   const in30 = done.filter((r) => NOW - Date.parse(r.date) < 30 * 86400000);
-  const most = RESET_LABS.map(([slug, product]) => ({ product, n: in30.filter((r) => r.company === slug).length })).sort((a, b) => b.n - a.n)[0];
-  const oa = done.filter((r) => r.company === "openai").slice(0, 8);
-  const gaps = oa.map((r, i) => (i ? daysBetween(r.date.slice(0, 10), oa[i - 1].date.slice(0, 10)) : null)).filter((x): x is number => x != null && x > 0).sort((a, b) => a - b);
+  const { typicalGap } = resetFacts();
   return (
     <>
       <div className="kicker">Resets</div>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">AI usage resets, <span className="grad-text">every lab</span></h1>
-      <p className="mt-1 max-w-2xl text-muted">When ChatGPT and Codex, Claude, Grok or Gemini reset usage limits, straight from the lab or its staff on X. Checked every 30 minutes.</p>
+      <p className="mt-1 max-w-2xl text-muted">Full resets refresh usage for eligible accounts. Banked credits can be saved for later. We track public reports separately from your personal account timer.</p>
       <ResetStatus name="Codex" />
       <ResetStatus lab="anthropic" name="Claude" />
 
       <div className="mt-6"><LabResets items={all} /></div>
 
       <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <Stat label="Resets, last 30 days" value={in30.length} sub="All labs" tone="accent" />
-        <Stat label="Most generous lately" value={most?.n ? most.product : "—"} sub={most?.n ? `${most.n} in 30 days` : ""} />
-        <Stat label="Typical Codex gap" value={gaps.length ? `~${gaps[Math.floor(gaps.length / 2)]}d` : "—"} sub="Between recent OpenAI resets" />
+        <Stat label="Full resets" value={in30.filter((r) => !r.banked).length} sub="All labs · last 30 days" tone="accent" />
+        <Stat label="Banked credits" value={in30.filter((r) => r.banked).length} sub="Reports · last 30 days" />
+        <Stat label="Typical Codex gap" value={typicalGap ? `~${typicalGap}d` : "—"} sub="Between recent full resets" />
       </div>
 
       <Section title="Every reset" kicker="Newest first">
@@ -45,7 +42,9 @@ export default function ResetsPage() {
           {" "}Google&apos;s @GeminiApp, Logan Kilpatrick, Gemini CLI and Antigravity. A reset counts only when one of them posts it.
         </p>
       </Section>
-      <ResetQuestions name="Codex" />
+      <Section title="How we count usage resets" kicker="Method">
+        <p className="text-muted">We group related posts from the same lab into one record. An announcement stays separate from completed resets until we record a completion. The typical gap is the median number of days between recent full resets, excluding same-day gaps. It is not a schedule. Dates use UTC.</p>
+      </Section>
       <p className="mt-3 text-sm text-muted">Claude resets, Claude Code releases and Claude models: <a className="link-hover text-accent" href="/claude/">Claude tracker</a>. Codex releases and reset pace: <a className="link-hover text-accent" href="/codex/">Codex tracker</a>.</p>
     </>
   );

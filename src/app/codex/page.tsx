@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { resetSnippet } from "@/lib/resetSeo";
+import { resetFacts, resetSnippet } from "@/lib/resetSeo";
 import { ResetQuestions, ResetStatus } from "@/components/ResetAnswers";
 import { NOW, repos, resetHistory, stories } from "@/lib/data";
 import { ResetList } from "@/components/Boards";
-import { daysBetween, fmtDate } from "@/lib/format";
+import { fmtDate } from "@/lib/format";
 import { Section, Stat } from "@/components/Blocks";
 import { Bars } from "@/components/Charts";
 import { StoryList } from "@/components/Story";
@@ -28,11 +28,8 @@ function weekly(dates: string[], weeks: number) {
   return out;
 }
 export default function CodexPage() {
-  const codexResets = resetHistory("openai").filter((r) => r.status === "done");
-  const last = codexResets[0];
+  const { last, typicalGap } = resetFacts();
   const hours = last ? (NOW - Date.parse(last.date)) / 3600000 : null;
-  const gaps = codexResets.slice(0, 8).map((r, i, a) => (i ? daysBetween(r.date, a[i - 1].date) : null)).filter((x): x is number => x != null && x > 0).sort((a, b) => a - b);
-  const typicalGap = gaps.length ? gaps[Math.floor(gaps.length / 2)] : null;
   const codex = repos.find((r) => r.repo === "openai/codex");
   const stable = (r?: (typeof repos)[number]) => (r?.releases ?? []).filter((x) => !x.pre && !/alpha|beta|rc/i.test(x.tag));
   const codexStable = stable(codex);
@@ -41,17 +38,18 @@ export default function CodexPage() {
   return (
     <>
       <div className="kicker">Codex tracker</div>
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Codex reset tracker: every usage limit reset</h1>
-      <p className="mt-1 max-w-2xl text-muted">Every Codex and ChatGPT usage reset, straight from Tibo on X, the Codex CLI&apos;s full release history, and coding-agent news as it breaks.</p>
+      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Codex reset tracker</h1>
+      <p className="mt-1 max-w-2xl text-muted">Check for a full Codex usage reset or a banked credit you can redeem later. Your personal usage window runs on its own schedule.</p>
       <ResetStatus name="Codex" />
 
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Last Codex reset" value={hours == null ? "—" : hours < 24 ? `${Math.max(1, Math.round(hours))}h ago` : `${Math.round(hours / 24)}d ago`} sub={last ? `${fmtDate(last.date)} · per Tibo on X` : "None found yet"} tone="accent" />
-        <Stat label="Typical gap" value={typicalGap ? `~${typicalGap}d` : "—"} sub="Between recent resets" />
+        <Stat label="Last full reset" value={hours == null ? "—" : hours < 24 ? `${Math.max(1, Math.round(hours))}h ago` : `${Math.round(hours / 24)}d ago`} sub={last ? `${fmtDate(last.date)} · @${last.by}` : "None found yet"} tone="accent" />
+        <Stat label="Typical gap" value={typicalGap ? `~${typicalGap}d` : "—"} sub="Between recent full resets" />
         <Stat label="Codex CLI releases, 30 days" value={codexStable.filter((r) => NOW - Date.parse(r.date) < 30 * 86400000).length} sub={`${codex?.releases.length ?? 0} total incl. pre-releases`} />
         <Stat label="Latest Codex CLI" value={latest ? latest.tag.replace(/^rust-v|^v/, "v") : "—"} sub={latest ? <TimeAgo iso={latest.date} built={NOW} /> : ""} />
       </div>
 
+      <div id="history" className="scroll-mt-24" />
       <Section title="Reset history" kicker="Every Codex and ChatGPT usage reset">
         <div className="card px-4"><ResetList items={resetHistory("openai")} limit={60} quotes /></div>
         <p className="mt-2 text-xs text-faint">Straight from X: Tibo (<span className="link-hover">@thsottiaux</span>), who runs Codex at OpenAI and posts every reset, and <span className="link-hover">@Codexresets_</span>. Checked every 30 minutes. Claude resets have their own <a className="link-hover text-accent" href="/claude/">Claude tracker</a>; Grok and Gemini are on the <a className="link-hover text-accent" href="/resets/">resets page</a>.</p>

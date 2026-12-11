@@ -25,7 +25,7 @@ const out = { at: new Date().toISOString() };
 try {
   // Newest first: home and section pages, then article pages by date.
   const xml = await (await fetch(`${SITE}sitemap.xml?t=${Date.now()}`, { signal: AbortSignal.timeout(30000) })).text();
-  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => ({ u: m[1], d: m[2] }));
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)].map((m) => ({ u: m[1], d: m[2] ?? "" }));
   if (urls.length < 50) throw new Error(`sitemap has only ${urls.length} URLs`);
   const fresh = urls.filter((x) => !state.bing[x.u]).sort((a, b) => (a.u.includes("/n/") ? 1 : 0) - (b.u.includes("/n/") ? 1 : 0) || b.d.localeCompare(a.d));
   const left = await (async () => { const r = await fetch(`${BING}/GetUrlSubmissionQuota?apikey=${BING_KEY}&siteUrl=${encodeURIComponent(SITE)}`, { signal: AbortSignal.timeout(30000) }); return (await r.json()).d?.DailyQuota ?? 0; })();

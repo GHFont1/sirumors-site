@@ -220,7 +220,7 @@ export function ResetList({ items, limit = 8, quotes = false }: { items: XReset[
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
                 <span className="inline-flex items-center gap-1 font-bold"><Logo slug={co?.slug} name={r.product} size={14} />{r.product}</span>
-                <span className="rounded-full border px-2 font-bold uppercase tracking-wider" style={{ color: tone, borderColor: `color-mix(in srgb, ${tone} 55%, transparent)`, background: `color-mix(in srgb, ${tone} 10%, transparent)` }}>{r.status === "coming" ? "Coming" : r.banked ? "Banked" : "Reset"}</span>
+                <span className="rounded-full border px-2 font-bold uppercase tracking-wider" style={{ color: tone, borderColor: `color-mix(in srgb, ${tone} 55%, transparent)`, background: `color-mix(in srgb, ${tone} 10%, transparent)` }}>{r.status === "coming" ? "Announced" : r.banked ? "Banked" : "Reset"}</span>
                 <span className="text-faint">{ago(r.date)}{gap != null ? ` · ${gap === 0 ? "same day" : `${gap}d after last`}` : ""}</span>
               </div>
               <Link href={r.url} className="mt-0.5 block text-[13px] font-semibold leading-snug link-hover">{r.title}</Link>
@@ -246,7 +246,7 @@ export function LabResets({ items }: { items: XReset[] }) {
           <>
             <span className="flex items-center gap-1.5 text-[11px] font-bold text-muted"><Logo slug={slug} name={product} size={16} />{product}</span>
             <span className="mt-1 block text-lg font-extrabold leading-tight tracking-tight">{coming ? `Reset pending` : last ? ago(last.date) : "None yet"}</span>
-            <span className="block text-[10.5px] text-faint">{coming ? `announced ${fmtDate(coming.announcedAt || coming.date, false)}` : last ? `last reset · ${fmtDate(last.date, false)}` : "no reset posted on X"}</span>
+            <span className="block text-[10.5px] text-faint">{coming ? `announced ${fmtDate(coming.announcedAt || coming.date, false)}` : last ? `${last.banked ? "banked credit" : "full reset"} · ${fmtDate(last.date, false)}` : "no reset posted on X"}</span>
           </>
         );
         return r ? (

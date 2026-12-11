@@ -35,3 +35,24 @@ const outbound = [];
 for (const f of walk("out")) for (const m of readFileSync(f, "utf8").matchAll(/<a [^>]*href="(https?:\/\/[^"]+)"/g)) if (!/^https?:\/\/(www\.)?sirumors\.com/.test(m[1])) outbound.push(`${f}: ${m[1]}`);
 if (outbound.length) { console.error(`${outbound.length} links leave the site, e.g.`, outbound.slice(0, 5)); process.exit(1); }
 console.log(`verified: ${must.length} key pages, ${stories} stories on home, ${feed.items.length} in feed`);
+
+// Check the actual exported HTML, including inherited metadata.
+const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (new Set(urls).size !== urls.length) throw new Error("Duplicate sitemap URL");
+for (const url of urls) {
+  const head = readFileSync(`out${new URL(url).pathname}index.html`, "utf8").split("</head>")[0];
+  if (!head.includes(`rel="canonical" href="${url}"`) || /name="robots" content="[^"]*noindex/i.test(head))
+    throw new Error(`Sitemap destination is not self-canonical and indexable: ${url}`);
+}
+for (const event of xr.events) {
+  if (!sm.includes(`<loc>https://sirumors.com/n/${event.id}/</loc>`)) throw new Error(`Missing reset: ${event.id}`);
+}
+for (const [slug, company] of [["codex", "openai"], ["claude", "anthropic"]]) {
+  const html = readFileSync(`out/${slug}/index.html`, "utf8");
+  for (const banked of [false, true]) {
+    const latest = xr.events.find(e => e.company === company && e.status === "done" && e.banked === banked);
+    const label = banked ? "Last banked credit" : "Last full reset";
+    if (latest && !html.includes(`href="/n/${latest.id}/">${label}`)) throw new Error(`${slug}: incorrect ${label}`);
+  }
+}
+console.log(`Verified ${urls.length} sitemap destinations and ${xr.events.length} reset records`);
