@@ -10,6 +10,11 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(end) || date(Date.parse(end)) !== end) throw new
 const site = "https://sirumors.com/";
 const token = execFileSync("node", [join(homedir(), ".config/sirumors-google/auth.mjs")], { encoding: "utf8" }).trim();
 const groups = {
+  "Whole site (property totals)": "",
+  "Published stories": "^https://sirumors[.]com/n/s-",
+  "Codex tracker": "^https://sirumors[.]com/codex/$",
+  "Claude tracker": "^https://sirumors[.]com/claude/$",
+  "All-labs tracker": "^https://sirumors[.]com/resets/$",
   "Reset trackers": "^https://sirumors\\.com/(resets|codex|claude)/$",
   "Individual reset records": "^https://sirumors\\.com/n/x-[0-9]+/$",
 };
@@ -22,8 +27,8 @@ for (const offset of [28, 0]) {
     const response = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ startDate, endDate, dataState: "final", aggregationType: "byPage",
-        dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "includingRegex", expression }] }] }),
+      body: JSON.stringify({ startDate, endDate, dataState: "final", aggregationType: expression ? "byPage" : "byProperty",
+        dimensionFilterGroups: expression ? [{ filters: [{ dimension: "page", operator: "includingRegex", expression }] }] : [] }),
       signal: AbortSignal.timeout(30000),
     });
     if (!response.ok) throw new Error(`Search Console returned ${response.status}`);

@@ -67,3 +67,6 @@ for (const snapshot of [prior, restored, archive]) {
   }
 }
 console.log(`Archive covers ${archived.size} published pages`);
+const yearLinks = new Set([...paths].filter(path => /^\/archive\/\d{4}\/$/.test(path)).flatMap(path =>
+  [...readFileSync(`out${path}index.html`, "utf8").matchAll(/href="(\/n\/[^"]+\/)"/g)].map(m => m[1])));
+for (const path of paths) if (path.startsWith("/n/") && !yearLinks.has(path)) throw new Error(`Missing archive link to ${path}`);
