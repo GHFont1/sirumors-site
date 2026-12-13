@@ -1,3 +1,4 @@
+import { ResetClock } from "@/components/ResetClock";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -88,7 +89,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
       </nav>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full border px-2.5 py-0.5 font-bold uppercase tracking-wider" style={{ color: tone, borderColor: `color-mix(in srgb, ${tone} 55%, transparent)`, background: `color-mix(in srgb, ${tone} 10%, transparent)` }}>{p.badge}</span>
-        <span className="text-faint">{fmtDate(p.date)} · <TimeAgo iso={p.date} built={NOW} /></span>
+        <span className="text-faint">{p.kind === "reset" ? <>Posted <ResetClock iso={p.date} /></> : fmtDate(p.date)} · <TimeAgo iso={p.date} built={NOW} /></span>
       </div>
       <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{p.headline}</h1>
       {p.dek && <p className="mt-3 text-lg text-muted">{p.dek}</p>}
@@ -98,6 +99,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         </Link>
       )}
 
+      {p.kind === "reset" && <p className="mt-2 text-xs text-muted">The local timestamp is the public report time. Dates in the archive use UTC. Individual accounts may update at different times.</p>}
       {p.kind === "reset" && <p className="mt-4 text-sm"><Link className="font-bold text-accent hover:underline" href={resetHub.href}>Check the latest status in the {resetHub.name} →</Link></p>}
 
       {neighbors.length > 0 && <nav aria-label="Reset history" className="mt-4 grid gap-2 sm:grid-cols-2">

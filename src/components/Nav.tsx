@@ -8,10 +8,13 @@ export type Tab = { href: string; label: string; logo?: string; mono?: string };
 const NAV = [
   { href: "/", label: "Live" },
   { href: "/models/", label: "Models" },
-  { href: "/releases/", label: "Releases" },
+  { href: "/compare/", label: "Compare" },
+  { href: "/releases/", label: "Releases", desktop: true },
   { href: "/resets/", label: "Resets" },
+  { href: "/outages/", label: "Status" },
 ];
 const MORE = [
+  { href: "/releases/", label: "Release calendar" },
   { href: "/rumors/", label: "Rumors" },
   { href: "/rankings/", label: "Rankings by category" },
   { href: "/codex/", label: "Codex tracker" },
@@ -67,7 +70,7 @@ export function MainNav({ companies, logos }: { companies: Tab[]; logos: Record<
     <nav aria-label="Sections" className="no-scrollbar -mx-1 flex items-center gap-0.5 overflow-x-auto">
       {NAV.map((n) => {
         const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
-        return <Link key={n.href} href={n.href} className="shrink-0 rounded-lg px-1.5 sm:px-2.5 py-1.5 text-sm font-semibold transition-colors" style={linkStyle(active)}>{n.label}</Link>;
+        return <Link key={n.href} href={n.href} className={`${n.desktop ? "hidden sm:block" : ""} shrink-0 rounded-lg px-1 sm:px-2.5 py-1.5 text-[13px] sm:text-sm font-semibold transition-colors`} style={linkStyle(active)}>{n.label}</Link>;
       })}
       <Menu label="More" active={MORE.some((m) => path.startsWith(m.href)) || companies.some((t) => path.startsWith(t.href))}>
         {(close) => <>

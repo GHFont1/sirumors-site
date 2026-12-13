@@ -25,7 +25,7 @@ export function Sidebar() {
   return (
     <aside className="space-y-4">
       <Side title="Best frontier models" href="/models/" linkLabel="Full ranking">
-        <RecentFrontierLaunches />
+        <RecentFrontierLaunches compact />
         <FrontierList items={frontier} limit={10} />
       </Side>
 

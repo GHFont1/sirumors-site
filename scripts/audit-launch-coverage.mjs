@@ -11,18 +11,20 @@ async function page(path) {
   if (!r.ok) throw new Error(`${path} HTTP ${r.status}`);
   return r.text();
 }
-const [sources, home, releases, models] = await Promise.all([collectAnnouncements(), page("/"), page("/releases/"), page("/models/")]);
+const [sources, home, releases, models, compare, rankings] = await Promise.all([collectAnnouncements(), page("/"), page("/releases/"), page("/models/"), page("/compare/"), page("/rankings/")]);
 const problems = [];
 const missing = [];
 const articles = new Map([...releases.matchAll(/<li\b[^>]*id="lab-([a-f0-9]+)"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => [m[1], visible(m[2])]));
 const modelText = modelKey(visible(models.split("<main")[1]?.split("</main>")[0] ?? ""));
+const selector = modelKey(visible(compare.match(/<select[^>]*id="pick0"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? ""));
+const rankText = modelKey(visible(rankings));
 const items = sources.flatMap((s) => s.items ?? []).sort((a,b) => b.date.localeCompare(a.date));
 for (const s of sources) {
   if (s.error) problems.push(`${s.lab} source unavailable: ${s.error}`);
 }
 for (const item of items) {
   if (!articles.get(item.id)?.includes(item.title)) missing.push(`Release page missing announcement: ${item.title} — ${item.url}`);
-  for (const name of item.models) if (!modelText.includes(modelKey(name))) missing.push(`Models page missing ${name} — ${item.url}`);
+  for (const name of item.models) if (![modelText, selector, rankText].every(t => t.includes(modelKey(name)))) missing.push(`Models, compare or rankings missing ${name} — ${item.url}`);
 }
 // Equal timestamps may occur across labs. Accept either most recent item.
 if (items.length && !items.filter((x) => x.date === items[0].date).some((i) => home.includes(`href="/releases/#lab-${i.id}"`))) missing.push("Homepage latest lab announcement is behind the official sources");

@@ -70,3 +70,20 @@ console.log(`Archive covers ${archived.size} published pages`);
 const yearLinks = new Set([...paths].filter(path => /^\/archive\/\d{4}\/$/.test(path)).flatMap(path =>
   [...readFileSync(`out${path}index.html`, "utf8").matchAll(/href="(\/n\/[^"]+\/)"/g)].map(m => m[1])));
 for (const path of paths) if (path.startsWith("/n/") && !yearLinks.has(path)) throw new Error(`Missing archive link to ${path}`);
+// A confirmed launch must be selectable even before the scoring boards catch up.
+const htmlFor = path => readFileSync(`out/${path}/index.html`, "utf8").split("</main>")[0];
+for (const path of ["compare","outages"]) if (!paths.has(`/${path}/`)) throw new Error("Missing tool "+path);
+const picker = htmlFor("compare").match(/<select[^>]*id="pick0"[^>]*>([\s\S]*?)<\/select>/)?.[1];
+if (!picker) throw new Error("Missing comparison picker");
+const modelKey = name => name.toLowerCase().replace(/[^a-z0-9]/g,"");
+if (existsSync("data/lab-announcements.json")) {
+  const announcements = JSON.parse(readFileSync("data/lab-announcements.json","utf8"));
+  for (const m of announcements.flatMap(a => a.models ?? [])) {
+    if (!modelKey(picker).includes(modelKey(m))) throw new Error("Missing comparison choice "+m);
+  }
+}
+for (const r of xr.events.slice(0,5)) {
+  if (!htmlFor("n/"+r.id).includes(`dateTime="${r.date}"`)) throw new Error("Missing reset time "+r.id);
+}
+const liveResets = JSON.parse(readFileSync("out/data/reset-times.json", "utf8"));
+if (liveResets.latest[0]?.id !== xr.events[0]?.id || liveResets.at !== xr.fetchedAt) throw new Error("Reset dashboard feed mismatch");

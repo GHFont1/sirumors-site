@@ -1,7 +1,8 @@
+import { ResetWatch } from "@/components/ResetClock";
 import type { Metadata } from "next";
 import { resetFacts, resetSnippet } from "@/lib/resetSeo";
 import { ResetStatus } from "@/components/ResetAnswers";
-import { NOW, resetHistory } from "@/lib/data";
+import { NOW, resetHistory, xresetsAt } from "@/lib/data";
 import { LabResets, ResetList } from "@/components/Boards";
 import { Section, Stat } from "@/components/Blocks";
 
@@ -22,8 +23,10 @@ export default function ResetsPage() {
       <div className="kicker">Resets</div>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">AI usage resets, <span className="grad-text">every lab</span></h1>
       <p className="mt-1 max-w-2xl text-muted">Full resets refresh usage for eligible accounts. Banked credits can be saved for later. We track public reports separately from your personal account timer.</p>
-      <ResetStatus name="Codex" />
-      <ResetStatus lab="anthropic" name="Claude" />
+      <p className="mt-2 text-sm text-muted">Times show when the public report was posted, converted to your time zone. Rollout times may vary.</p>
+      <ResetWatch built={xresetsAt} known={all.slice(0,8).map(r=>r.id+"-"+r.status)} />
+      <div className="grid gap-x-4 md:grid-cols-2"><ResetStatus name="Codex" />
+      <ResetStatus lab="anthropic" name="Claude" /></div>
 
       <div className="mt-6"><LabResets items={all} /></div>
 
@@ -43,7 +46,7 @@ export default function ResetsPage() {
         </p>
       </Section>
       <Section title="How we count usage resets" kicker="Method">
-        <p className="text-muted">We group related posts from the same lab into one record. An announcement stays separate from completed resets until we record a completion. The typical gap is the median number of days between recent full resets, excluding same-day gaps. It is not a schedule. Dates use UTC.</p>
+        <p className="text-muted">We group related posts from the same lab into one record. An announcement stays separate from completed resets until we record a completion. The typical gap is the median number of days between recent full resets, excluding same-day gaps. It is not a schedule. Daily counts use UTC.</p>
       </Section>
       <p className="mt-3 text-sm text-muted">Claude resets, Claude Code releases and Claude models: <a className="link-hover text-accent" href="/claude/">Claude tracker</a>. Codex releases and reset pace: <a className="link-hover text-accent" href="/codex/">Codex tracker</a>.</p>
     </>

@@ -1,6 +1,7 @@
+import { PersonalTimer, ResetClock } from "./ResetClock";
 import { xresetsAt } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
-import { resetFacts, resetFaq, resetQA, resetToday } from "@/lib/resetSeo";
+import { resetFacts, resetFaq, resetQA } from "@/lib/resetSeo";
 import { Section } from "./Blocks";
 import { NotifyButton } from "./NotifyButton";
 
@@ -10,16 +11,17 @@ type Lab = "openai" | "anthropic";
 export function ResetStatus({ lab = "openai", name }: { lab?: Lab; name: string }) {
   const { last, banked, coming, nextGuess } = resetFacts(lab);
   if (!last) return null;
-  const yes = resetToday(lab);
+
   return (
-    <div className="card mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 p-4" style={{ borderColor: yes ? "var(--good)" : undefined }}>
-      <span className="text-lg font-extrabold tracking-tight">{name} full reset today (UTC)? <span style={{ color: yes ? "var(--good)" : "var(--muted)" }}>{yes ? "Yes" : "None recorded"}</span></span>
-      <a className="text-sm font-bold text-accent hover:underline" href={last.url}>Last full reset · {fmtDate(last.date)}</a>
-      {banked && <a className="text-sm text-accent hover:underline" href={banked.url}>Last banked credit · {fmtDate(banked.date)}</a>}
-      {coming ? <span className="text-sm font-bold text-accent">Reset announcement posted {fmtDate(coming.announcedAt || coming.date)}</span>
-        : nextGuess ? <span className="text-sm text-muted">Next likely around {fmtDate(nextGuess, false)} (estimate)</span> : null}
-      <span className="w-full pt-1 sm:ml-auto sm:w-auto sm:pt-0"><NotifyButton topic={lab === "anthropic" ? "claude" : "codex"} name={name} /></span>
-      {xresetsAt && <p className="w-full text-xs text-muted">Feed updated <time dateTime={xresetsAt}>{fmtDate(xresetsAt)} at {xresetsAt.slice(11, 16)} UTC</time> · <a className="underline" href={lab === "openai" ? "/codex/#history" : "/claude/#history"}>View {name} history</a></p>}
+    <div className="card mt-5 flex min-w-0 flex-col items-start gap-2 p-4 sm:p-5">
+      <h2 className="text-xl font-extrabold tracking-tight">{name} resets</h2>
+      <a className="text-sm font-bold text-accent hover:underline" href={last.url}>Last full reset · <ResetClock iso={last.date} /></a>
+      {banked && <a className="text-sm text-accent hover:underline" href={banked.url}>Last banked credit · <ResetClock iso={banked.date} /></a>}
+      {coming ? <span className="text-sm font-bold text-accent">Reset announcement posted <ResetClock iso={coming.announcedAt || coming.date} /></span>
+        : nextGuess ? <span className="text-sm text-muted">Next likely around {fmtDate(nextGuess, false)} (estimate, UTC)</span> : <span className="text-sm text-muted">No confirmed next reset time</span>}
+      <span className="w-full pt-1 sm:w-auto"><NotifyButton topic={lab === "anthropic" ? "claude" : "codex"} name={name} /></span>
+      {xresetsAt && <p className="w-full text-xs text-muted">Feed updated <ResetClock iso={xresetsAt}/> · <a className="underline" href={lab === "openai" ? "/codex/#history" : "/claude/#history"}>View {name} history</a></p>}
+      <PersonalTimer name={name} />
     </div>
   );
 }

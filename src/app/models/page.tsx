@@ -7,7 +7,7 @@ import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "Best Frontier AI Models Right Now, Ranked",
-  description: "One ranked list of the best frontier AI models, from Claude and GPT to Gemini and Grok, by their placing on Arena's overall, hard-problem, coding and agent leaderboards.",
+  description: "See new releases and compare Claude, GPT, Gemini and Grok on Arena coding and agent results. Chat results are shown separately.",
   alternates: { canonical: "/models/" },
 };
 
@@ -19,6 +19,7 @@ export default function ModelsPage() {
       <div className="kicker">SI Rankings</div>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Best frontier models <span className="grad-text">right now</span></h1>
       <p className="mt-1 max-w-2xl text-muted">One list, in order. Each model is scored on the work it finishes: Arena&apos;s coding and agent boards (100 = the leader on both). Chat-vote placings are shown beside it but don&apos;t change the score. Tap a model for its reference page.</p>
+      <Link className="mt-3 inline-block font-bold text-accent" href="/compare/">Compare any two models →</Link>
       <div className="mt-4"><RecentFrontierLaunches /></div>
       {!frontier.length && <p className="card mt-6 p-6 text-sm text-muted">Rankings are loading. Check back shortly.</p>}
       <div className="card mt-6 overflow-x-auto">

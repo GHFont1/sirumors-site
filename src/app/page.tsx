@@ -1,3 +1,4 @@
+import { launches } from "@/lib/comparison";
 import Link from "next/link";
 import { allUpdates } from "@/lib/updates";
 import { UpdatesStream } from "@/components/Updates";
@@ -19,12 +20,18 @@ export default function Home() {
           <p className="mt-2 max-w-xl text-muted">Track model launches, check whether your AI usage limits reset, and see who reported each rumor.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/models/" className="rounded-lg px-4 py-2 text-sm font-bold text-white" style={{ background: "linear-gradient(90deg, var(--accent), var(--accent-2))" }}>Compare AI models</Link>
+          <Link href="/compare/" className="rounded-lg px-4 py-2 text-sm font-bold text-white" style={{ background: "linear-gradient(90deg, var(--accent), var(--accent-2))" }}>Compare AI models</Link>
           <Link href="/resets/" className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-accent">Usage resets</Link>
-          <Link href="/releases/" className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-accent">Release calendar</Link>
+          <Link href="/outages/" className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-accent">Service status</Link>
         </div>
       </section>
 
+      {launches[0] && <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
+        <span className="kicker">New release</span>
+        <a href={launches[0].href} className="text-lg font-extrabold hover:text-accent">{launches[0].model}</a>
+        <span className="text-muted">{launches[0].rank ? `Ranked #${launches[0].rank}` : "Awaiting a ranking"}</span>
+        <a className="font-bold text-accent sm:ml-auto" href={`/compare/#${launches[0].slug}`}>Compare models →</a>
+      </div>}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] [&>*]:min-w-0">
         <section>
           <div className="mb-3 flex items-end justify-between gap-4">

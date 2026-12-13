@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { boards, boardsPublished, frontier, labBest, markets } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
 import { Section } from "@/components/Blocks";
-import { FrontierList, LabList, MarketCard, RankBoard } from "@/components/Boards";
+import { RecentFrontierLaunches, FrontierList, LabList, MarketCard, RankBoard } from "@/components/Boards";
 
 export const metadata: Metadata = {
   title: "Best AI Models Right Now: Rankings for Coding, Agents, Open Models, Image and Video",
@@ -21,6 +21,7 @@ export default function RankingsPage() {
       <p className="mt-1 max-w-2xl text-muted">
         Who&apos;s #1 for everything, from millions of blind head-to-head votes on Arena{boardsPublished ? ` (updated ${fmtDate(boardsPublished)})` : ""}. Bars show how far each model trails the leader.
       </p>
+      <div className="mt-5"><RecentFrontierLaunches /></div>
       {!boards.length && <p className="card mt-6 p-6 text-sm text-muted">Rankings are loading. Check back shortly.</p>}
       {frontier.length > 0 && (
         <Section title="Best frontier models" kicker="One list, in order" href="/models/" linkLabel="Full ranking">

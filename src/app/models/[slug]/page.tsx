@@ -104,6 +104,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         <Stat label="Released" value={rel ? fmtDate(rel.date, false) : "—"} sub={rel ? `${rel.name}${rel.date ? ` · ${new Date(rel.date).getUTCFullYear()}` : ""}` : "Not in the release tracker yet"} />
       </div>
 
+      <a className="mt-5 inline-block text-sm font-bold text-accent" href={`/compare/#${m.slug}`}>Compare {m.model} with another model →</a>
       <Section title="Benchmarks" kicker={`${m.model} against the field`}>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="card p-4 md:col-span-2">

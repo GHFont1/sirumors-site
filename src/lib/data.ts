@@ -137,7 +137,10 @@ const videosData = load<{ videos: Video[] }>("videos.json", { videos: [] });
 for (const v of videosData.videos) { v.youtubeId = v.id; v.url = pagePath(`v-${v.id}`); }
 export const labAnnouncements = load<{ id: string; lab: string; models?: string[]; title: string; date: string; url: string }[]>("lab-announcements.json", []);
 const releasesData = load<{ lines: ReleaseLine[] }>("releases.json", { lines: [] });
-for (const l of releasesData.lines) for (const r of l.releases) r.page = pagePath(`r-${l.id}-${r.version}`);
+for (const l of releasesData.lines) for (const r of l.releases) {
+  r.page = pagePath(`r-${l.id}-${r.version}`);
+  if (r.models?.length === 1 && r.models[0].startsWith(r.name+" ")) r.name = r.models[0];
+}
 const githubData = load<{ repos: Repo[] }>("github.json", { repos: [] });
 const resetsData = load<{ events: ResetEvent[] }>("resets.json", { events: [] });
 const xresetsData = load<{ fetchedAt?: string; events: XReset[] }>("xresets.json", { events: [] });
@@ -150,8 +153,9 @@ export type FrontierModel = { rank: number; slug: string; model: string; org: st
 export type Board = { id: string; label: string; blurb: string; unit: string; published: string; top: RankRow[]; leaderSince?: string; prevLeader?: string | null };
 export type Outcome = { name: string; yes: number; change: number | null; volume: number };
 export type Market = { id: string; slug: string; title: string; url: string; image: string | null; volume: number; volume24h: number; endDate: string | null; binary: boolean; outcomes: Outcome[]; priority: number };
-const rankingsData = load<{ generatedAt?: string; published?: string; boards: Board[]; frontier?: FrontierModel[]; labs?: FrontierModel[] }>("rankings.json", { boards: [] });
+const rankingsData = load<{ generatedAt?: string; published?: string; boards: Board[]; benchmarkRows?: FrontierModel[]; frontier?: FrontierModel[]; labs?: FrontierModel[] }>("rankings.json", { boards: [] });
 export const frontier = rankingsData.frontier ?? [];
+export const benchmarkRows = rankingsData.benchmarkRows ?? frontier;
 type HistoricalModel = FrontierModel & { asOf: string };
 type PageArchive = { pages: PageItem[]; models: HistoricalModel[] };
 // Never silently replace a damaged archive with an empty snapshot.

@@ -116,12 +116,17 @@ async function rankings() {
     b.prevLeader = h.length > 1 ? h[h.length - 2].model : null;
   }
   const all = frontierList(cache);
+  if (all.length < 5) throw new Error("Insufficient matched coding and agent results");
+  for (const id of ["coding","agent"]) {
+    const date = boards.find(b => b.id === id)?.published;
+    if (!date || date < (prev.boards.find(b => b.id === id)?.published ?? "")) throw new Error("Missing or older " + id + " data");
+  }
   const frontier = all.slice(0, 40);
   // Every lab's best model with its place on the full list, so Grok, DeepSeek, Qwen and the
   // rest show where they stand even when they are outside the top ten.
   const seenOrg = new Set();
   const labs = all.filter((m) => !seenOrg.has(m.org) && seenOrg.add(m.org));
-  write("rankings.json", { generatedAt: new Date().toISOString(), published, source: "Arena (arena.ai) leaderboards via Hugging Face", boards, frontier, labs, history });
+  write("rankings.json", { generatedAt: new Date().toISOString(), published, source: "Arena (arena.ai) leaderboards via Hugging Face", boards, frontier, labs, history, benchmarkRows: all });
   log(`rankings: ${boards.length} boards, published ${published}`);
 }
 

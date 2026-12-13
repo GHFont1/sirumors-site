@@ -1,5 +1,7 @@
+import { launches, comparisonDates } from "@/lib/comparison";
+import { ResetClock } from "./ResetClock";
 import Link from "next/link";
-import { NOW, labAnnouncements, allReleases, boardsPublished, frontier, companyBySlug, type Board, type FrontierModel, type Market, type XReset } from "@/lib/data";
+import { NOW, companyBySlug, type Board, type FrontierModel, type Market, type XReset } from "@/lib/data";
 import { daysBetween, fmtDate } from "@/lib/format";
 import { Logo } from "./Logo";
 
@@ -104,27 +106,16 @@ export function RankBoard({ b, rows = 5, compactCard = false }: { b: Board; rows
   );
 }
 
-/** The frontier list: one ranked line per model, each opening its reference page. */
-export function RecentFrontierLaunches() {
-  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const ranked = new Set(frontier.map((m) => normalize(m.model)));
-  const launches = allReleases().filter((r) => r.source === "official" && r.page && NOW - Date.parse(r.date) <= 30 * 86400000 && Date.parse(r.date) <= NOW)
-    .flatMap((r) => (r.models ?? []).filter((name) => !ranked.has(normalize(name))).map((name) => ({ name, href: r.page!, date: r.date })));
-  const seen = new Set([...ranked, ...launches.map((m) => normalize(m.name))]);
-  for (const item of labAnnouncements) {
-    for (const name of item.models ?? []) {
-      if (seen.has(normalize(name))) continue;
-      launches.push({ name, date: item.date, href: `/releases/#lab-${item.id}` });
-      seen.add(normalize(name));
-    }
-  }
-  launches.sort((a, b) => b.date.localeCompare(a.date));
-  return <div className="mb-3 text-xs text-muted">
-    <p>Arena rankings{boardsPublished && ` · ${fmtDate(boardsPublished)}`}</p>
-    {launches.length > 0 && <div className="mt-2 rounded-lg bg-chip p-3">
-      <p className="mb-1 font-semibold text-text">Recently announced · outside this ranking</p>
-      {launches.map((m) => <Link key={m.name} href={m.href} className="flex justify-between gap-2 py-1 hover:text-accent"><strong>{m.name}</strong><span>{fmtDate(m.date, false)}</span></Link>)}
-    </div>}
+export function RecentFrontierLaunches({compact = false}: {compact?: boolean}) {
+  return <div className="mb-3">
+    {launches.filter(m => !compact || !m.rank || NOW - Date.parse(m.launched!) < 7 * 86400000).map(m => <a key={m.slug} href={`/compare/#${m.slug}`} className="mb-2 flex items-center gap-3 rounded-xl border border-line p-3 hover:border-accent" style={{background:"linear-gradient(115deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))"}}>
+      <Logo slug={m.company ?? undefined} name={m.orgName} size={30} />
+      <span className="min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-wider text-accent">{NOW - Date.parse(m.launched!) < 7 * 86400000 ? "New" : "Released"} · {fmtDate(m.launched!,false)}</span>
+        <strong className="block text-base">{m.model}</strong>
+        <span className="block text-xs text-muted">{m.rank ? `Ranked #${m.rank}` : "Awaiting a ranking"} · Compare →</span>
+      </span>
+    </a>)}
+    <p className="mt-3 text-xs text-muted">Arena · Coding {comparisonDates.coding && fmtDate(comparisonDates.coding,false)} · Agents {comparisonDates.agent && fmtDate(comparisonDates.agent,false)}</p>
   </div>;
 }
 
@@ -213,15 +204,11 @@ export function ResetList({ items, limit = 8, quotes = false }: { items: XReset[
         const tone = r.banked ? "var(--accent)" : "var(--accent-2)";
         return (
           <li key={r.id} className="flex gap-3 py-2.5">
-            <div className="w-10 shrink-0 text-center">
-              <div className="text-[10px] font-bold uppercase text-faint">{fmtDate(r.date, false).split(" ")[0]}</div>
-              <div className="tabular text-lg font-extrabold leading-none">{new Date(r.date).getUTCDate()}</div>
-            </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
                 <span className="inline-flex items-center gap-1 font-bold"><Logo slug={co?.slug} name={r.product} size={14} />{r.product}</span>
                 <span className="rounded-full border px-2 font-bold uppercase tracking-wider" style={{ color: tone, borderColor: `color-mix(in srgb, ${tone} 55%, transparent)`, background: `color-mix(in srgb, ${tone} 10%, transparent)` }}>{r.status === "coming" ? "Announced" : r.banked ? "Banked" : "Reset"}</span>
-                <span className="text-faint">{ago(r.date)}{gap != null ? ` · ${gap === 0 ? "same day" : `${gap}d after last`}` : ""}</span>
+                <span className="text-muted">Posted <ResetClock iso={r.date} /> · {ago(r.date)}{gap != null ? ` · ${gap === 0 ? "same day" : `${gap}d after last`}` : ""}</span>
               </div>
               <Link href={r.url} className="mt-0.5 block text-[13px] font-semibold leading-snug link-hover">{r.title}</Link>
               {quotes && <p className="mt-0.5 line-clamp-2 text-xs text-muted">&ldquo;{r.quote}&rdquo; <span className="text-faint">{byLine(r)}</span></p>}
@@ -246,7 +233,7 @@ export function LabResets({ items }: { items: XReset[] }) {
           <>
             <span className="flex items-center gap-1.5 text-[11px] font-bold text-muted"><Logo slug={slug} name={product} size={16} />{product}</span>
             <span className="mt-1 block text-lg font-extrabold leading-tight tracking-tight">{coming ? `Reset pending` : last ? ago(last.date) : "None yet"}</span>
-            <span className="block text-[10.5px] text-faint">{coming ? `announced ${fmtDate(coming.announcedAt || coming.date, false)}` : last ? `${last.banked ? "banked credit" : "full reset"} · ${fmtDate(last.date, false)}` : "no reset posted on X"}</span>
+            <span className="block text-[10.5px] text-faint">{coming ? <>Announced <ResetClock iso={coming.announcedAt || coming.date} /></> : last ? <>{last.banked ? "Banked credit" : "Full reset"} · <ResetClock iso={last.date} /></> : "no reset posted on X"}</span>
           </>
         );
         return r ? (

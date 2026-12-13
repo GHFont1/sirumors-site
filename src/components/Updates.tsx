@@ -1,3 +1,4 @@
+import { ResetClock } from "./ResetClock";
 import Link from "next/link";
 import { NOW, companyBySlug } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
@@ -100,7 +101,7 @@ export function UpdateCard({ u }: { u: Update }) {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Badge u={u} />
           <TimingBadge u={u} />
-          <span className="tabular text-faint">{fmtDate(u.date, false)}</span>
+          <span className="tabular text-muted">{u.kind === "reset" ? <>Posted <ResetClock iso={u.date} /></> : fmtDate(u.date, false)}</span>
         </div>
         <h3 className="mt-2 text-[17px] font-bold leading-snug"><Headline u={u} className="" /></h3>
         {u.summary && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{u.summary}</p>}
@@ -129,7 +130,7 @@ export function LeadCard({ u }: { u: Update }) {
         <div className="absolute left-3 top-3 flex gap-1.5 rounded-full p-1 backdrop-blur-md" style={{ background: "rgba(8,10,16,0.72)" }}><Badge u={u} big /><TimingBadge u={u} big /></div>
       </div>
       <div className="p-4 sm:p-5">
-        <div className="flex items-center gap-2.5"><Who u={u} /><span className="text-xs text-faint"><TimeAgo iso={u.date} built={NOW} /></span></div>
+        <div className="flex items-center gap-2.5"><Who u={u} /><span className="text-xs text-faint">{u.kind === "reset" ? <ResetClock iso={u.date} /> : <TimeAgo iso={u.date} built={NOW} />}</span></div>
         <h2 className="mt-1.5 text-2xl font-extrabold leading-tight tracking-tight sm:text-[28px]"><Headline u={u} className="" /></h2>
         {u.summary && <p className="mt-2 line-clamp-3 text-[15px] text-muted">{u.summary}</p>}
         <Meta u={u} />
@@ -144,7 +145,7 @@ export function SubLead({ u }: { u: Update }) {
     <article className="card flex flex-col p-4">
       <div className="flex flex-wrap items-center gap-2"><Badge u={u} /><TimingBadge u={u} /><Who u={u} /></div>
       <h3 className="mt-2 text-[15px] font-bold leading-snug"><Headline u={u} className="" /></h3>
-      <div className="mt-auto pt-2 text-xs text-faint"><TimeAgo iso={u.date} built={NOW} /></div>
+      <div className="mt-auto pt-2 text-xs text-faint">{u.kind === "reset" ? <ResetClock iso={u.date} /> : <TimeAgo iso={u.date} built={NOW} />}</div>
     </article>
   );
 }
