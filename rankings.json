@@ -1,0 +1,4811 @@
+{
+ "generatedAt": "2026-12-19T11:30:59.185Z",
+ "published": "2026-12-18",
+ "source": "Arena (arena.ai) leaderboards via Hugging Face",
+ "boards": [
+  {
+   "id": "overall",
+   "label": "Best AI model",
+   "blurb": "Overall text Arena",
+   "unit": "Elo",
+   "published": "2026-12-18",
+   "top": [
+    {
+     "model": "GPT-6.3 Astra",
+     "raw": "GPT-6.3 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1545,
+     "votes": 4143,
+     "rank": 1
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "raw": "Gemini 4 Carbon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1537,
+     "votes": 12069,
+     "rank": 2
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "raw": "Gemini 4 Argon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1531,
+     "votes": 44564,
+     "rank": 3
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "raw": "Gemini 4 Neon (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1524,
+     "votes": 13829,
+     "rank": 4
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "raw": "Claude Opus 5.5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1511,
+     "votes": 24236,
+     "rank": 5
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "raw": "Claude Fable 5.1 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1511,
+     "votes": 27156,
+     "rank": 6
+    },
+    {
+     "model": "Claude Opus 5",
+     "raw": "Claude Opus 5 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1506,
+     "votes": 35311,
+     "rank": 7
+    },
+    {
+     "model": "Gemini 4 Hydrogen",
+     "raw": "Gemini 4 Hydrogen (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1506,
+     "votes": 12936,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-12-16",
+   "prevLeader": "Gemini 4 Carbon"
+  },
+  {
+   "id": "coding",
+   "label": "Best for coding",
+   "blurb": "WebDev Arena",
+   "unit": "Elo",
+   "published": "2026-12-18",
+   "top": [
+    {
+     "model": "GPT-6.3 Astra",
+     "raw": "GPT-6.3 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1942,
+     "votes": 1875,
+     "rank": 1
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "raw": "Claude Opus 5.5 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1819,
+     "votes": 6453,
+     "rank": 2
+    },
+    {
+     "model": "Claude Fable 5.2",
+     "raw": "Claude Fable 5.2 (xHigh)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1818,
+     "votes": 3433,
+     "rank": 3
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "raw": "GPT-6.2 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1777,
+     "votes": 4273,
+     "rank": 4
+    },
+    {
+     "model": "Claude Sonnet 5.5",
+     "raw": "Claude Sonnet 5.5 (xHigh)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1771,
+     "votes": 8650,
+     "rank": 5
+    },
+    {
+     "model": "GPT-6 Astra",
+     "raw": "GPT-6 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1766,
+     "votes": 11196,
+     "rank": 6
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "raw": "Gemini 4 Neon (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1759,
+     "votes": 4846,
+     "rank": 7
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "raw": "Gemini 4 Carbon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1757,
+     "votes": 5014,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-12-14",
+   "prevLeader": "Claude Opus 5.5"
+  },
+  {
+   "id": "agent",
+   "label": "Best agent",
+   "blurb": "Agent Arena",
+   "unit": "score",
+   "published": "2026-12-18",
+   "top": [
+    {
+     "model": "Claude Fable 5.2",
+     "raw": "Claude Fable 5.2 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 34.6,
+     "votes": 15564,
+     "rank": 1
+    },
+    {
+     "model": "GPT-6.3 Astra",
+     "raw": "GPT-6.3 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 29.4,
+     "votes": 9309,
+     "rank": 2
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "raw": "Claude Opus 5.5 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 27.5,
+     "votes": 11163,
+     "rank": 3
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "raw": "Gemini 4 Neon (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 24,
+     "votes": 15775,
+     "rank": 4
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "raw": "Gemini 4 Carbon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 21.2,
+     "votes": 65446,
+     "rank": 5
+    },
+    {
+     "model": "Claude Sonnet 5.5",
+     "raw": "Claude Sonnet 5.5 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 18.6,
+     "votes": 6902,
+     "rank": 7
+    },
+    {
+     "model": "Gemini Helium",
+     "raw": "Gemini Helium (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 18.3,
+     "votes": 8115,
+     "rank": 9
+    },
+    {
+     "model": "Gemini 4 Hydrogen",
+     "raw": "Gemini 4 Hydrogen (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 16.3,
+     "votes": 18162,
+     "rank": 10
+    }
+   ],
+   "leaderSince": "2026-11-12",
+   "prevLeader": "Claude Opus 5.5"
+  },
+  {
+   "id": "open",
+   "label": "Best open model",
+   "blurb": "Overall text, open weights only",
+   "unit": "Elo",
+   "published": "2026-12-18",
+   "top": [
+    {
+     "model": "MiMo V2.6 Pro",
+     "raw": "MiMo-V2.6-Pro",
+     "org": "xiaomi",
+     "company": null,
+     "rating": 1492,
+     "votes": 4024,
+     "rank": 16
+    },
+    {
+     "model": "GLM 5.3",
+     "raw": "GLM-5.3 (Max)",
+     "org": "zai",
+     "company": "zai",
+     "rating": 1476,
+     "votes": 42595,
+     "rank": 30
+    },
+    {
+     "model": "Kimi K3",
+     "raw": "Kimi K3 (Max)",
+     "org": "moonshot",
+     "company": "moonshot",
+     "rating": 1475,
+     "votes": 51763,
+     "rank": 31
+    },
+    {
+     "model": "GLM 5.2",
+     "raw": "GLM-5.2 (Max)",
+     "org": "zai",
+     "company": "zai",
+     "rating": 1469,
+     "votes": 53603,
+     "rank": 37
+    },
+    {
+     "model": "GLM 5.3 Flash",
+     "raw": "GLM-5.3-Flash",
+     "org": "zai",
+     "company": "zai",
+     "rating": 1469,
+     "votes": 72155,
+     "rank": 38
+    },
+    {
+     "model": "MiMo V2.5 Pro",
+     "raw": "MiMo-V2.5-Pro",
+     "org": "xiaomi",
+     "company": null,
+     "rating": 1464,
+     "votes": 76099,
+     "rank": 44
+    },
+    {
+     "model": "GLM 5.1",
+     "raw": "GLM-5.1",
+     "org": "zai",
+     "company": "zai",
+     "rating": 1462,
+     "votes": 66458,
+     "rank": 45
+    },
+    {
+     "model": "Kimi K3.1 Pro",
+     "raw": "Kimi K3.1 Pro (Max)",
+     "org": "moonshot",
+     "company": "moonshot",
+     "rating": 1461,
+     "votes": 13832,
+     "rank": 47
+    }
+   ],
+   "leaderSince": "2026-10-11",
+   "prevLeader": null
+  },
+  {
+   "id": "hard",
+   "label": "Best for hard problems",
+   "blurb": "Hard prompts",
+   "unit": "Elo",
+   "published": "2026-12-18",
+   "top": [
+    {
+     "model": "GPT-6.3 Astra",
+     "raw": "GPT-6.3 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1566,
+     "votes": 2429,
+     "rank": 1
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "raw": "Gemini 4 Carbon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1553,
+     "votes": 7463,
+     "rank": 2
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "raw": "Gemini 4 Argon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1546,
+     "votes": 28215,
+     "rank": 3
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "raw": "Gemini 4 Neon (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1544,
+     "votes": 8662,
+     "rank": 4
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "raw": "Claude Opus 5.5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1527,
+     "votes": 15157,
+     "rank": 5
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "raw": "Claude Fable 5.1 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1526,
+     "votes": 15792,
+     "rank": 6
+    },
+    {
+     "model": "Claude Opus 5",
+     "raw": "Claude Opus 5 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1525,
+     "votes": 22668,
+     "rank": 7
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "raw": "Claude Opus 4.6 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1525,
+     "votes": 53175,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-12-16",
+   "prevLeader": "Gemini 4 Carbon"
+  },
+  {
+   "id": "math",
+   "label": "Best at math",
+   "blurb": "Math prompts",
+   "unit": "Elo",
+   "published": "2026-12-18",
+   "top": [
+    {
+     "model": "GPT-6.3 Astra",
+     "raw": "GPT-6.3 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1589,
+     "votes": 217,
+     "rank": 1
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "raw": "Gemini 4 Argon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1540,
+     "votes": 2342,
+     "rank": 2
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "raw": "Gemini 4 Carbon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1537,
+     "votes": 548,
+     "rank": 3
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "raw": "Gemini 4 Neon (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1535,
+     "votes": 592,
+     "rank": 4
+    },
+    {
+     "model": "Claude Opus 5",
+     "raw": "Claude Opus 5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1532,
+     "votes": 3469,
+     "rank": 5
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "raw": "Claude Fable 5.1 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1530,
+     "votes": 1327,
+     "rank": 6
+    },
+    {
+     "model": "Gemini 4 Hydrogen",
+     "raw": "Gemini 4 Hydrogen (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1528,
+     "votes": 642,
+     "rank": 8
+    },
+    {
+     "model": "Gemini 3.8 Flash",
+     "raw": "Gemini 3.8 Flash (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1521,
+     "votes": 5525,
+     "rank": 9
+    }
+   ],
+   "leaderSince": "2026-12-19",
+   "prevLeader": "Gemini 4 Argon"
+  },
+  {
+   "id": "writing",
+   "label": "Best writer",
+   "blurb": "Creative writing",
+   "unit": "Elo",
+   "published": "2026-12-18",
+   "top": [
+    {
+     "model": "Gemini 4 Carbon",
+     "raw": "Gemini 4 Carbon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1560,
+     "votes": 2831,
+     "rank": 1
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "raw": "Gemini 4 Argon (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1537,
+     "votes": 10569,
+     "rank": 2
+    },
+    {
+     "model": "GPT-6.3 Astra",
+     "raw": "GPT-6.3 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1536,
+     "votes": 874,
+     "rank": 3
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "raw": "Gemini 4 Neon (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1531,
+     "votes": 3054,
+     "rank": 4
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "raw": "Claude Opus 5.5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1530,
+     "votes": 5761,
+     "rank": 5
+    },
+    {
+     "model": "Gemini 4 Hydrogen",
+     "raw": "Gemini 4 Hydrogen (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1517,
+     "votes": 2967,
+     "rank": 6
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "raw": "Claude Fable 5.1 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1515,
+     "votes": 6229,
+     "rank": 7
+    },
+    {
+     "model": "Gemini Helium",
+     "raw": "Gemini Helium (xHigh)",
+     "org": "google",
+     "company": "google",
+     "rating": 1512,
+     "votes": 1284,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-11-20",
+   "prevLeader": "Gemini 4 Neon"
+  },
+  {
+   "id": "search",
+   "label": "Best AI search",
+   "blurb": "Search Arena",
+   "unit": "Elo",
+   "published": "2026-11-19",
+   "top": [
+    {
+     "model": "Amazon Web Search Agent",
+     "raw": "Amazon-Web-Search-Agent",
+     "org": "amazon",
+     "company": "amazon",
+     "rating": 1266,
+     "votes": 1565,
+     "rank": 1
+    },
+    {
+     "model": "Qwen 3.8",
+     "raw": "Qwen3.8-Max",
+     "org": "alibaba",
+     "company": "qwen",
+     "rating": 1261,
+     "votes": 3737,
+     "rank": 2
+    },
+    {
+     "model": "GPT-5.6 Sol",
+     "raw": "GPT-5.6 Sol (xHigh)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1256,
+     "votes": 68265,
+     "rank": 3
+    },
+    {
+     "model": "Claude Opus 4.6 (search)",
+     "raw": "Claude Opus 4.6 (Search)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1252,
+     "votes": 165940,
+     "rank": 4
+    },
+    {
+     "model": "GPT-5.5 (search)",
+     "raw": "GPT-5.5 (Search)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1246,
+     "votes": 127296,
+     "rank": 5
+    },
+    {
+     "model": "Claude Opus 5",
+     "raw": "Claude Opus 5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1238,
+     "votes": 39953,
+     "rank": 6
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "raw": "Claude Fable 5.1 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1237,
+     "votes": 39817,
+     "rank": 7
+    },
+    {
+     "model": "GPT-6 Astra",
+     "raw": "GPT-6 Astra (Max)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1231,
+     "votes": 17308,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-11-20",
+   "prevLeader": "Qwen 3.8"
+  },
+  {
+   "id": "vision",
+   "label": "Best vision",
+   "blurb": "Vision Arena",
+   "unit": "Elo",
+   "published": "2026-11-25",
+   "top": [
+    {
+     "model": "Claude Fable 5",
+     "raw": "Claude Fable 5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1326,
+     "votes": 15428,
+     "rank": 1
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "raw": "Claude Fable 5.1 (Max)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1321,
+     "votes": 7598,
+     "rank": 2
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "raw": "Claude Opus 5.5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1321,
+     "votes": 6457,
+     "rank": 3
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "raw": "Claude Opus 4.7",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1318,
+     "votes": 25450,
+     "rank": 4
+    },
+    {
+     "model": "Claude Opus 5",
+     "raw": "Claude Opus 5 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1317,
+     "votes": 19202,
+     "rank": 5
+    },
+    {
+     "model": "Gemini 3.8 Flash",
+     "raw": "Gemini 3.8 Flash (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1316,
+     "votes": 10812,
+     "rank": 6
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "raw": "Claude Opus 4.6 (High)",
+     "org": "anthropic",
+     "company": "anthropic",
+     "rating": 1315,
+     "votes": 22041,
+     "rank": 7
+    },
+    {
+     "model": "Gemini 3.7 Flash",
+     "raw": "Gemini 3.7 Flash (High)",
+     "org": "google",
+     "company": "google",
+     "rating": 1314,
+     "votes": 6769,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-10-11",
+   "prevLeader": null
+  },
+  {
+   "id": "image",
+   "label": "Best image model",
+   "blurb": "Text-to-image Arena",
+   "unit": "Elo",
+   "published": "2026-12-16",
+   "top": [
+    {
+     "model": "GPT Image 2.5 Sunburst",
+     "raw": "GPT-Image-2.5 Sunburst",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1428,
+     "votes": 106442,
+     "rank": 1
+    },
+    {
+     "model": "GPT Image 2.6 Sunburst",
+     "raw": "GPT-Image-2.6 Sunburst (Medium)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1415,
+     "votes": 27810,
+     "rank": 2
+    },
+    {
+     "model": "GPT Image 2.5 Flare",
+     "raw": "GPT-Image-2.5 Flare",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1399,
+     "votes": 105176,
+     "rank": 3
+    },
+    {
+     "model": "GPT Image 2",
+     "raw": "GPT-Image-2 (Medium)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1380,
+     "votes": 124549,
+     "rank": 4
+    },
+    {
+     "model": "Mai Image 2.7",
+     "raw": "MAI-Image-2.7",
+     "org": "microsoft-ai",
+     "company": "microsoft",
+     "rating": 1378,
+     "votes": 6846,
+     "rank": 5
+    },
+    {
+     "model": "GPT Image 2.6 Flare",
+     "raw": "GPT-Image-2.6 Flare (Medium)",
+     "org": "openai",
+     "company": "openai",
+     "rating": 1376,
+     "votes": 27625,
+     "rank": 6
+    },
+    {
+     "model": "Muse Image 2",
+     "raw": "Muse Image 2",
+     "org": "meta",
+     "company": "meta",
+     "rating": 1368,
+     "votes": 7059,
+     "rank": 7
+    },
+    {
+     "model": "Gemini Nano Banana 3",
+     "raw": "Gemini Nano Banana 3",
+     "org": "google",
+     "company": "google",
+     "rating": 1341,
+     "votes": 9072,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-10-11",
+   "prevLeader": null
+  },
+  {
+   "id": "video",
+   "label": "Best video model",
+   "blurb": "Text-to-video Arena",
+   "unit": "Elo",
+   "published": "2026-12-16",
+   "top": [
+    {
+     "model": "Muse Video 2",
+     "raw": "Muse Video 2",
+     "org": "meta",
+     "company": "meta",
+     "rating": 1595,
+     "votes": 1285,
+     "rank": 1
+    },
+    {
+     "model": "Gemini Omni 1.2 Flash",
+     "raw": "Gemini Omni 1.2 Flash",
+     "org": "google",
+     "company": "google",
+     "rating": 1539,
+     "votes": 57301,
+     "rank": 2
+    },
+    {
+     "model": "Gemini Omni 1.1 Flash",
+     "raw": "Gemini Omni 1.1 Flash",
+     "org": "google",
+     "company": "google",
+     "rating": 1513,
+     "votes": 1787,
+     "rank": 3
+    },
+    {
+     "model": "Gemini Omni Flash",
+     "raw": "Gemini Omni Flash",
+     "org": "google",
+     "company": "google",
+     "rating": 1511,
+     "votes": 66087,
+     "rank": 4
+    },
+    {
+     "model": "Kling 4.0",
+     "raw": "kling-4.0-20261103",
+     "org": "kling",
+     "company": null,
+     "rating": 1507,
+     "votes": 1353,
+     "rank": 5
+    },
+    {
+     "model": "Grok Imagine Video 1.5",
+     "raw": "Grok Imagine Video 1.5",
+     "org": "xai",
+     "company": "xai",
+     "rating": 1488,
+     "votes": 1249,
+     "rank": 6
+    },
+    {
+     "model": "Dreamina Seedance 2.5 (720p)",
+     "raw": "Dreamina Seedance 2.5 (720p)",
+     "org": "bytedance",
+     "company": null,
+     "rating": 1486,
+     "votes": 43039,
+     "rank": 7
+    },
+    {
+     "model": "Dreamina Seedance 2.0 (720p)",
+     "raw": "Dreamina Seedance 2.0 (720p)",
+     "org": "bytedance",
+     "company": null,
+     "rating": 1480,
+     "votes": 85381,
+     "rank": 8
+    }
+   ],
+   "leaderSince": "2026-12-17",
+   "prevLeader": "Gemini Omni 1.2 Flash"
+  }
+ ],
+ "frontier": [
+  {
+   "slug": "gpt-6-3-astra",
+   "model": "GPT-6.3 Astra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 1,
+     "rating": 1545,
+     "votes": 4143
+    },
+    "hard": {
+     "pos": 1,
+     "rating": 1566,
+     "votes": 2429
+    },
+    "coding": {
+     "pos": 1,
+     "rating": 1942,
+     "votes": 1875
+    },
+    "agent": {
+     "pos": 2,
+     "rating": 29.4,
+     "votes": 9309
+    }
+   },
+   "score": 90.7,
+   "rank": 1
+  },
+  {
+   "slug": "claude-fable-5-2",
+   "model": "Claude Fable 5.2",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 21,
+     "rating": 1481,
+     "votes": 10305
+    },
+    "hard": {
+     "pos": 24,
+     "rating": 1488,
+     "votes": 6117
+    },
+    "coding": {
+     "pos": 3,
+     "rating": 1818,
+     "votes": 3433
+    },
+    "agent": {
+     "pos": 1,
+     "rating": 34.6,
+     "votes": 15564
+    }
+   },
+   "score": 75.1,
+   "rank": 2
+  },
+  {
+   "slug": "claude-opus-5-5",
+   "model": "Claude Opus 5.5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 5,
+     "rating": 1511,
+     "votes": 24236
+    },
+    "hard": {
+     "pos": 5,
+     "rating": 1527,
+     "votes": 15157
+    },
+    "coding": {
+     "pos": 2,
+     "rating": 1819,
+     "votes": 6453
+    },
+    "agent": {
+     "pos": 3,
+     "rating": 27.5,
+     "votes": 11163
+    }
+   },
+   "score": 62.8,
+   "rank": 3
+  },
+  {
+   "slug": "gemini-4-neon",
+   "model": "Gemini 4 Neon",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 4,
+     "rating": 1524,
+     "votes": 13829
+    },
+    "hard": {
+     "pos": 4,
+     "rating": 1544,
+     "votes": 8662
+    },
+    "coding": {
+     "pos": 7,
+     "rating": 1759,
+     "votes": 4846
+    },
+    "agent": {
+     "pos": 4,
+     "rating": 24,
+     "votes": 15775
+    }
+   },
+   "score": 44.6,
+   "rank": 4
+  },
+  {
+   "slug": "gemini-4-carbon",
+   "model": "Gemini 4 Carbon",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 2,
+     "rating": 1537,
+     "votes": 12069
+    },
+    "hard": {
+     "pos": 2,
+     "rating": 1553,
+     "votes": 7463
+    },
+    "coding": {
+     "pos": 8,
+     "rating": 1757,
+     "votes": 5014
+    },
+    "agent": {
+     "pos": 5,
+     "rating": 21.2,
+     "votes": 65446
+    }
+   },
+   "score": 39.3,
+   "rank": 5
+  },
+  {
+   "slug": "claude-sonnet-5-5",
+   "model": "Claude Sonnet 5.5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 32,
+     "rating": 1470,
+     "votes": 22883
+    },
+    "hard": {
+     "pos": 26,
+     "rating": 1487,
+     "votes": 14218
+    },
+    "coding": {
+     "pos": 5,
+     "rating": 1771,
+     "votes": 8650
+    },
+    "agent": {
+     "pos": 6,
+     "rating": 18.6,
+     "votes": 6902
+    }
+   },
+   "score": 37.5,
+   "rank": 6
+  },
+  {
+   "slug": "gemini-helium",
+   "model": "Gemini Helium",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 10,
+     "rating": 1503,
+     "votes": 5582
+    },
+    "hard": {
+     "pos": 10,
+     "rating": 1516,
+     "votes": 3405
+    },
+    "coding": {
+     "pos": 9,
+     "rating": 1755,
+     "votes": 3062
+    },
+    "agent": {
+     "pos": 7,
+     "rating": 18.3,
+     "votes": 8115
+    }
+   },
+   "score": 33.7,
+   "rank": 7
+  },
+  {
+   "slug": "gpt-6-astra",
+   "model": "GPT-6 Astra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 67,
+     "rating": 1444,
+     "votes": 26407
+    },
+    "hard": {
+     "pos": 49,
+     "rating": 1467,
+     "votes": 15976
+    },
+    "coding": {
+     "pos": 6,
+     "rating": 1766,
+     "votes": 11196
+    },
+    "agent": {
+     "pos": 9,
+     "rating": 15.8,
+     "votes": 12600
+    }
+   },
+   "score": 31.6,
+   "rank": 8
+  },
+  {
+   "slug": "gpt-6-2-astra",
+   "model": "GPT-6.2 Astra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 140,
+     "rating": 1406,
+     "votes": 21194
+    },
+    "hard": {
+     "pos": 123,
+     "rating": 1422,
+     "votes": 12798
+    },
+    "coding": {
+     "pos": 4,
+     "rating": 1777,
+     "votes": 4273
+    },
+    "agent": {
+     "pos": 11,
+     "rating": 14.5,
+     "votes": 13162
+    }
+   },
+   "score": 31.3,
+   "rank": 9
+  },
+  {
+   "slug": "claude-fable-5-1",
+   "model": "Claude Fable 5.1",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 6,
+     "rating": 1511,
+     "votes": 27156
+    },
+    "hard": {
+     "pos": 6,
+     "rating": 1526,
+     "votes": 15792
+    },
+    "coding": {
+     "pos": 12,
+     "rating": 1743,
+     "votes": 12220
+    },
+    "agent": {
+     "pos": 10,
+     "rating": 15.7,
+     "votes": 12155
+    }
+   },
+   "score": 26.8,
+   "rank": 10
+  },
+  {
+   "slug": "gpt-6-1-sol",
+   "model": "GPT-6.1 Sol",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 60,
+     "rating": 1446,
+     "votes": 21387
+    },
+    "hard": {
+     "pos": 50,
+     "rating": 1467,
+     "votes": 12941
+    },
+    "coding": {
+     "pos": 11,
+     "rating": 1751,
+     "votes": 8249
+    },
+    "agent": {
+     "pos": 13,
+     "rating": 13.1,
+     "votes": 29914
+    }
+   },
+   "score": 23.6,
+   "rank": 11
+  },
+  {
+   "slug": "gpt-6-2-sol",
+   "model": "GPT-6.2 Sol",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 129,
+     "rating": 1413,
+     "votes": 23171
+    },
+    "hard": {
+     "pos": 109,
+     "rating": 1429,
+     "votes": 14346
+    },
+    "coding": {
+     "pos": 10,
+     "rating": 1755,
+     "votes": 4300
+    },
+    "agent": {
+     "pos": 15,
+     "rating": 11.8,
+     "votes": 11949
+    }
+   },
+   "score": 22.1,
+   "rank": 12
+  },
+  {
+   "slug": "gemini-4-hydrogen",
+   "model": "Gemini 4 Hydrogen",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 8,
+     "rating": 1506,
+     "votes": 12936
+    },
+    "hard": {
+     "pos": 9,
+     "rating": 1519,
+     "votes": 8201
+    },
+    "coding": {
+     "pos": 18,
+     "rating": 1698,
+     "votes": 4421
+    },
+    "agent": {
+     "pos": 8,
+     "rating": 16.3,
+     "votes": 18162
+    }
+   },
+   "score": 18.9,
+   "rank": 13
+  },
+  {
+   "slug": "minimax-m4",
+   "model": "Minimax M4",
+   "org": "minimax",
+   "orgName": "MiniMax",
+   "company": null,
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 62,
+     "rating": 1446,
+     "votes": 3336
+    },
+    "hard": {
+     "pos": 61,
+     "rating": 1458,
+     "votes": 2000
+    },
+    "coding": {
+     "pos": 15,
+     "rating": 1732,
+     "votes": 2791
+    },
+    "agent": {
+     "pos": 16,
+     "rating": 11,
+     "votes": 21478
+    }
+   },
+   "score": 16.2,
+   "rank": 14
+  },
+  {
+   "slug": "gpt-6-1-terra",
+   "model": "GPT-6.1 Terra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 100,
+     "rating": 1425,
+     "votes": 15497
+    },
+    "hard": {
+     "pos": 82,
+     "rating": 1446,
+     "votes": 9302
+    },
+    "coding": {
+     "pos": 20,
+     "rating": 1692,
+     "votes": 7319
+    },
+    "agent": {
+     "pos": 12,
+     "rating": 13.2,
+     "votes": 34872
+    }
+   },
+   "score": 12.1,
+   "rank": 15
+  },
+  {
+   "slug": "gemini-4-argon",
+   "model": "Gemini 4 Argon",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 3,
+     "rating": 1531,
+     "votes": 44564
+    },
+    "hard": {
+     "pos": 3,
+     "rating": 1546,
+     "votes": 28215
+    },
+    "coding": {
+     "pos": 22,
+     "rating": 1684,
+     "votes": 7985
+    },
+    "agent": {
+     "pos": 14,
+     "rating": 12.6,
+     "votes": 43873
+    }
+   },
+   "score": 9.4,
+   "rank": 16
+  },
+  {
+   "slug": "qwen4",
+   "model": "Qwen 4",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 14,
+     "rating": 1738,
+     "votes": 2944
+    },
+    "agent": {
+     "pos": 20,
+     "rating": 6.4,
+     "votes": 16377
+    }
+   },
+   "score": 9.3,
+   "rank": 17
+  },
+  {
+   "slug": "claude-opus-5",
+   "model": "Claude Opus 5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 7,
+     "rating": 1506,
+     "votes": 35311
+    },
+    "hard": {
+     "pos": 7,
+     "rating": 1525,
+     "votes": 22668
+    },
+    "coding": {
+     "pos": 19,
+     "rating": 1692,
+     "votes": 19324
+    },
+    "agent": {
+     "pos": 17,
+     "rating": 9.9,
+     "votes": 19853
+    }
+   },
+   "score": 6.2,
+   "rank": 18
+  },
+  {
+   "slug": "deepseek-v4-1-flash",
+   "model": "Deepseek V4.1 Flash",
+   "org": "deepseek",
+   "orgName": "DeepSeek",
+   "company": "deepseek",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 17,
+     "rating": 1710,
+     "votes": 2558
+    },
+    "agent": {
+     "pos": 23,
+     "rating": 5.4,
+     "votes": 16701
+    }
+   },
+   "score": 1.7,
+   "rank": 19
+  },
+  {
+   "slug": "gpt-6-sol",
+   "model": "GPT-6 Sol",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 148,
+     "rating": 1400,
+     "votes": 29092
+    },
+    "hard": {
+     "pos": 127,
+     "rating": 1421,
+     "votes": 18091
+    },
+    "coding": {
+     "pos": 24,
+     "rating": 1673,
+     "votes": 10229
+    },
+    "agent": {
+     "pos": 19,
+     "rating": 7.7,
+     "votes": 11900
+    }
+   },
+   "score": -1.4,
+   "rank": 20
+  },
+  {
+   "slug": "kimi-k3-1-pro",
+   "model": "Kimi K3.1 Pro",
+   "org": "moonshot",
+   "orgName": "Moonshot AI",
+   "company": "moonshot",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 42,
+     "rating": 1461,
+     "votes": 13832
+    },
+    "hard": {
+     "pos": 43,
+     "rating": 1474,
+     "votes": 8346
+    },
+    "coding": {
+     "pos": 23,
+     "rating": 1682,
+     "votes": 7859
+    },
+    "agent": {
+     "pos": 22,
+     "rating": 5.5,
+     "votes": 22755
+    }
+   },
+   "score": -3.6,
+   "rank": 21
+  },
+  {
+   "slug": "glm-5-4",
+   "model": "GLM 5.4",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 21,
+     "rating": 1691,
+     "votes": 3599
+    },
+    "agent": {
+     "pos": 26,
+     "rating": 3.4,
+     "votes": 9097
+    }
+   },
+   "score": -5.5,
+   "rank": 22
+  },
+  {
+   "slug": "claude-fable-5",
+   "model": "Claude Fable 5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 15,
+     "rating": 1492,
+     "votes": 45001
+    },
+    "hard": {
+     "pos": 14,
+     "rating": 1508,
+     "votes": 29210
+    },
+    "coding": {
+     "pos": 38,
+     "rating": 1626,
+     "votes": 16734
+    },
+    "agent": {
+     "pos": 18,
+     "rating": 8.1,
+     "votes": 32071
+    }
+   },
+   "score": -10.2,
+   "rank": 23
+  },
+  {
+   "slug": "hy4",
+   "model": "Hy4",
+   "org": "tencent",
+   "orgName": "Tencent",
+   "company": null,
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 29,
+     "rating": 1652,
+     "votes": 5952
+    },
+    "agent": {
+     "pos": 24,
+     "rating": 4.4,
+     "votes": 40117
+    }
+   },
+   "score": -11.5,
+   "rank": 24
+  },
+  {
+   "slug": "qwen3-8",
+   "model": "Qwen 3.8",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 18,
+     "rating": 1486,
+     "votes": 48751
+    },
+    "hard": {
+     "pos": 17,
+     "rating": 1501,
+     "votes": 31571
+    },
+    "coding": {
+     "pos": 26,
+     "rating": 1671,
+     "votes": 3337
+    },
+    "agent": {
+     "pos": 35,
+     "rating": -0.3,
+     "votes": 62892
+    }
+   },
+   "score": -15.9,
+   "rank": 25
+  },
+  {
+   "slug": "muse-spark-1-3",
+   "model": "Muse Spark 1.3",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 13,
+     "rating": 1492,
+     "votes": 38714
+    },
+    "hard": {
+     "pos": 16,
+     "rating": 1502,
+     "votes": 24951
+    },
+    "coding": {
+     "pos": 31,
+     "rating": 1651,
+     "votes": 15524
+    },
+    "agent": {
+     "pos": 28,
+     "rating": 1.3,
+     "votes": 63147
+    }
+   },
+   "score": -17,
+   "rank": 26
+  },
+  {
+   "slug": "muse-ember-1-1",
+   "model": "Muse Ember 1.1",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 30,
+     "rating": 1652,
+     "votes": 3082
+    },
+    "agent": {
+     "pos": 29,
+     "rating": 1.1,
+     "votes": 14863
+    }
+   },
+   "score": -17.4,
+   "rank": 27
+  },
+  {
+   "slug": "kimi-k3",
+   "model": "Kimi K3",
+   "org": "moonshot",
+   "orgName": "Moonshot AI",
+   "company": "moonshot",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 27,
+     "rating": 1475,
+     "votes": 51763
+    },
+    "hard": {
+     "pos": 19,
+     "rating": 1495,
+     "votes": 32791
+    },
+    "coding": {
+     "pos": 28,
+     "rating": 1660,
+     "votes": 25027
+    },
+    "agent": {
+     "pos": 36,
+     "rating": -0.3,
+     "votes": 107162
+    }
+   },
+   "score": -18.2,
+   "rank": 28
+  },
+  {
+   "slug": "muse-wonder",
+   "model": "Muse Wonder",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 9,
+     "rating": 1505,
+     "votes": 24740
+    },
+    "hard": {
+     "pos": 11,
+     "rating": 1515,
+     "votes": 15639
+    },
+    "coding": {
+     "pos": 32,
+     "rating": 1643,
+     "votes": 8671
+    },
+    "agent": {
+     "pos": 27,
+     "rating": 1.6,
+     "votes": 15126
+    }
+   },
+   "score": -18.3,
+   "rank": 29
+  },
+  {
+   "slug": "grok-4-7",
+   "model": "Grok 4.7",
+   "org": "xai",
+   "orgName": "xAI",
+   "company": "xai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 151,
+     "rating": 1399,
+     "votes": 33993
+    },
+    "hard": {
+     "pos": 137,
+     "rating": 1415,
+     "votes": 20925
+    },
+    "coding": {
+     "pos": 33,
+     "rating": 1640,
+     "votes": 11178
+    },
+    "agent": {
+     "pos": 34,
+     "rating": -0.1,
+     "votes": 14820
+    }
+   },
+   "score": -21.6,
+   "rank": 30
+  },
+  {
+   "slug": "inkling-2-small",
+   "model": "Inkling 2 Small",
+   "org": "thinky",
+   "orgName": "thinky",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 145,
+     "rating": 1402,
+     "votes": 2651
+    },
+    "hard": {
+     "pos": 131,
+     "rating": 1420,
+     "votes": 1661
+    },
+    "coding": {
+     "pos": 34,
+     "rating": 1639,
+     "votes": 1224
+    },
+    "agent": {
+     "pos": 32,
+     "rating": 0.1,
+     "votes": 51544
+    }
+   },
+   "score": -21.8,
+   "rank": 31
+  },
+  {
+   "slug": "mimo-v2-6-pro",
+   "model": "MiMo V2.6 Pro",
+   "org": "xiaomi",
+   "orgName": "Xiaomi",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 14,
+     "rating": 1492,
+     "votes": 4024
+    },
+    "hard": {
+     "pos": 12,
+     "rating": 1510,
+     "votes": 2594
+    },
+    "coding": {
+     "pos": 37,
+     "rating": 1626,
+     "votes": 12837
+    },
+    "agent": {
+     "pos": 31,
+     "rating": 0.4,
+     "votes": 76914
+    }
+   },
+   "score": -23.7,
+   "rank": 32
+  },
+  {
+   "slug": "mimo-v2-6-flash",
+   "model": "MiMo V2.6 Flash",
+   "org": "xiaomi",
+   "orgName": "Xiaomi",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 51,
+     "rating": 1451,
+     "votes": 46282
+    },
+    "hard": {
+     "pos": 48,
+     "rating": 1469,
+     "votes": 28422
+    },
+    "coding": {
+     "pos": 35,
+     "rating": 1636,
+     "votes": 11698
+    },
+    "agent": {
+     "pos": 41,
+     "rating": -1.2,
+     "votes": 126261
+    }
+   },
+   "score": -24.5,
+   "rank": 33
+  },
+  {
+   "slug": "glm-5-3",
+   "model": "GLM 5.3",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 26,
+     "rating": 1476,
+     "votes": 42595
+    },
+    "hard": {
+     "pos": 21,
+     "rating": 1493,
+     "votes": 26615
+    },
+    "coding": {
+     "pos": 39,
+     "rating": 1621,
+     "votes": 15802
+    },
+    "agent": {
+     "pos": 38,
+     "rating": -0.4,
+     "votes": 65213
+    }
+   },
+   "score": -26,
+   "rank": 34
+  },
+  {
+   "slug": "grok-4-6",
+   "model": "Grok 4.6",
+   "org": "xai",
+   "orgName": "xAI",
+   "company": "xai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 92,
+     "rating": 1430,
+     "votes": 34229
+    },
+    "hard": {
+     "pos": 80,
+     "rating": 1448,
+     "votes": 22077
+    },
+    "coding": {
+     "pos": 40,
+     "rating": 1619,
+     "votes": 12013
+    },
+    "agent": {
+     "pos": 45,
+     "rating": -2.4,
+     "votes": 21812
+    }
+   },
+   "score": -30.1,
+   "rank": 35
+  },
+  {
+   "slug": "ergo",
+   "model": "Ergo",
+   "org": "amazon",
+   "orgName": "Amazon",
+   "company": "amazon",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 43,
+     "rating": 1614,
+     "votes": 2204
+    },
+    "agent": {
+     "pos": 44,
+     "rating": -1.9,
+     "votes": 16958
+    }
+   },
+   "score": -30.2,
+   "rank": 36
+  },
+  {
+   "slug": "claude-haiku-5-5",
+   "model": "Claude Haiku 5.5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 150,
+     "rating": 1399,
+     "votes": 26410
+    },
+    "hard": {
+     "pos": 132,
+     "rating": 1419,
+     "votes": 16829
+    },
+    "coding": {
+     "pos": 47,
+     "rating": 1595,
+     "votes": 12559
+    },
+    "agent": {
+     "pos": 33,
+     "rating": 0,
+     "votes": 31388
+    }
+   },
+   "score": -30.7,
+   "rank": 37
+  },
+  {
+   "slug": "glm-5-2",
+   "model": "GLM 5.2",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 33,
+     "rating": 1469,
+     "votes": 53603
+    },
+    "hard": {
+     "pos": 39,
+     "rating": 1480,
+     "votes": 34679
+    },
+    "coding": {
+     "pos": 45,
+     "rating": 1608,
+     "votes": 17723
+    },
+    "agent": {
+     "pos": 43,
+     "rating": -1.8,
+     "votes": 58079
+    }
+   },
+   "score": -31.2,
+   "rank": 38
+  },
+  {
+   "slug": "gemini-3-8-flash",
+   "model": "Gemini 3.8 Flash",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 12,
+     "rating": 1499,
+     "votes": 108650
+    },
+    "hard": {
+     "pos": 13,
+     "rating": 1509,
+     "votes": 69455
+    },
+    "coding": {
+     "pos": 50,
+     "rating": 1584,
+     "votes": 17224
+    },
+    "agent": {
+     "pos": 30,
+     "rating": 0.5,
+     "votes": 39834
+    }
+   },
+   "score": -32,
+   "rank": 39
+  },
+  {
+   "slug": "qwen3-8-flash-next",
+   "model": "Qwen 3.8 Flash Next",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 36,
+     "rating": 1627,
+     "votes": 14063
+    },
+    "agent": {
+     "pos": 50,
+     "rating": -5.3,
+     "votes": 77286
+    }
+   },
+   "score": -33.6,
+   "rank": 40
+  }
+ ],
+ "labs": [
+  {
+   "slug": "gpt-6-3-astra",
+   "model": "GPT-6.3 Astra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 1,
+     "rating": 1545,
+     "votes": 4143
+    },
+    "hard": {
+     "pos": 1,
+     "rating": 1566,
+     "votes": 2429
+    },
+    "coding": {
+     "pos": 1,
+     "rating": 1942,
+     "votes": 1875
+    },
+    "agent": {
+     "pos": 2,
+     "rating": 29.4,
+     "votes": 9309
+    }
+   },
+   "score": 90.7,
+   "rank": 1
+  },
+  {
+   "slug": "claude-fable-5-2",
+   "model": "Claude Fable 5.2",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 21,
+     "rating": 1481,
+     "votes": 10305
+    },
+    "hard": {
+     "pos": 24,
+     "rating": 1488,
+     "votes": 6117
+    },
+    "coding": {
+     "pos": 3,
+     "rating": 1818,
+     "votes": 3433
+    },
+    "agent": {
+     "pos": 1,
+     "rating": 34.6,
+     "votes": 15564
+    }
+   },
+   "score": 75.1,
+   "rank": 2
+  },
+  {
+   "slug": "gemini-4-neon",
+   "model": "Gemini 4 Neon",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 4,
+     "rating": 1524,
+     "votes": 13829
+    },
+    "hard": {
+     "pos": 4,
+     "rating": 1544,
+     "votes": 8662
+    },
+    "coding": {
+     "pos": 7,
+     "rating": 1759,
+     "votes": 4846
+    },
+    "agent": {
+     "pos": 4,
+     "rating": 24,
+     "votes": 15775
+    }
+   },
+   "score": 44.6,
+   "rank": 4
+  },
+  {
+   "slug": "minimax-m4",
+   "model": "Minimax M4",
+   "org": "minimax",
+   "orgName": "MiniMax",
+   "company": null,
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 62,
+     "rating": 1446,
+     "votes": 3336
+    },
+    "hard": {
+     "pos": 61,
+     "rating": 1458,
+     "votes": 2000
+    },
+    "coding": {
+     "pos": 15,
+     "rating": 1732,
+     "votes": 2791
+    },
+    "agent": {
+     "pos": 16,
+     "rating": 11,
+     "votes": 21478
+    }
+   },
+   "score": 16.2,
+   "rank": 14
+  },
+  {
+   "slug": "qwen4",
+   "model": "Qwen 4",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 14,
+     "rating": 1738,
+     "votes": 2944
+    },
+    "agent": {
+     "pos": 20,
+     "rating": 6.4,
+     "votes": 16377
+    }
+   },
+   "score": 9.3,
+   "rank": 17
+  },
+  {
+   "slug": "deepseek-v4-1-flash",
+   "model": "Deepseek V4.1 Flash",
+   "org": "deepseek",
+   "orgName": "DeepSeek",
+   "company": "deepseek",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 17,
+     "rating": 1710,
+     "votes": 2558
+    },
+    "agent": {
+     "pos": 23,
+     "rating": 5.4,
+     "votes": 16701
+    }
+   },
+   "score": 1.7,
+   "rank": 19
+  },
+  {
+   "slug": "kimi-k3-1-pro",
+   "model": "Kimi K3.1 Pro",
+   "org": "moonshot",
+   "orgName": "Moonshot AI",
+   "company": "moonshot",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 42,
+     "rating": 1461,
+     "votes": 13832
+    },
+    "hard": {
+     "pos": 43,
+     "rating": 1474,
+     "votes": 8346
+    },
+    "coding": {
+     "pos": 23,
+     "rating": 1682,
+     "votes": 7859
+    },
+    "agent": {
+     "pos": 22,
+     "rating": 5.5,
+     "votes": 22755
+    }
+   },
+   "score": -3.6,
+   "rank": 21
+  },
+  {
+   "slug": "glm-5-4",
+   "model": "GLM 5.4",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 21,
+     "rating": 1691,
+     "votes": 3599
+    },
+    "agent": {
+     "pos": 26,
+     "rating": 3.4,
+     "votes": 9097
+    }
+   },
+   "score": -5.5,
+   "rank": 22
+  },
+  {
+   "slug": "hy4",
+   "model": "Hy4",
+   "org": "tencent",
+   "orgName": "Tencent",
+   "company": null,
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 29,
+     "rating": 1652,
+     "votes": 5952
+    },
+    "agent": {
+     "pos": 24,
+     "rating": 4.4,
+     "votes": 40117
+    }
+   },
+   "score": -11.5,
+   "rank": 24
+  },
+  {
+   "slug": "muse-spark-1-3",
+   "model": "Muse Spark 1.3",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 13,
+     "rating": 1492,
+     "votes": 38714
+    },
+    "hard": {
+     "pos": 16,
+     "rating": 1502,
+     "votes": 24951
+    },
+    "coding": {
+     "pos": 31,
+     "rating": 1651,
+     "votes": 15524
+    },
+    "agent": {
+     "pos": 28,
+     "rating": 1.3,
+     "votes": 63147
+    }
+   },
+   "score": -17,
+   "rank": 26
+  },
+  {
+   "slug": "grok-4-7",
+   "model": "Grok 4.7",
+   "org": "xai",
+   "orgName": "xAI",
+   "company": "xai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 151,
+     "rating": 1399,
+     "votes": 33993
+    },
+    "hard": {
+     "pos": 137,
+     "rating": 1415,
+     "votes": 20925
+    },
+    "coding": {
+     "pos": 33,
+     "rating": 1640,
+     "votes": 11178
+    },
+    "agent": {
+     "pos": 34,
+     "rating": -0.1,
+     "votes": 14820
+    }
+   },
+   "score": -21.6,
+   "rank": 30
+  },
+  {
+   "slug": "inkling-2-small",
+   "model": "Inkling 2 Small",
+   "org": "thinky",
+   "orgName": "thinky",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 145,
+     "rating": 1402,
+     "votes": 2651
+    },
+    "hard": {
+     "pos": 131,
+     "rating": 1420,
+     "votes": 1661
+    },
+    "coding": {
+     "pos": 34,
+     "rating": 1639,
+     "votes": 1224
+    },
+    "agent": {
+     "pos": 32,
+     "rating": 0.1,
+     "votes": 51544
+    }
+   },
+   "score": -21.8,
+   "rank": 31
+  },
+  {
+   "slug": "mimo-v2-6-pro",
+   "model": "MiMo V2.6 Pro",
+   "org": "xiaomi",
+   "orgName": "Xiaomi",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 14,
+     "rating": 1492,
+     "votes": 4024
+    },
+    "hard": {
+     "pos": 12,
+     "rating": 1510,
+     "votes": 2594
+    },
+    "coding": {
+     "pos": 37,
+     "rating": 1626,
+     "votes": 12837
+    },
+    "agent": {
+     "pos": 31,
+     "rating": 0.4,
+     "votes": 76914
+    }
+   },
+   "score": -23.7,
+   "rank": 32
+  },
+  {
+   "slug": "ergo",
+   "model": "Ergo",
+   "org": "amazon",
+   "orgName": "Amazon",
+   "company": "amazon",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 43,
+     "rating": 1614,
+     "votes": 2204
+    },
+    "agent": {
+     "pos": 44,
+     "rating": -1.9,
+     "votes": 16958
+    }
+   },
+   "score": -30.2,
+   "rank": 36
+  },
+  {
+   "slug": "step-5",
+   "model": "Step 5",
+   "org": "stepfun",
+   "orgName": "StepFun",
+   "company": null,
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 70,
+     "rating": 1443,
+     "votes": 12183
+    },
+    "hard": {
+     "pos": 52,
+     "rating": 1462,
+     "votes": 7673
+    },
+    "coding": {
+     "pos": 55,
+     "rating": 1580,
+     "votes": 9803
+    },
+    "agent": {
+     "pos": 53,
+     "rating": -5.8,
+     "votes": 13516
+    }
+   },
+   "score": -43.8,
+   "rank": 50
+  },
+  {
+   "slug": "mistral-large-4",
+   "model": "Mistral Large 4",
+   "org": "mistral",
+   "orgName": "Mistral",
+   "company": "mistral",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 127,
+     "rating": 1414,
+     "votes": 18556
+    },
+    "hard": {
+     "pos": 105,
+     "rating": 1433,
+     "votes": 11830
+    },
+    "coding": {
+     "pos": 58,
+     "rating": 1571,
+     "votes": 4696
+    },
+    "agent": {
+     "pos": 55,
+     "rating": -8.6,
+     "votes": 7468
+    }
+   },
+   "score": -49,
+   "rank": 51
+  },
+  {
+   "slug": "spark-x2-6",
+   "model": "Spark X2.6",
+   "org": "synlan",
+   "orgName": "synlan",
+   "company": null,
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 82,
+     "rating": 1487,
+     "votes": 1164
+    },
+    "agent": {
+     "pos": 64,
+     "rating": -16.6,
+     "votes": 21700
+    }
+   },
+   "score": -50,
+   "rank": 56
+  },
+  {
+   "slug": "beam-1-0-501b-a23b",
+   "model": "Beam 1.0.501b A23b",
+   "org": "reflection",
+   "orgName": "reflection",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 104,
+     "rating": 1423,
+     "votes": 3953
+    },
+    "hard": {
+     "pos": 94,
+     "rating": 1440,
+     "votes": 2469
+    },
+    "coding": {
+     "pos": 97,
+     "rating": 1438,
+     "votes": 2445
+    },
+    "agent": {
+     "pos": 61,
+     "rating": -13.5,
+     "votes": 9582
+    }
+   },
+   "score": -50,
+   "rank": 58
+  },
+  {
+   "slug": "nvidia-nemotron-3-5-super-vl-120b-a12b-(nvfp4)",
+   "model": "Nvidia Nemotron 3.5 Super VL 120b A12b (nvfp4)",
+   "org": "nvidia",
+   "orgName": "NVIDIA",
+   "company": "nvidia",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 136,
+     "rating": 1408,
+     "votes": 3998
+    },
+    "hard": {
+     "pos": 138,
+     "rating": 1415,
+     "votes": 2487
+    },
+    "coding": {
+     "pos": 108,
+     "rating": 1405,
+     "votes": 8214
+    },
+    "agent": {
+     "pos": 66,
+     "rating": -22.2,
+     "votes": 53835
+    }
+   },
+   "score": -50,
+   "rank": 60
+  },
+  {
+   "slug": "solar-pro-4",
+   "model": "Solar Pro 4",
+   "org": "upstage",
+   "orgName": "upstage",
+   "company": null,
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 164,
+     "rating": 1388,
+     "votes": 26715
+    },
+    "hard": {
+     "pos": 160,
+     "rating": 1399,
+     "votes": 17210
+    },
+    "coding": {
+     "pos": 123,
+     "rating": 1369,
+     "votes": 4451
+    },
+    "agent": {
+     "pos": 68,
+     "rating": -29.5,
+     "votes": 8735
+    }
+   },
+   "score": -50,
+   "rank": 62
+  }
+ ],
+ "history": {
+  "overall": [
+   {
+    "model": "Gemini 4 Argon",
+    "company": "google",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "company": "google",
+    "since": "2026-10-29"
+   },
+   {
+    "model": "GPT-6.3 Astra",
+    "company": "openai",
+    "since": "2026-12-16"
+   }
+  ],
+  "coding": [
+   {
+    "model": "Claude Opus 5.5",
+    "company": "anthropic",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "company": "anthropic",
+    "since": "2026-11-11"
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "company": "anthropic",
+    "since": "2026-12-03"
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "company": "anthropic",
+    "since": "2026-12-09"
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "company": "anthropic",
+    "since": "2026-12-11"
+   },
+   {
+    "model": "GPT-6.3 Astra",
+    "company": "openai",
+    "since": "2026-12-14"
+   }
+  ],
+  "agent": [
+   {
+    "model": "Claude Opus 5.5",
+    "company": "anthropic",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "company": "anthropic",
+    "since": "2026-11-12"
+   }
+  ],
+  "open": [
+   {
+    "model": "MiMo V2.6 Pro",
+    "company": null,
+    "since": "2026-10-11"
+   }
+  ],
+  "hard": [
+   {
+    "model": "Gemini 4 Argon",
+    "company": "google",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "company": "google",
+    "since": "2026-10-29"
+   },
+   {
+    "model": "Gemini 4 Neon",
+    "company": "google",
+    "since": "2026-11-19"
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "company": "google",
+    "since": "2026-11-20"
+   },
+   {
+    "model": "GPT-6.3 Astra",
+    "company": "openai",
+    "since": "2026-12-16"
+   }
+  ],
+  "math": [
+   {
+    "model": "Gemini 4 Argon",
+    "company": "google",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Gemini 4 Neon",
+    "company": "google",
+    "since": "2026-11-20"
+   },
+   {
+    "model": "Gemini 4 Argon",
+    "company": "google",
+    "since": "2026-11-23"
+   },
+   {
+    "model": "GPT-6.3 Astra",
+    "company": "openai",
+    "since": "2026-12-19"
+   }
+  ],
+  "writing": [
+   {
+    "model": "Claude Opus 5.5",
+    "company": "anthropic",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Gemini 4 Argon",
+    "company": "google",
+    "since": "2026-11-07"
+   },
+   {
+    "model": "Gemini 4 Neon",
+    "company": "google",
+    "since": "2026-11-19"
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "company": "google",
+    "since": "2026-11-20"
+   }
+  ],
+  "search": [
+   {
+    "model": "GPT-5.6 Sol",
+    "company": "openai",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Qwen 3.8",
+    "company": "qwen",
+    "since": "2026-11-07"
+   },
+   {
+    "model": "Amazon Web Search Agent",
+    "company": "amazon",
+    "since": "2026-11-20"
+   }
+  ],
+  "vision": [
+   {
+    "model": "Claude Fable 5",
+    "company": "anthropic",
+    "since": "2026-10-11"
+   }
+  ],
+  "image": [
+   {
+    "model": "GPT Image 2.5 Sunburst",
+    "company": "openai",
+    "since": "2026-10-11"
+   }
+  ],
+  "video": [
+   {
+    "model": "Gemini Omni 1.1 Flash",
+    "company": "google",
+    "since": "2026-10-11"
+   },
+   {
+    "model": "Gemini Omni 1.2 Flash",
+    "company": "google",
+    "since": "2026-11-06"
+   },
+   {
+    "model": "Muse Video 2",
+    "company": "meta",
+    "since": "2026-12-17"
+   }
+  ]
+ },
+ "benchmarkRows": [
+  {
+   "slug": "gpt-6-3-astra",
+   "model": "GPT-6.3 Astra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 1,
+     "rating": 1545,
+     "votes": 4143
+    },
+    "hard": {
+     "pos": 1,
+     "rating": 1566,
+     "votes": 2429
+    },
+    "coding": {
+     "pos": 1,
+     "rating": 1942,
+     "votes": 1875
+    },
+    "agent": {
+     "pos": 2,
+     "rating": 29.4,
+     "votes": 9309
+    }
+   },
+   "score": 90.7,
+   "rank": 1
+  },
+  {
+   "slug": "claude-fable-5-2",
+   "model": "Claude Fable 5.2",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 21,
+     "rating": 1481,
+     "votes": 10305
+    },
+    "hard": {
+     "pos": 24,
+     "rating": 1488,
+     "votes": 6117
+    },
+    "coding": {
+     "pos": 3,
+     "rating": 1818,
+     "votes": 3433
+    },
+    "agent": {
+     "pos": 1,
+     "rating": 34.6,
+     "votes": 15564
+    }
+   },
+   "score": 75.1,
+   "rank": 2
+  },
+  {
+   "slug": "claude-opus-5-5",
+   "model": "Claude Opus 5.5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 5,
+     "rating": 1511,
+     "votes": 24236
+    },
+    "hard": {
+     "pos": 5,
+     "rating": 1527,
+     "votes": 15157
+    },
+    "coding": {
+     "pos": 2,
+     "rating": 1819,
+     "votes": 6453
+    },
+    "agent": {
+     "pos": 3,
+     "rating": 27.5,
+     "votes": 11163
+    }
+   },
+   "score": 62.8,
+   "rank": 3
+  },
+  {
+   "slug": "gemini-4-neon",
+   "model": "Gemini 4 Neon",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 4,
+     "rating": 1524,
+     "votes": 13829
+    },
+    "hard": {
+     "pos": 4,
+     "rating": 1544,
+     "votes": 8662
+    },
+    "coding": {
+     "pos": 7,
+     "rating": 1759,
+     "votes": 4846
+    },
+    "agent": {
+     "pos": 4,
+     "rating": 24,
+     "votes": 15775
+    }
+   },
+   "score": 44.6,
+   "rank": 4
+  },
+  {
+   "slug": "gemini-4-carbon",
+   "model": "Gemini 4 Carbon",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 2,
+     "rating": 1537,
+     "votes": 12069
+    },
+    "hard": {
+     "pos": 2,
+     "rating": 1553,
+     "votes": 7463
+    },
+    "coding": {
+     "pos": 8,
+     "rating": 1757,
+     "votes": 5014
+    },
+    "agent": {
+     "pos": 5,
+     "rating": 21.2,
+     "votes": 65446
+    }
+   },
+   "score": 39.3,
+   "rank": 5
+  },
+  {
+   "slug": "claude-sonnet-5-5",
+   "model": "Claude Sonnet 5.5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 32,
+     "rating": 1470,
+     "votes": 22883
+    },
+    "hard": {
+     "pos": 26,
+     "rating": 1487,
+     "votes": 14218
+    },
+    "coding": {
+     "pos": 5,
+     "rating": 1771,
+     "votes": 8650
+    },
+    "agent": {
+     "pos": 6,
+     "rating": 18.6,
+     "votes": 6902
+    }
+   },
+   "score": 37.5,
+   "rank": 6
+  },
+  {
+   "slug": "gemini-helium",
+   "model": "Gemini Helium",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 10,
+     "rating": 1503,
+     "votes": 5582
+    },
+    "hard": {
+     "pos": 10,
+     "rating": 1516,
+     "votes": 3405
+    },
+    "coding": {
+     "pos": 9,
+     "rating": 1755,
+     "votes": 3062
+    },
+    "agent": {
+     "pos": 7,
+     "rating": 18.3,
+     "votes": 8115
+    }
+   },
+   "score": 33.7,
+   "rank": 7
+  },
+  {
+   "slug": "gpt-6-astra",
+   "model": "GPT-6 Astra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 67,
+     "rating": 1444,
+     "votes": 26407
+    },
+    "hard": {
+     "pos": 49,
+     "rating": 1467,
+     "votes": 15976
+    },
+    "coding": {
+     "pos": 6,
+     "rating": 1766,
+     "votes": 11196
+    },
+    "agent": {
+     "pos": 9,
+     "rating": 15.8,
+     "votes": 12600
+    }
+   },
+   "score": 31.6,
+   "rank": 8
+  },
+  {
+   "slug": "gpt-6-2-astra",
+   "model": "GPT-6.2 Astra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 140,
+     "rating": 1406,
+     "votes": 21194
+    },
+    "hard": {
+     "pos": 123,
+     "rating": 1422,
+     "votes": 12798
+    },
+    "coding": {
+     "pos": 4,
+     "rating": 1777,
+     "votes": 4273
+    },
+    "agent": {
+     "pos": 11,
+     "rating": 14.5,
+     "votes": 13162
+    }
+   },
+   "score": 31.3,
+   "rank": 9
+  },
+  {
+   "slug": "claude-fable-5-1",
+   "model": "Claude Fable 5.1",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 6,
+     "rating": 1511,
+     "votes": 27156
+    },
+    "hard": {
+     "pos": 6,
+     "rating": 1526,
+     "votes": 15792
+    },
+    "coding": {
+     "pos": 12,
+     "rating": 1743,
+     "votes": 12220
+    },
+    "agent": {
+     "pos": 10,
+     "rating": 15.7,
+     "votes": 12155
+    }
+   },
+   "score": 26.8,
+   "rank": 10
+  },
+  {
+   "slug": "gpt-6-1-sol",
+   "model": "GPT-6.1 Sol",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 60,
+     "rating": 1446,
+     "votes": 21387
+    },
+    "hard": {
+     "pos": 50,
+     "rating": 1467,
+     "votes": 12941
+    },
+    "coding": {
+     "pos": 11,
+     "rating": 1751,
+     "votes": 8249
+    },
+    "agent": {
+     "pos": 13,
+     "rating": 13.1,
+     "votes": 29914
+    }
+   },
+   "score": 23.6,
+   "rank": 11
+  },
+  {
+   "slug": "gpt-6-2-sol",
+   "model": "GPT-6.2 Sol",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 129,
+     "rating": 1413,
+     "votes": 23171
+    },
+    "hard": {
+     "pos": 109,
+     "rating": 1429,
+     "votes": 14346
+    },
+    "coding": {
+     "pos": 10,
+     "rating": 1755,
+     "votes": 4300
+    },
+    "agent": {
+     "pos": 15,
+     "rating": 11.8,
+     "votes": 11949
+    }
+   },
+   "score": 22.1,
+   "rank": 12
+  },
+  {
+   "slug": "gemini-4-hydrogen",
+   "model": "Gemini 4 Hydrogen",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 8,
+     "rating": 1506,
+     "votes": 12936
+    },
+    "hard": {
+     "pos": 9,
+     "rating": 1519,
+     "votes": 8201
+    },
+    "coding": {
+     "pos": 18,
+     "rating": 1698,
+     "votes": 4421
+    },
+    "agent": {
+     "pos": 8,
+     "rating": 16.3,
+     "votes": 18162
+    }
+   },
+   "score": 18.9,
+   "rank": 13
+  },
+  {
+   "slug": "minimax-m4",
+   "model": "Minimax M4",
+   "org": "minimax",
+   "orgName": "MiniMax",
+   "company": null,
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 62,
+     "rating": 1446,
+     "votes": 3336
+    },
+    "hard": {
+     "pos": 61,
+     "rating": 1458,
+     "votes": 2000
+    },
+    "coding": {
+     "pos": 15,
+     "rating": 1732,
+     "votes": 2791
+    },
+    "agent": {
+     "pos": 16,
+     "rating": 11,
+     "votes": 21478
+    }
+   },
+   "score": 16.2,
+   "rank": 14
+  },
+  {
+   "slug": "gpt-6-1-terra",
+   "model": "GPT-6.1 Terra",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 100,
+     "rating": 1425,
+     "votes": 15497
+    },
+    "hard": {
+     "pos": 82,
+     "rating": 1446,
+     "votes": 9302
+    },
+    "coding": {
+     "pos": 20,
+     "rating": 1692,
+     "votes": 7319
+    },
+    "agent": {
+     "pos": 12,
+     "rating": 13.2,
+     "votes": 34872
+    }
+   },
+   "score": 12.1,
+   "rank": 15
+  },
+  {
+   "slug": "gemini-4-argon",
+   "model": "Gemini 4 Argon",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 3,
+     "rating": 1531,
+     "votes": 44564
+    },
+    "hard": {
+     "pos": 3,
+     "rating": 1546,
+     "votes": 28215
+    },
+    "coding": {
+     "pos": 22,
+     "rating": 1684,
+     "votes": 7985
+    },
+    "agent": {
+     "pos": 14,
+     "rating": 12.6,
+     "votes": 43873
+    }
+   },
+   "score": 9.4,
+   "rank": 16
+  },
+  {
+   "slug": "qwen4",
+   "model": "Qwen 4",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 14,
+     "rating": 1738,
+     "votes": 2944
+    },
+    "agent": {
+     "pos": 20,
+     "rating": 6.4,
+     "votes": 16377
+    }
+   },
+   "score": 9.3,
+   "rank": 17
+  },
+  {
+   "slug": "claude-opus-5",
+   "model": "Claude Opus 5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 7,
+     "rating": 1506,
+     "votes": 35311
+    },
+    "hard": {
+     "pos": 7,
+     "rating": 1525,
+     "votes": 22668
+    },
+    "coding": {
+     "pos": 19,
+     "rating": 1692,
+     "votes": 19324
+    },
+    "agent": {
+     "pos": 17,
+     "rating": 9.9,
+     "votes": 19853
+    }
+   },
+   "score": 6.2,
+   "rank": 18
+  },
+  {
+   "slug": "deepseek-v4-1-flash",
+   "model": "Deepseek V4.1 Flash",
+   "org": "deepseek",
+   "orgName": "DeepSeek",
+   "company": "deepseek",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 17,
+     "rating": 1710,
+     "votes": 2558
+    },
+    "agent": {
+     "pos": 23,
+     "rating": 5.4,
+     "votes": 16701
+    }
+   },
+   "score": 1.7,
+   "rank": 19
+  },
+  {
+   "slug": "gpt-6-sol",
+   "model": "GPT-6 Sol",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 148,
+     "rating": 1400,
+     "votes": 29092
+    },
+    "hard": {
+     "pos": 127,
+     "rating": 1421,
+     "votes": 18091
+    },
+    "coding": {
+     "pos": 24,
+     "rating": 1673,
+     "votes": 10229
+    },
+    "agent": {
+     "pos": 19,
+     "rating": 7.7,
+     "votes": 11900
+    }
+   },
+   "score": -1.4,
+   "rank": 20
+  },
+  {
+   "slug": "kimi-k3-1-pro",
+   "model": "Kimi K3.1 Pro",
+   "org": "moonshot",
+   "orgName": "Moonshot AI",
+   "company": "moonshot",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 42,
+     "rating": 1461,
+     "votes": 13832
+    },
+    "hard": {
+     "pos": 43,
+     "rating": 1474,
+     "votes": 8346
+    },
+    "coding": {
+     "pos": 23,
+     "rating": 1682,
+     "votes": 7859
+    },
+    "agent": {
+     "pos": 22,
+     "rating": 5.5,
+     "votes": 22755
+    }
+   },
+   "score": -3.6,
+   "rank": 21
+  },
+  {
+   "slug": "glm-5-4",
+   "model": "GLM 5.4",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 21,
+     "rating": 1691,
+     "votes": 3599
+    },
+    "agent": {
+     "pos": 26,
+     "rating": 3.4,
+     "votes": 9097
+    }
+   },
+   "score": -5.5,
+   "rank": 22
+  },
+  {
+   "slug": "claude-fable-5",
+   "model": "Claude Fable 5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 15,
+     "rating": 1492,
+     "votes": 45001
+    },
+    "hard": {
+     "pos": 14,
+     "rating": 1508,
+     "votes": 29210
+    },
+    "coding": {
+     "pos": 38,
+     "rating": 1626,
+     "votes": 16734
+    },
+    "agent": {
+     "pos": 18,
+     "rating": 8.1,
+     "votes": 32071
+    }
+   },
+   "score": -10.2,
+   "rank": 23
+  },
+  {
+   "slug": "hy4",
+   "model": "Hy4",
+   "org": "tencent",
+   "orgName": "Tencent",
+   "company": null,
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 29,
+     "rating": 1652,
+     "votes": 5952
+    },
+    "agent": {
+     "pos": 24,
+     "rating": 4.4,
+     "votes": 40117
+    }
+   },
+   "score": -11.5,
+   "rank": 24
+  },
+  {
+   "slug": "qwen3-8",
+   "model": "Qwen 3.8",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 18,
+     "rating": 1486,
+     "votes": 48751
+    },
+    "hard": {
+     "pos": 17,
+     "rating": 1501,
+     "votes": 31571
+    },
+    "coding": {
+     "pos": 26,
+     "rating": 1671,
+     "votes": 3337
+    },
+    "agent": {
+     "pos": 35,
+     "rating": -0.3,
+     "votes": 62892
+    }
+   },
+   "score": -15.9,
+   "rank": 25
+  },
+  {
+   "slug": "muse-spark-1-3",
+   "model": "Muse Spark 1.3",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 13,
+     "rating": 1492,
+     "votes": 38714
+    },
+    "hard": {
+     "pos": 16,
+     "rating": 1502,
+     "votes": 24951
+    },
+    "coding": {
+     "pos": 31,
+     "rating": 1651,
+     "votes": 15524
+    },
+    "agent": {
+     "pos": 28,
+     "rating": 1.3,
+     "votes": 63147
+    }
+   },
+   "score": -17,
+   "rank": 26
+  },
+  {
+   "slug": "muse-ember-1-1",
+   "model": "Muse Ember 1.1",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 30,
+     "rating": 1652,
+     "votes": 3082
+    },
+    "agent": {
+     "pos": 29,
+     "rating": 1.1,
+     "votes": 14863
+    }
+   },
+   "score": -17.4,
+   "rank": 27
+  },
+  {
+   "slug": "kimi-k3",
+   "model": "Kimi K3",
+   "org": "moonshot",
+   "orgName": "Moonshot AI",
+   "company": "moonshot",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 27,
+     "rating": 1475,
+     "votes": 51763
+    },
+    "hard": {
+     "pos": 19,
+     "rating": 1495,
+     "votes": 32791
+    },
+    "coding": {
+     "pos": 28,
+     "rating": 1660,
+     "votes": 25027
+    },
+    "agent": {
+     "pos": 36,
+     "rating": -0.3,
+     "votes": 107162
+    }
+   },
+   "score": -18.2,
+   "rank": 28
+  },
+  {
+   "slug": "muse-wonder",
+   "model": "Muse Wonder",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 9,
+     "rating": 1505,
+     "votes": 24740
+    },
+    "hard": {
+     "pos": 11,
+     "rating": 1515,
+     "votes": 15639
+    },
+    "coding": {
+     "pos": 32,
+     "rating": 1643,
+     "votes": 8671
+    },
+    "agent": {
+     "pos": 27,
+     "rating": 1.6,
+     "votes": 15126
+    }
+   },
+   "score": -18.3,
+   "rank": 29
+  },
+  {
+   "slug": "grok-4-7",
+   "model": "Grok 4.7",
+   "org": "xai",
+   "orgName": "xAI",
+   "company": "xai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 151,
+     "rating": 1399,
+     "votes": 33993
+    },
+    "hard": {
+     "pos": 137,
+     "rating": 1415,
+     "votes": 20925
+    },
+    "coding": {
+     "pos": 33,
+     "rating": 1640,
+     "votes": 11178
+    },
+    "agent": {
+     "pos": 34,
+     "rating": -0.1,
+     "votes": 14820
+    }
+   },
+   "score": -21.6,
+   "rank": 30
+  },
+  {
+   "slug": "inkling-2-small",
+   "model": "Inkling 2 Small",
+   "org": "thinky",
+   "orgName": "thinky",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 145,
+     "rating": 1402,
+     "votes": 2651
+    },
+    "hard": {
+     "pos": 131,
+     "rating": 1420,
+     "votes": 1661
+    },
+    "coding": {
+     "pos": 34,
+     "rating": 1639,
+     "votes": 1224
+    },
+    "agent": {
+     "pos": 32,
+     "rating": 0.1,
+     "votes": 51544
+    }
+   },
+   "score": -21.8,
+   "rank": 31
+  },
+  {
+   "slug": "mimo-v2-6-pro",
+   "model": "MiMo V2.6 Pro",
+   "org": "xiaomi",
+   "orgName": "Xiaomi",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 14,
+     "rating": 1492,
+     "votes": 4024
+    },
+    "hard": {
+     "pos": 12,
+     "rating": 1510,
+     "votes": 2594
+    },
+    "coding": {
+     "pos": 37,
+     "rating": 1626,
+     "votes": 12837
+    },
+    "agent": {
+     "pos": 31,
+     "rating": 0.4,
+     "votes": 76914
+    }
+   },
+   "score": -23.7,
+   "rank": 32
+  },
+  {
+   "slug": "mimo-v2-6-flash",
+   "model": "MiMo V2.6 Flash",
+   "org": "xiaomi",
+   "orgName": "Xiaomi",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 51,
+     "rating": 1451,
+     "votes": 46282
+    },
+    "hard": {
+     "pos": 48,
+     "rating": 1469,
+     "votes": 28422
+    },
+    "coding": {
+     "pos": 35,
+     "rating": 1636,
+     "votes": 11698
+    },
+    "agent": {
+     "pos": 41,
+     "rating": -1.2,
+     "votes": 126261
+    }
+   },
+   "score": -24.5,
+   "rank": 33
+  },
+  {
+   "slug": "glm-5-3",
+   "model": "GLM 5.3",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 26,
+     "rating": 1476,
+     "votes": 42595
+    },
+    "hard": {
+     "pos": 21,
+     "rating": 1493,
+     "votes": 26615
+    },
+    "coding": {
+     "pos": 39,
+     "rating": 1621,
+     "votes": 15802
+    },
+    "agent": {
+     "pos": 38,
+     "rating": -0.4,
+     "votes": 65213
+    }
+   },
+   "score": -26,
+   "rank": 34
+  },
+  {
+   "slug": "grok-4-6",
+   "model": "Grok 4.6",
+   "org": "xai",
+   "orgName": "xAI",
+   "company": "xai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 92,
+     "rating": 1430,
+     "votes": 34229
+    },
+    "hard": {
+     "pos": 80,
+     "rating": 1448,
+     "votes": 22077
+    },
+    "coding": {
+     "pos": 40,
+     "rating": 1619,
+     "votes": 12013
+    },
+    "agent": {
+     "pos": 45,
+     "rating": -2.4,
+     "votes": 21812
+    }
+   },
+   "score": -30.1,
+   "rank": 35
+  },
+  {
+   "slug": "ergo",
+   "model": "Ergo",
+   "org": "amazon",
+   "orgName": "Amazon",
+   "company": "amazon",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 43,
+     "rating": 1614,
+     "votes": 2204
+    },
+    "agent": {
+     "pos": 44,
+     "rating": -1.9,
+     "votes": 16958
+    }
+   },
+   "score": -30.2,
+   "rank": 36
+  },
+  {
+   "slug": "claude-haiku-5-5",
+   "model": "Claude Haiku 5.5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 150,
+     "rating": 1399,
+     "votes": 26410
+    },
+    "hard": {
+     "pos": 132,
+     "rating": 1419,
+     "votes": 16829
+    },
+    "coding": {
+     "pos": 47,
+     "rating": 1595,
+     "votes": 12559
+    },
+    "agent": {
+     "pos": 33,
+     "rating": 0,
+     "votes": 31388
+    }
+   },
+   "score": -30.7,
+   "rank": 37
+  },
+  {
+   "slug": "glm-5-2",
+   "model": "GLM 5.2",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 33,
+     "rating": 1469,
+     "votes": 53603
+    },
+    "hard": {
+     "pos": 39,
+     "rating": 1480,
+     "votes": 34679
+    },
+    "coding": {
+     "pos": 45,
+     "rating": 1608,
+     "votes": 17723
+    },
+    "agent": {
+     "pos": 43,
+     "rating": -1.8,
+     "votes": 58079
+    }
+   },
+   "score": -31.2,
+   "rank": 38
+  },
+  {
+   "slug": "gemini-3-8-flash",
+   "model": "Gemini 3.8 Flash",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 12,
+     "rating": 1499,
+     "votes": 108650
+    },
+    "hard": {
+     "pos": 13,
+     "rating": 1509,
+     "votes": 69455
+    },
+    "coding": {
+     "pos": 50,
+     "rating": 1584,
+     "votes": 17224
+    },
+    "agent": {
+     "pos": 30,
+     "rating": 0.5,
+     "votes": 39834
+    }
+   },
+   "score": -32,
+   "rank": 39
+  },
+  {
+   "slug": "qwen3-8-flash-next",
+   "model": "Qwen 3.8 Flash Next",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 36,
+     "rating": 1627,
+     "votes": 14063
+    },
+    "agent": {
+     "pos": 50,
+     "rating": -5.3,
+     "votes": 77286
+    }
+   },
+   "score": -33.6,
+   "rank": 40
+  },
+  {
+   "slug": "muse-ember-1-0",
+   "model": "Muse Ember 1.0",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 38,
+     "rating": 1465,
+     "votes": 13308
+    },
+    "hard": {
+     "pos": 40,
+     "rating": 1477,
+     "votes": 8439
+    },
+    "coding": {
+     "pos": 51,
+     "rating": 1582,
+     "votes": 16078
+    },
+    "agent": {
+     "pos": 37,
+     "rating": -0.4,
+     "votes": 245162
+    }
+   },
+   "score": -33.8,
+   "rank": 41
+  },
+  {
+   "slug": "glm-5-3-flash",
+   "model": "GLM 5.3 Flash",
+   "org": "zai",
+   "orgName": "Z.ai",
+   "company": "zai",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 34,
+     "rating": 1469,
+     "votes": 72155
+    },
+    "hard": {
+     "pos": 25,
+     "rating": 1488,
+     "votes": 45452
+    },
+    "coding": {
+     "pos": 44,
+     "rating": 1612,
+     "votes": 27117
+    },
+    "agent": {
+     "pos": 48,
+     "rating": -3.8,
+     "votes": 73936
+    }
+   },
+   "score": -34,
+   "rank": 42
+  },
+  {
+   "slug": "gpt-6-luna",
+   "model": "GPT-6 Luna",
+   "org": "openai",
+   "orgName": "OpenAI",
+   "company": "openai",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 163,
+     "rating": 1389,
+     "votes": 151642
+    },
+    "hard": {
+     "pos": 150,
+     "rating": 1406,
+     "votes": 94217
+    },
+    "coding": {
+     "pos": 56,
+     "rating": 1580,
+     "votes": 36292
+    },
+    "agent": {
+     "pos": 40,
+     "rating": -1.1,
+     "votes": 279525
+    }
+   },
+   "score": -35.6,
+   "rank": 43
+  },
+  {
+   "slug": "claude-sonnet-5",
+   "model": "Claude Sonnet 5",
+   "org": "anthropic",
+   "orgName": "Anthropic",
+   "company": "anthropic",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 74,
+     "rating": 1442,
+     "votes": 52378
+    },
+    "hard": {
+     "pos": 56,
+     "rating": 1462,
+     "votes": 34403
+    },
+    "coding": {
+     "pos": 66,
+     "rating": 1540,
+     "votes": 16548
+    },
+    "agent": {
+     "pos": 39,
+     "rating": -0.6,
+     "votes": 25722
+    }
+   },
+   "score": -37.5,
+   "rank": 44
+  },
+  {
+   "slug": "qwen4-35b-a3b",
+   "model": "Qwen 4.35b A3b",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 59,
+     "rating": 1564,
+     "votes": 1069
+    },
+    "agent": {
+     "pos": 42,
+     "rating": -1.2,
+     "votes": 9454
+    }
+   },
+   "score": -38.5,
+   "rank": 45
+  },
+  {
+   "slug": "gemini-3-7-flash",
+   "model": "Gemini 3.7 Flash",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 17,
+     "rating": 1490,
+     "votes": 32829
+    },
+    "hard": {
+     "pos": 18,
+     "rating": 1499,
+     "votes": 21315
+    },
+    "coding": {
+     "pos": 49,
+     "rating": 1589,
+     "votes": 14388
+    },
+    "agent": {
+     "pos": 51,
+     "rating": -5.4,
+     "votes": 45394
+    }
+   },
+   "score": -41.3,
+   "rank": 46
+  },
+  {
+   "slug": "hy4-flash",
+   "model": "Hy4 Flash",
+   "org": "tencent",
+   "orgName": "Tencent",
+   "company": null,
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 57,
+     "rating": 1576,
+     "votes": 3623
+    },
+    "agent": {
+     "pos": 49,
+     "rating": -4.5,
+     "votes": 14137
+    }
+   },
+   "score": -42.4,
+   "rank": 47
+  },
+  {
+   "slug": "qwen3-8-27b",
+   "model": "Qwen 3.8.27b",
+   "org": "alibaba",
+   "orgName": "Alibaba",
+   "company": "qwen",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 75,
+     "rating": 1442,
+     "votes": 563
+    },
+    "hard": {
+     "pos": 59,
+     "rating": 1460,
+     "votes": 346
+    },
+    "coding": {
+     "pos": 48,
+     "rating": 1591,
+     "votes": 23273
+    },
+    "agent": {
+     "pos": 54,
+     "rating": -6.5,
+     "votes": 45898
+    }
+   },
+   "score": -42.9,
+   "rank": 48
+  },
+  {
+   "slug": "minimax-m3-1-flash",
+   "model": "Minimax M3.1 Flash",
+   "org": "minimax",
+   "orgName": "MiniMax",
+   "company": null,
+   "open": true,
+   "boards": {
+    "coding": {
+     "pos": 54,
+     "rating": 1581,
+     "votes": 7973
+    },
+    "agent": {
+     "pos": 52,
+     "rating": -5.6,
+     "votes": 15007
+    }
+   },
+   "score": -43.3,
+   "rank": 49
+  },
+  {
+   "slug": "step-5",
+   "model": "Step 5",
+   "org": "stepfun",
+   "orgName": "StepFun",
+   "company": null,
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 70,
+     "rating": 1443,
+     "votes": 12183
+    },
+    "hard": {
+     "pos": 52,
+     "rating": 1462,
+     "votes": 7673
+    },
+    "coding": {
+     "pos": 55,
+     "rating": 1580,
+     "votes": 9803
+    },
+    "agent": {
+     "pos": 53,
+     "rating": -5.8,
+     "votes": 13516
+    }
+   },
+   "score": -43.8,
+   "rank": 50
+  },
+  {
+   "slug": "mistral-large-4",
+   "model": "Mistral Large 4",
+   "org": "mistral",
+   "orgName": "Mistral",
+   "company": "mistral",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 127,
+     "rating": 1414,
+     "votes": 18556
+    },
+    "hard": {
+     "pos": 105,
+     "rating": 1433,
+     "votes": 11830
+    },
+    "coding": {
+     "pos": 58,
+     "rating": 1571,
+     "votes": 4696
+    },
+    "agent": {
+     "pos": 55,
+     "rating": -8.6,
+     "votes": 7468
+    }
+   },
+   "score": -49,
+   "rank": 51
+  },
+  {
+   "slug": "inkling-2-mini",
+   "model": "Inkling 2 Mini",
+   "org": "thinky",
+   "orgName": "thinky",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 205,
+     "rating": 1347,
+     "votes": 10023
+    },
+    "hard": {
+     "pos": 184,
+     "rating": 1369,
+     "votes": 6283
+    },
+    "coding": {
+     "pos": 60,
+     "rating": 1561,
+     "votes": 3287
+    },
+    "agent": {
+     "pos": 57,
+     "rating": -9.9,
+     "votes": 11827
+    }
+   },
+   "score": -50,
+   "rank": 52
+  },
+  {
+   "slug": "muse-spark-1-2",
+   "model": "Muse Spark 1.2",
+   "org": "meta",
+   "orgName": "Meta",
+   "company": "meta",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 19,
+     "rating": 1485,
+     "votes": 24527
+    },
+    "hard": {
+     "pos": 20,
+     "rating": 1493,
+     "votes": 15582
+    },
+    "coding": {
+     "pos": 68,
+     "rating": 1534,
+     "votes": 2097
+    },
+    "agent": {
+     "pos": 59,
+     "rating": -12.4,
+     "votes": 40802
+    }
+   },
+   "score": -50,
+   "rank": 53
+  },
+  {
+   "slug": "hy3",
+   "model": "Hy3",
+   "org": "tencent",
+   "orgName": "Tencent",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 76,
+     "rating": 1442,
+     "votes": 18232
+    },
+    "hard": {
+     "pos": 74,
+     "rating": 1451,
+     "votes": 11948
+    },
+    "coding": {
+     "pos": 78,
+     "rating": 1507,
+     "votes": 8059
+    },
+    "agent": {
+     "pos": 58,
+     "rating": -10.1,
+     "votes": 34928
+    }
+   },
+   "score": -50,
+   "rank": 54
+  },
+  {
+   "slug": "minimax-m3",
+   "model": "Minimax M3",
+   "org": "minimax",
+   "orgName": "MiniMax",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 102,
+     "rating": 1425,
+     "votes": 85132
+    },
+    "hard": {
+     "pos": 95,
+     "rating": 1440,
+     "votes": 55702
+    },
+    "coding": {
+     "pos": 83,
+     "rating": 1484,
+     "votes": 20803
+    },
+    "agent": {
+     "pos": 63,
+     "rating": -15.4,
+     "votes": 27970
+    }
+   },
+   "score": -50,
+   "rank": 55
+  },
+  {
+   "slug": "spark-x2-6",
+   "model": "Spark X2.6",
+   "org": "synlan",
+   "orgName": "synlan",
+   "company": null,
+   "open": false,
+   "boards": {
+    "coding": {
+     "pos": 82,
+     "rating": 1487,
+     "votes": 1164
+    },
+    "agent": {
+     "pos": 64,
+     "rating": -16.6,
+     "votes": 21700
+    }
+   },
+   "score": -50,
+   "rank": 56
+  },
+  {
+   "slug": "gemini-3-1-pro",
+   "model": "Gemini 3.1 Pro",
+   "org": "google",
+   "orgName": "Google",
+   "company": "google",
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 22,
+     "rating": 1480,
+     "votes": 131202
+    },
+    "hard": {
+     "pos": 32,
+     "rating": 1485,
+     "votes": 85098
+    },
+    "coding": {
+     "pos": 92,
+     "rating": 1447,
+     "votes": 23692
+    },
+    "agent": {
+     "pos": 56,
+     "rating": -9.2,
+     "votes": 46407
+    }
+   },
+   "score": -50,
+   "rank": 57
+  },
+  {
+   "slug": "beam-1-0-501b-a23b",
+   "model": "Beam 1.0.501b A23b",
+   "org": "reflection",
+   "orgName": "reflection",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 104,
+     "rating": 1423,
+     "votes": 3953
+    },
+    "hard": {
+     "pos": 94,
+     "rating": 1440,
+     "votes": 2469
+    },
+    "coding": {
+     "pos": 97,
+     "rating": 1438,
+     "votes": 2445
+    },
+    "agent": {
+     "pos": 61,
+     "rating": -13.5,
+     "votes": 9582
+    }
+   },
+   "score": -50,
+   "rank": 58
+  },
+  {
+   "slug": "inkling",
+   "model": "Inkling",
+   "org": "thinky",
+   "orgName": "thinky",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 69,
+     "rating": 1443,
+     "votes": 62313
+    },
+    "hard": {
+     "pos": 70,
+     "rating": 1452,
+     "votes": 40386
+    },
+    "coding": {
+     "pos": 105,
+     "rating": 1414,
+     "votes": 16963
+    },
+    "agent": {
+     "pos": 69,
+     "rating": -30.3,
+     "votes": 24996
+    }
+   },
+   "score": -50,
+   "rank": 59
+  },
+  {
+   "slug": "nvidia-nemotron-3-5-super-vl-120b-a12b-(nvfp4)",
+   "model": "Nvidia Nemotron 3.5 Super VL 120b A12b (nvfp4)",
+   "org": "nvidia",
+   "orgName": "NVIDIA",
+   "company": "nvidia",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 136,
+     "rating": 1408,
+     "votes": 3998
+    },
+    "hard": {
+     "pos": 138,
+     "rating": 1415,
+     "votes": 2487
+    },
+    "coding": {
+     "pos": 108,
+     "rating": 1405,
+     "votes": 8214
+    },
+    "agent": {
+     "pos": 66,
+     "rating": -22.2,
+     "votes": 53835
+    }
+   },
+   "score": -50,
+   "rank": 60
+  },
+  {
+   "slug": "inkling-small",
+   "model": "Inkling Small",
+   "org": "thinky",
+   "orgName": "thinky",
+   "company": null,
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 126,
+     "rating": 1414,
+     "votes": 37185
+    },
+    "hard": {
+     "pos": 119,
+     "rating": 1425,
+     "votes": 24247
+    },
+    "coding": {
+     "pos": 106,
+     "rating": 1407,
+     "votes": 5167
+    },
+    "agent": {
+     "pos": 70,
+     "rating": -32.1,
+     "votes": 10553
+    }
+   },
+   "score": -50,
+   "rank": 61
+  },
+  {
+   "slug": "solar-pro-4",
+   "model": "Solar Pro 4",
+   "org": "upstage",
+   "orgName": "upstage",
+   "company": null,
+   "open": false,
+   "boards": {
+    "overall": {
+     "pos": 164,
+     "rating": 1388,
+     "votes": 26715
+    },
+    "hard": {
+     "pos": 160,
+     "rating": 1399,
+     "votes": 17210
+    },
+    "coding": {
+     "pos": 123,
+     "rating": 1369,
+     "votes": 4451
+    },
+    "agent": {
+     "pos": 68,
+     "rating": -29.5,
+     "votes": 8735
+    }
+   },
+   "score": -50,
+   "rank": 62
+  },
+  {
+   "slug": "mistral-3-5",
+   "model": "Mistral 3.5",
+   "org": "mistral",
+   "orgName": "Mistral",
+   "company": "mistral",
+   "open": true,
+   "boards": {
+    "overall": {
+     "pos": 107,
+     "rating": 1421,
+     "votes": 11586
+    },
+    "hard": {
+     "pos": 100,
+     "rating": 1436,
+     "votes": 7521
+    },
+    "coding": {
+     "pos": 141,
+     "rating": 1263,
+     "votes": 2257
+    },
+    "agent": {
+     "pos": 65,
+     "rating": -19.1,
+     "votes": 9691
+    }
+   },
+   "score": -50,
+   "rank": 63
+  }
+ ]
+}
