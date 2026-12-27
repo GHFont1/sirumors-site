@@ -1,0 +1,853 @@
+[
+  {
+    "lab": "OpenAI",
+    "date": "2026-12-11",
+    "title": "Introducing GPT-6.3 Astra",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "tests": [
+      {
+        "name": "Terminal-Bench 4.1",
+        "topic": "Agentic coding",
+        "results": {
+          "gpt-6-3-astra": {
+            "score": 67.3,
+            "effort": "Max",
+            "cost": 4.4
+          },
+          "gpt-6-2-astra": {
+            "score": 62.4,
+            "effort": "Max",
+            "cost": 4.91
+          },
+          "claude-fable-5-2": {
+            "score": 65.8,
+            "effort": "Max",
+            "cost": 49.98
+          },
+          "claude-opus-5-5": {
+            "score": 65.8,
+            "effort": "Max",
+            "cost": 14.3
+          },
+          "gemini-4-neon": {
+            "score": 61.2,
+            "effort": "Xhigh",
+            "cost": 5.82
+          }
+        }
+      },
+      {
+        "name": "FrontierCode-AA 2.0",
+        "topic": "Agentic coding",
+        "results": {
+          "gpt-6-3-astra": {
+            "score": 48.4,
+            "cost": 7.78
+          },
+          "claude-opus-5-5": {
+            "score": 46.9,
+            "cost": 13.46
+          },
+          "claude-fable-5-2": {
+            "score": 48.8,
+            "cost": 43.37
+          },
+          "gemini-4-neon": {
+            "score": 44.4,
+            "cost": 8.65
+          }
+        }
+      },
+      {
+        "name": "Vals Code Migration v1.1",
+        "topic": "Code migration",
+        "results": {
+          "gpt-6-3-astra": {
+            "score": 89.6,
+            "cost": 46.77
+          },
+          "claude-opus-5-5": {
+            "score": 80.5,
+            "cost": 72.3
+          },
+          "claude-fable-5-2": {
+            "score": 85.8,
+            "cost": 68.68
+          },
+          "gemini-4-neon": {
+            "score": 75.8,
+            "cost": 18.09
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench 4.1 (AA) · medium",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-opus-5-5": {
+            "score": 53.0,
+            "effort": "Medium",
+            "cost": 4.04
+          },
+          "gemini-4-neon": {
+            "score": 55.1,
+            "effort": "Medium",
+            "cost": 2.92
+          },
+          "gpt-6-3-astra": {
+            "score": 60.6,
+            "effort": "Medium",
+            "cost": 1.26
+          }
+        }
+      },
+      {
+        "name": "FrontierCode-AA 2.0 · medium",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-opus-5-5": {
+            "score": 33.1,
+            "effort": "Medium",
+            "cost": 1.71
+          },
+          "gemini-4-neon": {
+            "score": 36.9,
+            "effort": "Medium",
+            "cost": 2.42
+          },
+          "gpt-6-3-astra": {
+            "score": 44.8,
+            "effort": "Medium",
+            "cost": 1.19
+          }
+        }
+      }
+    ]
+  },
+  {
+    "lab": "OpenAI",
+    "date": "2026-11-17",
+    "title": "Introducing GPT-6.2 Astra and Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "tests": [
+      {
+        "name": "FrontierCode 2.0",
+        "topic": "Agentic coding",
+        "results": {
+          "gpt-6-2-astra": {
+            "score": 44.2,
+            "effort": "Max",
+            "cost": 5.97
+          },
+          "gpt-6-2-sol": {
+            "score": 43.8,
+            "effort": "Max",
+            "cost": 1.29
+          },
+          "gpt-6-astra": {
+            "score": 42.8,
+            "effort": "Max",
+            "cost": 6.68
+          },
+          "gpt-6-1-sol": {
+            "score": 39.0,
+            "effort": "Max",
+            "cost": 1.03
+          },
+          "claude-opus-5-5": {
+            "score": 45.5,
+            "effort": "Max",
+            "cost": 12.82
+          },
+          "gemini-4-carbon": {
+            "score": 38.4,
+            "effort": "High",
+            "cost": 5.83
+          },
+          "claude-fable-5-2": {
+            "score": 45.65,
+            "effort": "Max",
+            "cost": 44.7
+          }
+        }
+      },
+      {
+        "name": "AutomationBench 1.0.6",
+        "topic": "Business workflows",
+        "results": {
+          "gpt-6-2-astra": {
+            "score": 52.4,
+            "effort": "Max",
+            "cost": 0.83
+          },
+          "gpt-6-astra": {
+            "score": 41.4,
+            "effort": "Max",
+            "cost": 1.73
+          },
+          "gpt-6-2-sol": {
+            "score": 41.1,
+            "effort": "Max",
+            "cost": 0.27
+          },
+          "claude-opus-5-5": {
+            "score": 42.5,
+            "effort": "Max",
+            "cost": 1.44
+          },
+          "gemini-4-carbon": {
+            "score": 53.9,
+            "effort": "High",
+            "cost": 2.12
+          },
+          "gpt-6-1-sol": {
+            "score": 36.1,
+            "effort": "Max",
+            "cost": 0.3
+          },
+          "claude-fable-5-2": {
+            "score": 51.45,
+            "effort": "Max",
+            "cost": 4.64
+          }
+        }
+      },
+      {
+        "name": "Agents’ Last Exam v1.1",
+        "topic": "Professional work",
+        "results": {
+          "gpt-6-2-astra": {
+            "score": 77.61,
+            "effort": "Max",
+            "cost": 4.47
+          },
+          "gpt-6-astra": {
+            "score": 73.14,
+            "effort": "Max",
+            "cost": 8.99
+          },
+          "gpt-6-2-sol": {
+            "score": 73.04,
+            "effort": "Max",
+            "cost": 1.32
+          },
+          "gpt-6-1-sol": {
+            "score": 72.45,
+            "effort": "Max",
+            "cost": 2.02
+          },
+          "gemini-4-carbon": {
+            "score": 77.41,
+            "effort": "High",
+            "cost": 4.6
+          },
+          "claude-opus-5-5": {
+            "score": 71.6,
+            "effort": "Max",
+            "cost": 17.57
+          },
+          "claude-fable-5-2": {
+            "score": 72.79,
+            "effort": "Max",
+            "cost": 60.05
+          }
+        }
+      },
+      {
+        "name": "GDPval v2 (internal)",
+        "topic": "Professional work",
+        "results": {
+          "gpt-6-2-astra": {
+            "score": 50.4,
+            "effort": "Max",
+            "outputTokens": 35812
+          },
+          "gpt-6-astra": {
+            "score": 44.2,
+            "effort": "Max",
+            "outputTokens": 45732
+          },
+          "gpt-6-2-sol": {
+            "score": 46.9,
+            "effort": "Max",
+            "outputTokens": 33428
+          },
+          "gpt-6-1-sol": {
+            "score": 41.5,
+            "effort": "Max",
+            "outputTokens": 40428
+          },
+          "gemini-4-carbon": {
+            "score": 48.8,
+            "effort": "High",
+            "outputTokens": 108729
+          },
+          "claude-opus-5-5": {
+            "score": 43.5,
+            "effort": "Max",
+            "outputTokens": 191241
+          },
+          "claude-fable-5-2": {
+            "score": 44.8,
+            "effort": "Max",
+            "outputTokens": 222344
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "topic": "Scientific research",
+        "results": {
+          "claude-opus-5-5": {
+            "score": 63.3,
+            "effort": "Max",
+            "cost": 23.21
+          },
+          "gpt-6-astra": {
+            "score": 68.1,
+            "effort": "Max",
+            "cost": 23.8
+          },
+          "gpt-6-1-sol": {
+            "score": 57.0,
+            "effort": "Max",
+            "cost": 5.47
+          },
+          "gpt-6-2-astra": {
+            "score": 77.1,
+            "effort": "Max",
+            "cost": 7.15
+          },
+          "gpt-6-2-sol": {
+            "score": 68.0,
+            "effort": "Max",
+            "cost": 2.21
+          }
+        }
+      }
+    ]
+  },
+  {
+    "lab": "OpenAI",
+    "date": "2026-10-26",
+    "title": "Introducing GPT-6.1 Terra",
+    "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+    "tests": [
+      {
+        "name": "Terminal-Bench 4.0",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-sonnet-5-5": {
+            "score": 70.6,
+            "effort": "Max",
+            "cost": 10.44
+          },
+          "gpt-6-astra": {
+            "score": 58.2,
+            "effort": "Max",
+            "cost": 10.34
+          },
+          "gpt-6-1-sol": {
+            "score": 55.9,
+            "effort": "Max",
+            "cost": 1.98
+          },
+          "gpt-6-1-terra": {
+            "score": 50.3,
+            "effort": "Max",
+            "cost": 1.84
+          }
+        }
+      },
+      {
+        "name": "OSWorld 2.1 (offline)",
+        "topic": "Computer use",
+        "results": {
+          "claude-sonnet-5-5": {
+            "score": 83.9,
+            "effort": "Max",
+            "cost": 5.74
+          },
+          "gpt-6-astra": {
+            "score": 80.9,
+            "effort": "Max",
+            "cost": 8.17
+          },
+          "gpt-6-luna": {
+            "score": 55.5,
+            "effort": "Max",
+            "cost": 0.3
+          },
+          "gpt-6-1-sol": {
+            "score": 78.0,
+            "effort": "Max",
+            "cost": 1.15
+          },
+          "gpt-6-1-terra": {
+            "score": 74.2,
+            "effort": "Max",
+            "cost": 1.19
+          }
+        }
+      },
+      {
+        "name": "Agents’ Last Exam v1",
+        "topic": "Professional work",
+        "results": {
+          "claude-opus-5-5": {
+            "score": 63.2,
+            "effort": "Max",
+            "cost": 8.82
+          },
+          "gpt-6-astra": {
+            "score": 59.3,
+            "effort": "Max",
+            "cost": 7.24
+          },
+          "gpt-6-luna": {
+            "score": 50.9,
+            "effort": "Max",
+            "cost": 0.14
+          },
+          "gpt-6-1-sol": {
+            "score": 58.6,
+            "effort": "Max",
+            "cost": 2.0
+          },
+          "gpt-6-1-terra": {
+            "score": 60.0,
+            "effort": "Max",
+            "cost": 1.01
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "topic": "Scientific research",
+        "results": {
+          "gpt-6-astra": {
+            "score": 68.1,
+            "effort": "Max",
+            "cost": 23.8
+          },
+          "gpt-6-1-sol": {
+            "score": 57.0,
+            "effort": "Max",
+            "cost": 5.47
+          },
+          "gpt-6-1-terra": {
+            "score": 58.3,
+            "effort": "Max",
+            "cost": 4.15
+          }
+        }
+      }
+    ]
+  },
+  {
+    "lab": "OpenAI",
+    "date": "2026-09-29",
+    "title": "Introducing GPT-6.1 Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "tests": [
+      {
+        "name": "DeepSWE v1.1",
+        "topic": "Software engineering",
+        "results": {
+          "gpt-6-astra": {
+            "score": 74.12,
+            "effort": "Xhigh",
+            "cost": 4.43
+          },
+          "gpt-6-1-sol": {
+            "score": 75.22,
+            "effort": "High",
+            "cost": 0.6461
+          },
+          "gpt-6-sol": {
+            "score": 68.81,
+            "effort": "Max",
+            "cost": 2.74
+          }
+        }
+      },
+      {
+        "name": "AutomationBench",
+        "topic": "Business workflows",
+        "results": {
+          "gpt-6-astra": {
+            "score": 41.4,
+            "effort": "Max",
+            "cost": 1.73
+          },
+          "gpt-6-1-sol": {
+            "score": 36.1,
+            "effort": "Max",
+            "cost": 0.2989
+          },
+          "gpt-6-sol": {
+            "score": 31.96,
+            "effort": "Max",
+            "cost": 0.3406
+          }
+        }
+      },
+      {
+        "name": "OSWorld 2.0 (offline)",
+        "topic": "Computer use",
+        "results": {
+          "gpt-6-astra": {
+            "score": 73.49,
+            "effort": "Max",
+            "cost": 9.44
+          },
+          "gpt-6-1-sol": {
+            "score": 71.42,
+            "effort": "Max",
+            "cost": 1.27
+          },
+          "gpt-6-sol": {
+            "score": 64.43,
+            "effort": "Max",
+            "cost": 3.37
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "topic": "Scientific research",
+        "results": {
+          "gpt-6-astra": {
+            "score": 68.1,
+            "effort": "Max",
+            "cost": 23.8
+          },
+          "gpt-6-1-sol": {
+            "score": 57.02,
+            "effort": "Max",
+            "cost": 5.47
+          },
+          "gpt-6-sol": {
+            "score": 27.59,
+            "effort": "Max",
+            "cost": 12.18
+          }
+        }
+      }
+    ]
+  },
+  {
+    "lab": "OpenAI",
+    "date": "2026-09-22",
+    "title": "Introducing GPT-6 Sol and Luna",
+    "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "tests": [
+      {
+        "name": "FrontierCode 1.1 Main",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-fable-5-1": {
+            "score": 50.3,
+            "effort": "Max",
+            "cost": 12.83
+          },
+          "claude-opus-5": {
+            "score": 48.0,
+            "effort": "Max",
+            "cost": 11.42
+          },
+          "gpt-5-6-sol": {
+            "score": 47.5,
+            "effort": "Max",
+            "cost": 5.19
+          },
+          "gpt-6-astra": {
+            "score": 53.3,
+            "effort": "Max",
+            "cost": 4.59
+          },
+          "gpt-6-luna": {
+            "score": 42.42,
+            "effort": "Max",
+            "cost": 0.1072
+          },
+          "gpt-6-sol": {
+            "score": 49.27,
+            "effort": "Max",
+            "cost": 2.14
+          }
+        }
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "topic": "Software engineering",
+        "results": {
+          "claude-fable-5": {
+            "score": 69.72,
+            "effort": "Max",
+            "cost": 21.63
+          },
+          "claude-opus-5": {
+            "score": 73.65,
+            "effort": "Max",
+            "cost": 11.84
+          },
+          "gpt-5-6-sol": {
+            "score": 72.67,
+            "effort": "Max",
+            "cost": 6.46
+          },
+          "gpt-6-astra": {
+            "score": 73.23,
+            "effort": "Max",
+            "cost": 7.5
+          },
+          "gpt-6-luna": {
+            "score": 66.59,
+            "effort": "Max",
+            "cost": 0.2169
+          },
+          "gpt-6-sol": {
+            "score": 68.81,
+            "effort": "Max",
+            "cost": 2.74
+          }
+        }
+      },
+      {
+        "name": "OSWorld 2.0 (offline)",
+        "topic": "Computer use",
+        "results": {
+          "claude-opus-5": {
+            "score": 70.19,
+            "effort": "Max",
+            "cost": 24.11
+          },
+          "gpt-5-6-sol": {
+            "score": 66.24,
+            "effort": "Max",
+            "cost": 7.71
+          },
+          "gpt-6-astra": {
+            "score": 73.49,
+            "effort": "Max",
+            "cost": 9.07
+          },
+          "gpt-6-luna": {
+            "score": 52.68,
+            "effort": "Max",
+            "cost": 0.2678
+          },
+          "gpt-6-sol": {
+            "score": 64.43,
+            "effort": "Max",
+            "cost": 3.25
+          }
+        }
+      },
+      {
+        "name": "AutomationBench",
+        "topic": "Business workflows",
+        "results": {
+          "claude-opus-5": {
+            "score": 26.9,
+            "effort": "Max",
+            "cost": 3.05
+          },
+          "gpt-5-6-sol": {
+            "score": 28.8,
+            "effort": "Max",
+            "cost": 0.67
+          },
+          "gpt-6-astra": {
+            "score": 41.4,
+            "effort": "Max",
+            "cost": 1.73
+          },
+          "gpt-6-luna": {
+            "score": 20.7,
+            "effort": "Max",
+            "cost": 0.0367
+          },
+          "gpt-6-sol": {
+            "score": 31.96,
+            "effort": "Max",
+            "cost": 0.3406
+          }
+        }
+      },
+      {
+        "name": "Agents’ Last Exam",
+        "topic": "Professional work",
+        "results": {
+          "claude-opus-5": {
+            "score": 52.67,
+            "effort": "Max",
+            "cost": 9.76
+          },
+          "gpt-5-6-sol": {
+            "score": 52.76,
+            "effort": "Max",
+            "cost": 7.13
+          },
+          "gpt-6-astra": {
+            "score": 59.26,
+            "effort": "Max",
+            "cost": 6.23
+          },
+          "gpt-6-luna": {
+            "score": 50.89,
+            "effort": "Max",
+            "cost": 0.1545
+          },
+          "gpt-6-sol": {
+            "score": 56.36,
+            "effort": "Max",
+            "cost": 2.93
+          }
+        }
+      }
+    ]
+  },
+  {
+    "lab": "OpenAI",
+    "date": "2026-09-03",
+    "title": "GPT-6 Astra: A new generation of intelligence",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "tests": [
+      {
+        "name": "Terminal-Bench 4.0",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-fable-5": {
+            "score": 44.55,
+            "effort": "Max",
+            "cost": 22.17,
+            "outputTokens": 180321
+          },
+          "claude-fable-5-1": {
+            "score": 55.8,
+            "effort": "Max",
+            "cost": 19.5
+          },
+          "claude-opus-5": {
+            "score": 52.58,
+            "effort": "Max",
+            "cost": 18.36,
+            "outputTokens": 201639
+          },
+          "gpt-5-6-sol": {
+            "score": 37.27,
+            "effort": "Max",
+            "cost": 7.89,
+            "outputTokens": 72017
+          },
+          "gpt-6-astra": {
+            "score": 57.88,
+            "effort": "High",
+            "cost": 7.21,
+            "outputTokens": 41578
+          }
+        }
+      },
+      {
+        "name": "FrontierCode 1.1 Extended",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-fable-5": {
+            "score": 64.9,
+            "effort": "Xhigh",
+            "cost": 10.53,
+            "outputTokens": 48419
+          },
+          "claude-fable-5-1": {
+            "score": 63.6,
+            "effort": "Medium",
+            "cost": 2.52,
+            "outputTokens": 21408
+          },
+          "claude-opus-5": {
+            "score": 63.6,
+            "effort": "Medium",
+            "cost": 3.51
+          },
+          "gpt-5-6-sol": {
+            "score": 60.55,
+            "effort": "Max",
+            "cost": 5.07,
+            "outputTokens": 28060
+          },
+          "gpt-6-astra": {
+            "score": 64.48,
+            "effort": "Max",
+            "cost": 3.93,
+            "outputTokens": 25995
+          }
+        }
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "topic": "Software engineering",
+        "results": {
+          "gpt-6-astra": {
+            "score": 74.1,
+            "effort": "Xhigh",
+            "cost": 4.4,
+            "outputTokens": 29557
+          },
+          "claude-opus-5": {
+            "score": 73.65,
+            "effort": "Max",
+            "cost": 11.84,
+            "outputTokens": 117566
+          },
+          "claude-fable-5": {
+            "score": 69.91,
+            "effort": "Xhigh",
+            "cost": 13.41,
+            "outputTokens": 80352
+          },
+          "claude-fable-5-1": {
+            "score": 67.4
+          },
+          "gpt-5-6-sol": {
+            "score": 72.67,
+            "effort": "Max",
+            "cost": 6.46,
+            "outputTokens": 60014
+          },
+          "gemini-3-8-flash": {
+            "score": 73.83,
+            "effort": "High",
+            "cost": 2.36,
+            "outputTokens": 143243
+          }
+        }
+      },
+      {
+        "name": "Agents’ Last Exam",
+        "topic": "Professional work",
+        "results": {
+          "claude-fable-5": {
+            "score": 48.7,
+            "effort": "Xhigh",
+            "cost": 28.55,
+            "outputTokens": 68660
+          },
+          "gpt-5-6-sol": {
+            "score": 53.6,
+            "effort": "Xhigh",
+            "cost": 5.02,
+            "outputTokens": 25000
+          },
+          "gpt-6-astra": {
+            "score": 59.26,
+            "effort": "Max",
+            "cost": 7.28,
+            "outputTokens": 41328
+          }
+        }
+      }
+    ]
+  }
+]

@@ -68,6 +68,9 @@ jobs:
         continue-on-error: true
         run: node scripts/boards.mjs --data data
 
+      - name: Refresh measured coding costs and token usage
+        run: node scripts/coding-runs.mjs --data data
+
       - name: Reapply verified reset history before network refresh
         run: node scripts/xresets.mjs --data data --cached-only
 

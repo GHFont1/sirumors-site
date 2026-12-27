@@ -1,3 +1,5 @@
+import { codingRuns } from "@/lib/codingRuns";
+import { reports } from "@/lib/launchTests";
 import { board, frontier, partialResults, rankingsAt, scales } from "@/lib/data";
 
 import { choices, marketAt } from "@/lib/comparison";
@@ -18,6 +20,8 @@ export function GET() {
     }])),
     textApi: {source:"https://openrouter.ai/api/v1/models", retrievedAt:marketAt, unit:"USD per million text tokens", speed:"Published provider throughput range, output tokens per second, excluding BYOK-only rows", routes:choices.filter(m=>m.api).map(m=>({slug:m.slug, ...m.api, source:"https://openrouter.ai/"+m.api?.id}))},
     method: "Best setting per model per board. Points = max(-50, 100 × (value - zero) / (top - zero)). Rank by mean points rounded to one decimal, breaking ties by lower sum of positions. Both scored boards required.",
+    launchReports: reports,
+    codingRuns: { ...codingRuns, benchmark:"FrontierCode 2.0 Main", units:"Scores and pass rates in percent. Average output tokens and USD per attempt at the stated effort." },
     ranked: frontier, unranked: partialResults,
   });
 }

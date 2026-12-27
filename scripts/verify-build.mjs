@@ -89,13 +89,44 @@ if (liveResets.latest[0]?.id !== xr.events[0]?.id || liveResets.at !== xr.fetche
 
 // The displayed placements and downloadable audit must come from the same snapshot.
 const evidence = JSON.parse(readFileSync("out/data/benchmarks.json", "utf8"));
+// Reports are snapshots. A missing result must remain absent, never a zero
+// synthesized to fill the second column of a comparison.
+const reports = evidence.launchReports;
+const runs = evidence.codingRuns?.rows;
+if (!reports?.length || !runs?.length || !htmlFor("compare").includes('aria-label="Comparison view"'))
+  throw new Error("Missing comparison reports, measured runs or controls");
+const reportKeys = new Set();
+for (const report of reports) {
+  const key = report.lab+"-"+report.date;
+  if (!report.title || !report.tests?.length || !report.url?.startsWith("https://") ||
+      !Number.isFinite(Date.parse(report.date)) || reportKeys.has(key))
+    throw new Error("Invalid or duplicate launch report "+key);
+  reportKeys.add(key);
+  for (const test of report.tests) {
+    if (!test.name || !test.topic || !Object.keys(test.results).length)
+      throw new Error("Missing launch test "+key);
+    for (const [slug, row] of Object.entries(test.results)) {
+      if (!slug || !Number.isFinite(row.score) || row.score<0 || row.score>100 ||
+          ("cost" in row && (!Number.isFinite(row.cost) || row.cost<0)) ||
+          ("outputTokens" in row && (!Number.isSafeInteger(row.outputTokens) || row.outputTokens<=0)))
+        throw new Error("Invalid launch result "+key+" "+test.name+" "+slug);
+    }
+  }
+}
+for (const [i,r] of runs.entries()) {
+  if (!r.model || !r.effort || !r.harness || !Number.isSafeInteger(r.outputTokens) || r.outputTokens<=0 ||
+      ![r.score,r.passRate,r.cost].every(Number.isFinite) || r.score<0 || r.score>r.passRate ||
+      r.passRate>100 || r.cost<0 || (i>0 && runs[i-1].score<r.score))
+    throw new Error("Invalid measured coding run "+i);
+}
+console.log("Verified",reports.length,"launch reports and",runs.length,"coding runs");
 const ranked = rk.benchmarkRows ?? rk.frontier;
 if (evidence.ranked.length !== ranked.length || !htmlFor("models").includes('id="method"'))
   throw new Error("Missing rankings or methodology");
 for (const [i, m] of ranked.entries()) {
   const modelPage = htmlFor("models/" + m.slug);
   const row = evidence.ranked[i];
-  if (row.slug !== m.slug || row.rank !== i + 1 || !modelPage.includes('id="benchmarks"') ||
+  if (row.slug !== m.slug || row.rank !== i + 1 || !modelPage.includes('id="benchmarks"') || !modelPage.includes('id="pick1"') ||
       !modelPage.includes('href="/data/benchmarks.json"') ||
       (i < 10 && !home.includes(`href="/models/${m.slug}/#benchmarks"`)))
     throw new Error("Missing benchmark evidence for " + m.slug);

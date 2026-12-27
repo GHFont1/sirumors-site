@@ -1,0 +1,213 @@
+[
+  {
+    "lab": "Anthropic",
+    "date": "2026-12-21",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "title": "Claude Opus 5.6 and Sonnet 5.6",
+    "note": "Highest reported effort unless marked. Anthropic combined results from different test setups. FrontierCode uses a weighted rubric.",
+    "tests": [
+      {
+        "name": "FrontierCode 2.0 Main",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-opus-5-6": {
+            "score": 57.6,
+            "effort": "Xhigh"
+          },
+          "claude-sonnet-5-6": {
+            "score": 52.1,
+            "effort": "Xhigh"
+          },
+          "gpt-6-3-astra": {
+            "score": 44.1
+          },
+          "gemini-4-neon": {
+            "score": 46.2,
+            "effort": "High"
+          },
+          "gemini-helium": {
+            "score": 37.0
+          },
+          "claude-opus-5-5": {
+            "score": 47.3
+          },
+          "claude-fable-5-2": {
+            "score": 50.2,
+            "effort": "Xhigh"
+          },
+          "claude-sonnet-5-5": {
+            "score": 42.2
+          },
+          "gpt-6-2-sol": {
+            "score": 43.8
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench 4.1",
+        "topic": "Agentic coding",
+        "results": {
+          "claude-opus-5-6": {
+            "score": 73.0
+          },
+          "claude-sonnet-5-6": {
+            "score": 67.9
+          },
+          "gpt-6-3-astra": {
+            "score": 67.3
+          },
+          "gemini-4-neon": {
+            "score": 65.2
+          },
+          "gemini-helium": {
+            "score": 60.0
+          },
+          "claude-opus-5-5": {
+            "score": 69.2
+          },
+          "claude-fable-5-2": {
+            "score": 68.0
+          },
+          "claude-sonnet-5-5": {
+            "score": 68.8
+          },
+          "gpt-6-2-sol": {
+            "score": 61.5
+          }
+        }
+      },
+      {
+        "name": "AutomationBench 1.5",
+        "topic": "Business workflows",
+        "results": {
+          "claude-opus-5-6": {
+            "score": 63.0
+          },
+          "claude-sonnet-5-6": {
+            "score": 50.0
+          },
+          "gpt-6-3-astra": {
+            "score": 45.0
+          },
+          "gemini-4-neon": {
+            "score": 71.0
+          },
+          "gemini-helium": {
+            "score": 52.0
+          },
+          "claude-opus-5-5": {
+            "score": 27.0
+          },
+          "claude-fable-5-2": {
+            "score": 45.0
+          },
+          "claude-sonnet-5-5": {
+            "score": 35.0
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "topic": "Agentic scientific research",
+        "results": {
+          "claude-opus-5-6": {
+            "score": 79.3
+          },
+          "claude-sonnet-5-6": {
+            "score": 74.9
+          },
+          "gpt-6-3-astra": {
+            "score": 78.9
+          },
+          "gemini-4-neon": {
+            "score": 70.5
+          },
+          "gemini-helium": {
+            "score": 61.0
+          },
+          "claude-opus-5-5": {
+            "score": 58.7
+          },
+          "claude-fable-5-2": {
+            "score": 74.6
+          },
+          "claude-sonnet-5-5": {
+            "score": 59.9
+          },
+          "gpt-6-2-sol": {
+            "score": 68.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "lab": "Google DeepMind",
+    "title": "Gemini 4 Neon model card",
+    "date": "2026-11-18",
+    "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+    "note": "Google reports adjusted accuracy for Terminal-Bench. SWE-sweep uses each provider’s own tools.",
+    "tests": [
+      {
+        "name": "FrontierCode 2.0 Main",
+        "topic": "Agentic coding",
+        "results": {
+          "gemini-4-neon": {
+            "score": 46.2
+          },
+          "claude-opus-5-5": {
+            "score": 47.3
+          },
+          "gpt-6-2-sol": {
+            "score": 43.8
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench 4.1",
+        "topic": "Agentic coding",
+        "results": {
+          "gemini-4-neon": {
+            "score": 65.2
+          },
+          "claude-opus-5-5": {
+            "score": 65.8
+          },
+          "gpt-6-2-sol": {
+            "score": 61.5
+          }
+        }
+      },
+      {
+        "name": "SWE-sweep",
+        "topic": "Software engineering",
+        "results": {
+          "gemini-4-neon": {
+            "score": 39
+          },
+          "claude-opus-5-5": {
+            "score": 10.1
+          },
+          "gpt-6-2-sol": {
+            "score": 8.3
+          }
+        }
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "topic": "Scientific research",
+        "results": {
+          "gemini-4-neon": {
+            "score": 70.5
+          },
+          "claude-opus-5-5": {
+            "score": 63.3
+          },
+          "gpt-6-2-sol": {
+            "score": 68.0
+          }
+        }
+      }
+    ]
+  }
+]
