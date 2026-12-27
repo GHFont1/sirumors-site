@@ -26,6 +26,7 @@ export function BriefFeed({items,picks,children}:{items:StoryKeys[];picks:{id:st
   const {follows}=useAuth();
   const [local,setLocal]=useState<string[]>([]);
   const [tab,setTab]=useState("all");
+  const [expanded,setExpanded]=useState(false);
   const [previous,setPrevious]=useState(0);
   const [ready,setReady]=useState(false);
   const [saved,setSaved]=useState(true);
@@ -57,13 +58,23 @@ export function BriefFeed({items,picks,children}:{items:StoryKeys[];picks:{id:st
   });
   const days=visible.map(({u})=>dateLabel.format(new Date(u.date)));
   const filters=tabs.filter(([id])=>id==="all" || items.some(u=>u.kind===id));
+  const primary = ["all","reset","release","rumor"];
+  const pill = "rounded-full border border-line bg-surface px-2.5 py-2 text-xs font-semibold text-muted hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-text sm:px-3 sm:py-1.5 sm:text-[13px]";
   return <div>
-    <div className="mb-3 flex sm:flex-wrap gap-1.5 max-sm:overflow-x-auto no-scrollbar" role="group" aria-label="Filter updates">
-      {[...filters,["following","Following"],["new","Since last visit"]].map(([id,label])=>
-        <button key={id} type="button" aria-pressed={id===tab} onClick={()=>setTab(id)}
-          className="shrink-0 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-semibold text-muted hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-text">
+    <div className="mb-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter updates">
+      {[...filters,["following","Following"],["new","Since last visit"]].map(([id,label])=>{
+        const personal = id==="following" || id==="new";
+        const mobileHidden = id==="rumor" ? "max-[359px]:hidden" : personal ? "max-sm:hidden" : "";
+        const collapsed = primary.includes(id) || personal ? mobileHidden : "hidden";
+        return <button key={id} type="button" aria-pressed={id===tab}
+          onClick={()=>{setTab(id);setExpanded(false)}}
+          className={pill+" "+(expanded || id===tab ? "" : collapsed)}>
           {label}{id==="new"&&previous>0?" · "+items.filter(isNew).length:""}
-        </button>)}
+        </button>;
+      })}
+      <button type="button" aria-expanded={expanded} className={pill} onClick={()=>setExpanded(!expanded)}>
+        {expanded?"Less":"More"} <span aria-hidden>{expanded?"▴":"▾"}</span>
+      </button>
     </div>
     {tab==="following"&&<section className="card mb-4 p-4">
       <h2 className="text-lg font-bold">Follow your tools</h2>
@@ -78,7 +89,7 @@ export function BriefFeed({items,picks,children}:{items:StoryKeys[];picks:{id:st
     {tab==="new"&&previous>0&&<p className="mb-3 text-sm text-muted">Published since {new Date(previous).toLocaleString()} · Up to 14 days of highlights</p>}
     {!visible.length&&<p className="card p-4 text-sm text-muted">{tab==="new"&&!previous?"Your next visit will show what changed since today.":tab==="following"&&!local.length&&!follows.size?"Choose a topic above to build your feed.":"No matching highlights in the past 14 days."} <a href="/news/" className="underline">Browse all news</a></p>}
     <div className="space-y-3">{visible.map(({i},j)=><div key={i}>
-      {days[j]!==days[j-1] && <h3 className="mb-2 mt-5 flex items-center gap-3 text-sm font-bold text-muted">
+      {days[j]!==days[j-1] && <h3 className="mb-2 mt-4 flex items-center gap-3 text-sm font-bold text-muted">
         {days[j]}<span className="h-px flex-1 bg-line" />
       </h3>}
       {children[i]}

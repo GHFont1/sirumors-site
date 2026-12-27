@@ -5,6 +5,12 @@ export function verifyHome(html, events, generatedAt, fetchedAt) {
   const cards = [...body.matchAll(/<article [^>]*data-update="([^"]+)" data-published="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
   if (!body.includes("Latest updates") || !body.includes('aria-label="Filter updates"') ||
       body.includes("What changed today") || !cards.length) throw Error("Missing dated card feed");
+  // The feed leads. Recent launches belong on Releases, never ahead of rank 1.
+  const lead = body.split("<main")[1]?.split("<article")[0] ?? "";
+  const ranking = body.split("<aside")[1]?.split("<ol")[0] ?? "";
+  if (!lead.includes('id="latest-updates"') || /Latest model|Independent AI intelligence|Compare AI models/i.test(lead) ||
+      !ranking.includes("Coding &amp; agent rankings") || ranking.includes('href="/compare/#'))
+    throw Error("Keep the home feed and rankings ahead of launch promotions");
   const seen = new Set();
   let previous = Infinity;
   for (const [card,id,iso] of cards) {

@@ -18,16 +18,19 @@ function Side({ title, href, linkLabel, children }: { title: string; href?: stri
   );
 }
 
-export function Sidebar({ children }: { children?: React.ReactNode }) {
+export function Sidebar({ children, home = false }: { children?: React.ReactNode; home?: boolean }) {
   const resets = resetHistory();
   const next = upcoming().find((l) => Date.parse(l.expectedNext!) >= NOW - 86400000);
   const odds = markets[0];
   return (
     <aside className="space-y-4">
       <Side title="Coding & agent rankings" href="/models/" linkLabel="Full ranking">
-        <RecentFrontierLaunches compact />
-        <p className="mb-1 text-xs text-muted">Select a model to see its benchmarks.</p>
+        {!home && <>
+          <RecentFrontierLaunches compact />
+          <p className="mb-1 text-xs text-muted">Select a model to see its benchmarks.</p>
+        </>}
         <FrontierList items={frontier} limit={10} />
+        {home && <Link href="/models/#method" className="mt-3 block text-center text-xs text-muted hover:underline">How the ranking works</Link>}
       </Side>
 
       {children}
@@ -48,7 +51,7 @@ export function Sidebar({ children }: { children?: React.ReactNode }) {
         )}
       </Side>
 
-      <DigestSignup source={children ? "home" : "sidebar"} />
+      <DigestSignup source={home ? "home" : "sidebar"} />
 
       <Side title="Resets" href="/resets/" linkLabel="Every reset">
         <LabResets items={resets} />
