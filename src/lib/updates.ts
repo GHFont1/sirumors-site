@@ -4,9 +4,9 @@ import { credLabel } from "./major";
 import { NOW, foldedInto, companyBySlug, pagePath, releaseLines, repos, rumors, stories, xresets, videos, type Filter, type Story } from "./data";
 
 // The Updates stream: the handful of things that actually happened, each with
-// a type badge. Plain single-source articles stay in /news.
+// a type badge. Reviewed single-source articles are labeled as news.
 
-export type UpdateKind = "release" | "breaking" | "rumor" | "official" | "reset" | "update" | "hot" | "video";
+export type UpdateKind = "news" | "release" | "breaking" | "rumor" | "official" | "reset" | "update" | "hot" | "video";
 
 export type Update = {
   id: string;
@@ -31,6 +31,7 @@ export type Update = {
 };
 
 export const KIND_LABEL: Record<UpdateKind, string> = {
+  news: "News",
   release: "Releases",
   breaking: "Breaking",
   rumor: "Rumors",
@@ -89,6 +90,13 @@ function fromStory(s: Story, keepWhispers = false): Update | null {
     return { ...base, kind: "official", badge: "Official", weight: 50, discuss: discussLink(s.companies[0] && ["openai", "anthropic", "google", "xai"].includes(s.companies[0]) ? s.companies[0] : "general", s.title, s.url) };
   if ((s.points ?? 0) >= 250) return { ...base, kind: "hot", badge: "Hot on HN", weight: 40 + Math.min(20, (s.points ?? 0) / 50), discuss: discussLink("general", s.title, s.url) };
   if (n === 2 && s.companies.some((c) => LABS.has(c))) return { ...base, kind: "breaking", badge: "Developing", weight: 35, discuss: discussLink("general", s.title, s.url) };
+  // The major-story filter and editorial pass already vetted these articles.
+  // Carry them as ordinary news without promoting them to a breaking alert.
+  if (s.body?.length && (s.type === "press" || s.type === "official")) {
+    const official = s.type === "official";
+    return { ...base, kind: official ? "official" : "news", badge: official ? "Official" : "News",
+      weight: 30, discuss: discussLink("general", s.title, s.url) };
+  }
   return null;
 }
 
@@ -182,8 +190,8 @@ export function allUpdates(days = 14): Update[] {
   }
   // A lab's own launch post ("Haiku 5.5 is available now...") belongs to the release card.
   const rel = kept.filter((k) => k.kind === "release").map((r) => ({ r, key: r.headline.replace(/ is out$/, "").replace(/^(Claude|Google|OpenAI|xAI|Meta|DeepSeek) /, "").toLowerCase() }));
-  const covered = (u: Update) => u.kind !== "release" && rel.some(({ r, key }) => r.company === u.company && Math.abs(Date.parse(r.date) - Date.parse(u.date)) < 3 * 86400000 && u.headline.toLowerCase().replace(/‑/g, "-").includes(key));
-  cache = kept.filter((u) => !covered(u)).map(({ w: _w, ...u }) => u).sort((a, b) => b.date.localeCompare(a.date));
+  const covered = (u: Update) => u.kind !== "release" && u.kind !== "reset" && rel.some(({ r, key }) => r.company === u.company && Math.abs(Date.parse(r.date) - Date.parse(u.date)) < 3 * 86400000 && u.headline.toLowerCase().replace(/‑/g, "-").includes(key));
+  cache = kept.filter((u) => !covered(u)).map(({ w: _w, ...u }) => u).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   return cache.filter((u) => NOW - Date.parse(u.date) < days * 86400000);
 }
 

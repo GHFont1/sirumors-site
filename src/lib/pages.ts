@@ -3,7 +3,7 @@ import { resetPageTitle } from "./resetSeo";
 import { priorPages, NOW, foldedInto, allReleases, companyBySlug, pageId, releaseLines, resetHistory, rumors, stories, videos, type Story } from "./data";
 import { allUpdates, cleanTitle } from "./updates";
 import { majorOutlets } from "./major";
-import { daysBetween, fmtDate } from "./format";
+import { daysBetween, fmtDate, fmtResetDate, fmtResetDeadline, resetDay } from "./format";
 
 // One page on our own site for every story, release, reset, tool update and video,
 // so nothing a reader clicks leaves sirumors.com.
@@ -117,7 +117,7 @@ export function pageItems(): PageItem[] {
   const resets = resetHistory();
   for (const r of resets) {
     const prev = resets.find(x => x.company === r.company && x.status === "done" && x.banked === r.banked && x.date < r.date);
-    const gap = prev ? daysBetween(prev.date.slice(0, 10), r.date.slice(0, 10)) : null;
+    const gap = prev ? daysBetween(resetDay(prev.date), resetDay(r.date)) : null;
     const by = r.byName ?? (r.by === "thsottiaux" ? "Tibo" : `@${r.by}`);
     const type = r.status === "coming" ? "Announcement" : r.banked ? "Banked credit" : r.partial ? "Partial refill" : "Reset";
     const body = [
@@ -125,19 +125,19 @@ export function pageItems(): PageItem[] {
         : r.banked ? "Eligible accounts can save this credit to use later."
         : r.partial ? "The source announced a partial adjustment to monthly usage."
         : "Check your usage page to see whether your own balance changed. Rollout times can vary.",
-      r.nextBy ? `The same post announced another reset by ${fmtDate(r.nextBy)} at ${r.nextBy.slice(11,16)} UTC. This was an announced deadline, not a completion report.` : "",
-      prev ? `The previous ${r.banked ? "banked credit" : "reset"} report for this lab was on ${fmtDate(prev.date)} UTC. Eligibility can differ between reports.` : "",
+      r.nextBy ? `The same post announced another reset by ${fmtResetDeadline(r.nextBy)}. Completion requires a separate report.` : "",
+      prev ? `The previous ${r.banked ? "banked credit" : "reset"} report for this lab was on ${fmtResetDate(prev.date)}. Eligibility can differ between reports.` : "",
       r.correction ? `Correction, December 26, 2026. ${r.correction}` : "",
     ].filter(Boolean);
     out.push({
       id: r.id, kind: "reset", seoTitle: resetPageTitle(r), badge: type,
-      headline: `${r.title} · ${fmtDate(r.date)} UTC`,
+      headline: `${r.title} · ${fmtResetDate(r.date)}`,
       dek: `${by} posted this update on X. ${r.audience ? "Named audience: " + r.audience + "." : "Check the source wording below for eligibility."}`,
       body, date: r.date, company: r.company, companies: [r.company], topics: r.company === "openai" ? ["codex"] : [], people: [], outlets: [`${by} on X`], ours: true,
       quote: { text: r.quote, by: `${by} on X` },
-      facts: [["Report date (UTC)", fmtDate(r.date)], ["Product", r.product], ["Type", type],
+      facts: [["Report date", fmtResetDate(r.date)], ["Product", r.product], ["Type", type],
         ...(r.audience ? [["Audience", r.audience] as [string,string]] : []),
-        ...(gap != null ? [["Since prior report", `${gap} days`] as [string, string]] : [])],
+        ...(gap != null ? [["Since prior report", gap === 0 ? "Same day" : `${gap} ${gap === 1 ? "day" : "days"}`] as [string, string]] : [])],
     });
   }
 

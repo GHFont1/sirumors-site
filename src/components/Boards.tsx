@@ -2,7 +2,7 @@ import { launches, comparisonDates } from "@/lib/comparison";
 import { ResetClock } from "./ResetClock";
 import Link from "next/link";
 import { NOW, companyBySlug, type Board, type FrontierModel, type Market, type XReset } from "@/lib/data";
-import { daysBetween, fmtDate } from "@/lib/format";
+import { daysBetween, fmtDate, resetDay } from "@/lib/format";
 import { Logo } from "./Logo";
 
 const pctOf = (p: number) => (p >= 0.995 ? ">99%" : p < 0.01 ? "<1%" : `${Math.round(p * 100)}%`);
@@ -193,7 +193,7 @@ export function ResetList({ items, limit = 8, quotes = false }: { items: XReset[
       {items.slice(0, limit).map((r, i) => {
         const prev = items.slice(i + 1).find((x) => x.company === r.company);
         const co = companyBySlug(r.company);
-        const gap = prev ? daysBetween(prev.date.slice(0, 10), r.date.slice(0, 10)) : null;
+        const gap = prev ? daysBetween(resetDay(prev.date), resetDay(r.date)) : null;
         const tone = r.banked ? "var(--accent)" : "var(--accent-2)";
         return (
           <li key={r.id} className="flex gap-3 py-2.5">

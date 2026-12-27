@@ -1,20 +1,20 @@
 import { ResetClock } from "./ResetClock";
 import Link from "next/link";
-import { NOW, companyBySlug } from "@/lib/data";
-import { fmtDate } from "@/lib/format";
+import { NOW, companyBySlug, xresets } from "@/lib/data";
+import { pageById } from "@/lib/pages";
 import type { Update } from "@/lib/updates";
-import { Logo } from "./Logo";
+import { Logo, sourceLogo } from "./Logo";
 import { TimeAgo } from "./TimeAgo";
 import { UpdateFilter } from "./UpdateFilter";
 
-const ICON: Record<string, string> = { release: "🚀", breaking: "⚡", rumor: "◉", official: "✓", reset: "↻", update: "⬆", hot: "🔥", video: "▶" };
+const ICON: Record<string, string> = { news: "●", release: "🚀", breaking: "⚡", rumor: "◉", official: "✓", reset: "↻", update: "⬆", hot: "🔥", video: "▶" };
 
 // Credit Compound style: outlined pill, tinted fill, colored text, soft glow.
 const TONE: Record<string, string> = {
-  release: "var(--accent)", breaking: "#ef4444", rumor: "var(--rumor)", confirmed: "var(--good)", official: "var(--accent-2)",
+  news: "var(--accent)", release: "var(--accent)", breaking: "#ef4444", rumor: "var(--rumor)", confirmed: "var(--good)", official: "var(--accent-2)",
   reset: "var(--accent-2)", update: "#3b82f6", hot: "#f97316", video: "var(--muted)", whisper: "var(--faint)",
 };
-const toneFor = (u: Update) => (u.status === "confirmed" ? TONE.confirmed : u.status === "whisper" ? TONE.whisper : TONE[u.kind]);
+const toneFor = (u: Update) => (u.status === "confirmed" ? TONE.confirmed : TONE[u.kind]);
 
 function pill(color: string, glow = false): React.CSSProperties {
   return {
@@ -41,8 +41,7 @@ export function Badge({ u, big = false }: { u: Update; big?: boolean }) {
 /** The second badge: how fresh it is, red and glowing while it's new. */
 export function TimingBadge({ u, big = false }: { u: Update; big?: boolean }) {
   const h = (NOW - Date.parse(u.date)) / 3600000;
-  const sameDay = u.date.slice(0, 10) === new Date(NOW).toISOString().slice(0, 10);
-  const label = h < 3 ? "Just in" : h < 12 ? "New" : sameDay ? "Today" : null;
+  const label = h < 3 ? "Just in" : h < 12 ? "New" : null;
   if (!label) return null;
   return <span className={pillClass(big)} style={pill("#ef4444", true)}>{label}</span>;
 }
@@ -51,6 +50,7 @@ export function TimingBadge({ u, big = false }: { u: Update; big?: boolean }) {
 export function Emblem({ u, compact = true }: { u: Update; compact?: boolean }) {
   const c = u.company ? companyBySlug(u.company) : undefined;
   const name = c?.name.replace(/ AI$/, "") ?? u.source;
+  const story = c ? undefined : pageById(u.url.split("/")[2])?.story;
   const tone = u.kind === "release" ? "var(--accent)" : toneFor(u);
   return (
     <div className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border ${compact ? "h-24 w-32" : "h-28 w-40"}`}
@@ -58,7 +58,7 @@ export function Emblem({ u, compact = true }: { u: Update; compact?: boolean }) 
       <div className="absolute inset-x-0 bottom-0 h-px" style={{ background: "linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent)" }} />
       <div className="px-2 text-center">
         <div className="flex justify-center" style={{ filter: `drop-shadow(0 0 14px color-mix(in srgb, ${tone} 35%, transparent))` }}>
-          {c ? <Logo slug={c.slug} name={c.name} size={compact ? 44 : 52} /> : <Logo name={name || "SI"} size={compact ? 44 : 52} />}
+          {c ? <Logo slug={c.slug} name={c.name} size={compact ? 44 : 52} /> : <Logo slug={story ? sourceLogo(story.sourceId, story.source) : undefined} name={name || "SI"} size={compact ? 44 : 52} />}
         </div>
         <div className="mt-2 line-clamp-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{name}</div>
       </div>
@@ -91,23 +91,42 @@ function Who({ u }: { u: Update }) {
 }
 
 /** One update, Credit Compound style: logo tile, badge and date, headline, two lines, Read more. */
-export function UpdateCard({ u }: { u: Update }) {
+export function UpdateCard({ u, grouped = false }: { u: Update; grouped?: boolean }) {
+  const Heading = grouped ? "h4" : "h3";
   const c = u.company ? companyBySlug(u.company) : undefined;
+  const page = pageById(u.url.split("/")[2]);
+  const reset = u.kind === "reset" ? xresets.find(r => r.id === u.id) : undefined;
+  const source = !c && page?.story ? page.story.source : u.source;
+  const card = { ...u, source, headline: reset?.title || page?.headline || u.headline,
+    badge: reset ? page?.badge || u.badge : u.badge };
+  const summary = page?.dek || u.summary;
   return (
-    <article data-kind={u.kind} className="card flex gap-4 p-4 transition-colors hover:border-accent sm:p-5">
-      <div className="hidden sm:block"><Emblem u={u} /></div>
+    <article data-kind={u.kind} data-update={u.id} data-published={u.date} className="card flex gap-4 p-4 transition-colors hover:border-accent sm:p-5">
+      <div className="hidden sm:block"><Emblem u={card} /></div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <Badge u={u} />
-          <TimingBadge u={u} />
-          <span className="tabular text-muted">{u.kind === "reset" ? <>Posted <ResetClock iso={u.date} /></> : fmtDate(u.date, false)}</span>
+          <span className="sm:hidden"><Logo slug={c?.slug || (page?.story ? sourceLogo(page.story.sourceId,source) : undefined)} name={c?.name || source} size={28} /></span>
+          <Badge u={card} />
+          <TimingBadge u={card} />
+          <span className="tabular text-muted"><ResetClock iso={u.date} timeOnly={grouped && !reset} /></span>
         </div>
-        <h3 className="mt-2 text-[17px] font-bold leading-snug"><Headline u={u} className="" /></h3>
-        {u.summary && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{u.summary}</p>}
+        <Heading className="mt-2 text-[17px] font-bold leading-snug"><Headline u={card} className="" /></Heading>
+        {reset?.nextBy && Date.parse(reset.nextBy)>NOW ?
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">
+            {reset.byName || "@"+reset.by} reported the reset was complete. Another is planned by{" "}
+            <strong className="text-text"><ResetClock iso={reset.nextBy} /></strong>.
+          </p> : summary && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{summary}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-          {<Link href={u.url} className="mr-1 text-sm font-bold text-accent hover:underline">Read more →</Link>}
+          <Link href={u.url} className="mr-1 text-sm font-bold hover:underline">
+            <span className="text-accent">{reset ? "Report and timing" : u.kind==="rumor" ? "See the evidence" : "Read more"} →</span>
+          </Link>
+          {reset ? <Link href="/resets/" className="font-semibold hover:underline">Set a refill timer →</Link>
+            : u.kind==="release" ? <Link href="/compare/" className="font-semibold hover:underline">Compare models →</Link> : null}
           {c && <Link href={`/c/${c.slug}/`} className="chip hover:text-accent" style={{ padding: "2px 9px", fontSize: 11 }}>{c.name.replace(/ AI$/, "")}</Link>}
-          <span className="chip" style={{ padding: "2px 9px", fontSize: 11 }}>{u.source}</span>
+          {page && <details className="text-muted">
+            <summary className="cursor-pointer font-semibold hover:text-text">{reset?"What the source confirms":source}</summary>
+            <p className="mt-2 text-sm">{reset ? <>{source} · “{reset.quote}” {reset.correction}</> : page.outlets.join(" · ") || source}</p>
+          </details>}
         </div>
       </div>
     </article>

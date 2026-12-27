@@ -18,7 +18,7 @@ function Side({ title, href, linkLabel, children }: { title: string; href?: stri
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ children }: { children?: React.ReactNode }) {
   const resets = resetHistory();
   const next = upcoming().find((l) => Date.parse(l.expectedNext!) >= NOW - 86400000);
   const odds = markets[0];
@@ -30,6 +30,7 @@ export function Sidebar() {
         <FrontierList items={frontier} limit={10} />
       </Side>
 
+      {children}
       <Side title="Latest releases" href="/releases/" linkLabel="Release log">
         {labAnnouncements.length > 0 && <Link href={`/releases/#lab-${labAnnouncements[0].id}`} className="mb-2 block rounded-lg bg-chip p-3 hover:text-accent">
           <span className="block text-xs text-muted">Latest lab announcement · {fmtDate(labAnnouncements[0].date, false)}</span>
@@ -47,7 +48,7 @@ export function Sidebar() {
         )}
       </Side>
 
-      <DigestSignup source="sidebar" />
+      <DigestSignup source={children ? "home" : "sidebar"} />
 
       <Side title="Resets" href="/resets/" linkLabel="Every reset">
         <LabResets items={resets} />

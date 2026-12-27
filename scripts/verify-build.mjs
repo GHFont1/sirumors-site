@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Fails the deploy if the static build is missing pages or real content.
+import { verifyHome } from "./verify-home.mjs";
 import { readFileSync, existsSync } from "node:fs";
 const must = ["about/index.html", "index.html", "news/index.html", "rumors/index.html", "releases/index.html", "codex/index.html", "claude/index.html", "resets/index.html", "models/index.html", "videos/index.html", "trends/index.html", "people/index.html", "c/openai/index.html", "t/robotics/index.html", "rankings/index.html", "odds/index.html", "sitemap.xml"];
 const missing = must.filter((p) => !existsSync(`out/${p}`));
@@ -129,3 +130,6 @@ for (const [name,marker] of [["models",'id="finder"'],["rumors",'id="history"'],
 if (xr.events.some(r=>r.id==="x-2136577944524915026" && !r.title.includes("Portal"))) throw new Error("Nous audience regression");
 if (!home.includes("Since last visit") || !home.includes('href="/briefing/"')) throw new Error("Missing daily tools");
 console.log("Verified",search.length,"search destinations and", [...paths].filter(s=>s.startsWith("/versus/")).length, "comparison pages");
+
+const builtAt = JSON.parse(readFileSync("out/data/app-v1.json", "utf8")).generatedAt;
+console.log("Verified chronological cards and recent reset dates:", verifyHome(home,xr.events,builtAt,xr.fetchedAt));

@@ -5,6 +5,27 @@ export function fmtDate(iso: string, withYear = true) {
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}${withYear ? `, ${d.getUTCFullYear()}` : ""}`;
 }
 
+// Reset reports use New York calendar days, including across daylight saving changes.
+// Keep date-only estimates as calendar dates and preserve the source ISO timestamps.
+const resetCalendar = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+});
+const resetTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: true,
+});
+
+export function resetDay(iso: string | number) {
+  return typeof iso === "string" && iso.length === 10 ? iso : resetCalendar.format(new Date(iso));
+}
+
+export function fmtResetDate(iso: string, withYear = true) {
+  return `${fmtDate(resetDay(iso), withYear)} ET`;
+}
+
+export function fmtResetDeadline(iso: string) {
+  return `${fmtDate(resetDay(iso))} at ${resetTime.format(new Date(iso))} ET`;
+}
+
 export function ago(iso: string, now: number) {
   const s = Math.max(0, (now - Date.parse(iso)) / 1000);
   if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`;

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { generatedAt, NOW, upcoming } from "@/lib/data";
-import { pageById, isIndexablePage } from "@/lib/pages";
-import { allUpdates, leadUpdates } from "@/lib/updates";
+import { pageById } from "@/lib/pages";
+import { highlights } from "@/lib/highlights";
+import { leadUpdates } from "@/lib/updates";
 import { fmtDate } from "@/lib/format";
 import { DigestSignup } from "@/components/site/DigestSignup";
 import { ResetClock } from "@/components/ResetClock";
@@ -9,10 +10,7 @@ import { reviewFor } from "@/lib/rumorHistory";
 
 export const metadata = {title:"Daily AI briefing · News, launches and resets",description:"Catch up on the most important recent changes to AI products, usage limits and model availability.",alternates:{canonical:"/briefing/"}};
 export default function Briefing(){
-  const recent=allUpdates(3).filter(u=>{
-    const p=pageById(u.url.split("/")[2]);
-    return p&&isIndexablePage(p)&&Date.parse(u.date)<=NOW&&u.weight>=35;
-  });
+  const recent=highlights(3);
   const day=recent.filter(u=>NOW-Date.parse(u.date)<86400000);
   const picks=leadUpdates(day.length>=3?day:recent,5);
   const next=upcoming().slice(0,3);

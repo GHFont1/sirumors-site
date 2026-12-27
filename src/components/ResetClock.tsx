@@ -1,14 +1,27 @@
 "use client";
 import { useEffect, useState } from "react";
+import { fmtDate, resetDay } from "@/lib/format";
 
-export function ResetClock({iso}:{iso:string}) {
+// Use a deterministic first render across WebKit, Chromium and Node (different
+// locale punctuation). Switch to the reader's clock once the browser is ready.
+const eastern = new Intl.DateTimeFormat("en-US", {
+  timeZone:"America/New_York",hourCycle:"h23",hour:"2-digit",minute:"2-digit",second:"2-digit"
+});
+function initialTime(date:Date, timeOnly:boolean) {
+  const [hours,minutes,seconds]=eastern.format(date).split(":");
+  const day=timeOnly?"":fmtDate(resetDay(date.getTime()))+", ";
+  return day+(Number(hours)%12||12)+":"+minutes+(timeOnly?"":":"+seconds)+(Number(hours)<12?" AM ET":" PM ET");
+}
+
+export function ResetClock({iso,timeOnly=false}:{iso:string;timeOnly?:boolean}) {
   const [local,setLocal] = useState(false);
   useEffect(()=>setLocal(true),[]);
   const date = new Date(iso);
   const utc = date.toISOString().slice(0,19).replace("T"," ")+" UTC";
   return <time dateTime={iso} title={utc}>{local ? date.toLocaleString("en-US",{
-    month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit",timeZoneName:"short"
-  }) : utc}</time>;
+    ...(!timeOnly && {month:"short",day:"numeric",year:"numeric",second:"2-digit"} as const),
+    hour:"numeric",minute:"2-digit",timeZoneName:"short"
+  }) : initialTime(date,timeOnly)}</time>;
 }
 
 export function PersonalTimer({name}:{name:string}) {
@@ -47,7 +60,7 @@ export function PersonalTimer({name}:{name:string}) {
 }
 
 type Report = {id:string;date:string;title:string;url:string;status:string};
-export function ResetWatch({built,known}:{built:string;known:string[]}) {
+export function ResetWatch({built,known,quiet=false}:{built:string;known:string[];quiet?:boolean}) {
   const [updates,setUpdates] = useState<Report[]>([]);
   const [checked,setChecked] = useState(built);
   const [failed,setFailed] = useState(false);
@@ -72,10 +85,11 @@ export function ResetWatch({built,known}:{built:string;known:string[]}) {
     document.addEventListener("visibilitychange",check);
     return ()=>{closed=true;clearInterval(timer);document.removeEventListener("visibilitychange",check);};
   },[built,known]);
+  if (quiet && !updates.length) return null;
   return <div aria-live="polite" className="mt-3 text-sm text-muted">
-    {failed?"Refresh unavailable · Last feed":"Last feed update"} · <ResetClock iso={checked} />
+    {quiet ? "New reset report" : <>{failed?"Refresh unavailable · Last feed":"Last feed update"} · <ResetClock iso={checked} /></>}
     {updates.map(r=><a key={r.id} className="card mt-2 block p-3 font-bold text-accent" href={r.url}>{r.title} · <ResetClock iso={r.date}/> →</a>)}
-    {updates.length>0 && <button className="mt-2 underline" onClick={()=>location.reload()}>Refresh dashboard</button>}
+    {updates.length>0 && <button className="mt-2 underline" onClick={()=>location.reload()}>{quiet ? "Refresh updates" : "Refresh dashboard"}</button>}
   </div>;
 }
 

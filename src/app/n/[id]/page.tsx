@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NOW, companyBySlug, pageId, pagePath, resetHistory } from "@/lib/data";
 import { isIndexablePage, pageById, pageItems, related } from "@/lib/pages";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, fmtResetDate } from "@/lib/format";
 import { Logo } from "@/components/Logo";
 import { pairs } from "@/lib/pairs";
 import { ReaderPanel } from "@/components/community/ReaderPanel";
@@ -94,7 +94,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
       </nav>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full border px-2.5 py-0.5 font-bold uppercase tracking-wider" style={{ color: tone, borderColor: `color-mix(in srgb, ${tone} 55%, transparent)`, background: `color-mix(in srgb, ${tone} 10%, transparent)` }}>{p.badge}</span>
-        <span className="text-faint">{p.kind === "reset" ? <>Posted <ResetClock iso={p.date} /></> : fmtDate(p.date)} · <TimeAgo iso={p.date} built={NOW} /></span>
+        <span className="text-faint">{p.kind === "reset" ? <>Posted <ResetClock iso={p.date} /></> : <>{fmtDate(p.date)} · <TimeAgo iso={p.date} built={NOW} /></>}</span>
       </div>
       <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{p.headline}</h1>
       {p.dek && <p className="mt-3 text-lg text-muted">{p.dek}</p>}
@@ -104,12 +104,12 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         </Link>
       )}
 
-      {p.kind === "reset" && <p className="mt-2 text-xs text-muted">The local timestamp is the public report time. Dates in the archive use UTC. Individual accounts may update at different times.</p>}
+      {p.kind === "reset" && <p className="mt-2 text-xs text-muted">The local timestamp is the public report time. Report dates and day counts use Eastern time (ET). Individual accounts may update at different times.</p>}
       {p.kind === "reset" && <p className="mt-4 text-sm"><Link className="font-bold text-accent hover:underline" href={resetHub.href}>Check the latest status in the {resetHub.name} →</Link></p>}
 
       {neighbors.length > 0 && <nav aria-label="Reset history" className="mt-4 grid gap-2 sm:grid-cols-2">
         {neighbors.map(({ label, event }) => <Link href={event.url} key={event.id} className="card p-3 hover:border-accent">
-          <span className="block text-xs text-muted">{label} · {fmtDate(event.date)}</span>
+          <span className="block text-xs text-muted">{label} · {fmtResetDate(event.date)}</span>
           <span className="mt-1 block text-sm font-semibold">{event.title}</span>
         </Link>)}
       </nav>}
@@ -166,7 +166,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
             {more.map((x) => (
               <li key={x.id}>
                 <Link href={pagePath(x.id)} className="flex items-baseline gap-3 p-3 hover:bg-chip">
-                  <span className="w-14 shrink-0 text-[11px] font-bold uppercase tracking-wider text-faint">{fmtDate(x.date, false)}</span>
+                  <span className="w-14 shrink-0 text-[11px] font-bold uppercase tracking-wider text-faint">{x.kind === "reset" ? fmtResetDate(x.date, false) : fmtDate(x.date, false)}</span>
                   <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{x.headline}</span>
                   <span className="shrink-0 text-[11px] font-bold text-muted">{x.badge}</span>
                 </Link>

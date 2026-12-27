@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export type Tab = { href: string; label: string; logo?: string; mono?: string };
 
 const NAV = [
-  { href: "/", label: "Today" },
+  { href: "/", label: "Live" },
   { href: "/models/", label: "Models" },
   { href: "/compare/", label: "Compare" },
   { href: "/releases/", label: "Releases", desktop: true },

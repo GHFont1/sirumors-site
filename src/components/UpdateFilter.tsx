@@ -7,6 +7,7 @@ const PILLS = [
   { k: "rumor", label: "Rumors" },
   { k: "breaking", label: "Breaking" },
   { k: "reset", label: "Resets" },
+  { k: "news", label: "News" },
   { k: "official", label: "From the labs" },
   { k: "update", label: "Tool updates" },
 ];

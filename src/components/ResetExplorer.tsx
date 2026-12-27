@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { daysBetween, resetDay } from "@/lib/format";
 import { ResetClock } from "./ResetClock";
 import type { XReset } from "@/lib/data";
 
@@ -12,9 +13,12 @@ export function ResetExplorer({items}: {items: Item[]}) {
   const [type, setType] = useState("");
   const [plan, setPlan] = useState("");
   const [limit, setLimit] = useState(12);
-  const filtered = items.filter(r => (!product || product === r.product) && (!type || type === kind(r)) && (!plan || (plan === "unspecified" ? !r.audience : plan === r.audience)));
-  const times = filtered.filter(r=>r.status==="done" && !r.banked && !r.partial).map(r=>Date.parse(r.date));
-  const days = times.slice(1).map((at,i)=>Math.round((times[i]-at)/86400000)).sort((a,b)=>a-b);
+  // Product families include named plans. The audience selector still
+  // distinguishes a Plus-only notice from one with unspecified eligibility.
+  const family = (r: Item) => /^ChatGPT( |$)/.test(r.product) ? "ChatGPT & Codex" : r.product;
+  const filtered = items.filter(r => (!product || product === family(r)) && (!type || type === kind(r)) && (!plan || (plan === "unspecified" ? !r.audience : plan === r.audience)));
+  const times = filtered.filter(r=>r.status==="done" && !r.banked && !r.partial).map(r=>resetDay(r.date));
+  const days = times.slice(1).map((at,i)=>daysBetween(at,times[i])).sort((a,b)=>a-b);
   function select(label:string,value:string,set:(v:string)=>void,options:string[]){
     return <label className="min-w-0 text-xs font-semibold text-muted">{label}
       <select value={value} onChange={e=>{set(e.target.value);setLimit(12)}} className="mt-1 block w-full rounded-lg border border-line bg-surface p-2 text-sm text-text">
@@ -25,7 +29,7 @@ export function ResetExplorer({items}: {items: Item[]}) {
   }
   return <div className="card p-4">
     <div className="grid gap-3 sm:grid-cols-3">
-      {select("Product",product,setProduct,items.map(r=>r.product))}
+      {select("Product",product,setProduct,items.map(family))}
       {select("Audience named in report",plan,setPlan,items.map(r=>r.audience || "unspecified"))}
       {select("Event",type,setType,items.map(kind))}
     </div>
@@ -34,7 +38,7 @@ export function ResetExplorer({items}: {items: Item[]}) {
       {(product || type || plan) && <button className="text-accent underline" onClick={()=>{setProduct("");setPlan("");setType("");setLimit(12)}}>Clear filters</button>}
     </div>
     {(product || plan && plan!=="unspecified") && days.length>=3 && <p className="mt-2 text-sm text-muted">
-      Across {times.length} matching resets the time between reports ranged from {days[0]} to {days.at(-1)} days, rounded to the nearest day. Banked credits and partial refills are excluded.
+      Across {times.length} matching resets the time between reports ranged from {days[0]} to {days.at(-1)} calendar days (ET). Banked credits and partial refills are excluded.
     </p>}
     <ol className="divide-y divide-line">
       {filtered.slice(0,limit).map(r=><li key={r.id} className="py-4">

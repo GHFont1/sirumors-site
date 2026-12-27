@@ -1,6 +1,6 @@
 import { AnnouncedReset, PersonalTimer, ResetClock } from "./ResetClock";
 import { xresetsAt } from "@/lib/data";
-import { fmtDate } from "@/lib/format";
+import { fmtResetDate } from "@/lib/format";
 import { resetFacts, resetFaq, resetQA } from "@/lib/resetSeo";
 import { Section } from "./Blocks";
 import { NotifyButton } from "./NotifyButton";
@@ -24,7 +24,7 @@ export function ResetStatus({ lab = "openai", name }: { lab?: Lab; name: string 
       </details>
       {banked && <a className="text-sm text-accent hover:underline" href={banked.url}>Last banked credit · <ResetClock iso={banked.date} /></a>}
       {nextBy ? <AnnouncedReset iso={nextBy} /> : coming ? <span className="text-sm font-bold text-accent">Reset announcement posted <ResetClock iso={coming.announcedAt || coming.date} /></span>
-        : nextGuess ? <span className="text-sm text-muted">Next likely around {fmtDate(nextGuess, false)} (estimate, UTC)</span> : <span className="text-sm text-muted">No confirmed next reset time</span>}
+        : nextGuess ? <span className="text-sm text-muted">Next likely around {fmtResetDate(nextGuess, false)} (estimate)</span> : <span className="text-sm text-muted">No confirmed next reset time</span>}
       <span className="w-full pt-1 sm:w-auto"><NotifyButton topic={lab === "anthropic" ? "claude" : "codex"} name={name} /></span>
       {xresetsAt && <p className="w-full text-xs text-muted">Feed updated <ResetClock iso={xresetsAt}/> · <a className="underline" href={lab === "openai" ? "/codex/#history" : "/claude/#history"}>View {name} history</a></p>}
       <p className="text-xs text-muted">Push alerts cover all tracked {lab === "openai" ? "OpenAI" : "Claude"} plans. For your own account, set a calendar reminder below.</p>

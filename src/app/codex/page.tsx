@@ -3,7 +3,7 @@ import { resetFacts, resetSnippet } from "@/lib/resetSeo";
 import { ResetQuestions, ResetStatus } from "@/components/ResetAnswers";
 import { NOW, repos, resetHistory, stories } from "@/lib/data";
 import { ResetList } from "@/components/Boards";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, fmtResetDate } from "@/lib/format";
 import { Section, Stat } from "@/components/Blocks";
 import { Bars } from "@/components/Charts";
 import { StoryList } from "@/components/Story";
@@ -43,7 +43,7 @@ export default function CodexPage() {
       <ResetStatus name="Codex" />
 
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Latest reset report" value={hours == null ? "—" : hours < 24 ? `${Math.max(1, Math.round(hours))}h ago` : `${Math.round(hours / 24)}d ago`} sub={last ? `${fmtDate(last.date)} · @${last.by}` : "None found yet"} tone="accent" />
+        <Stat label="Latest reset report" value={hours == null ? "—" : hours < 24 ? `${Math.max(1, Math.round(hours))}h ago` : `${Math.round(hours / 24)}d ago`} sub={last ? `${fmtResetDate(last.date)} · @${last.by}` : "None found yet"} tone="accent" />
         <Stat label="Typical gap" value={typicalGap ? `~${typicalGap}d` : "—"} sub="Between OpenAI reports" />
         <Stat label="Codex CLI releases, 30 days" value={codexStable.filter((r) => NOW - Date.parse(r.date) < 30 * 86400000).length} sub={`${codex?.releases.length ?? 0} total incl. pre-releases`} />
         <Stat label="Latest Codex CLI" value={latest ? latest.tag.replace(/^rust-v|^v/, "v") : "—"} sub={latest ? <TimeAgo iso={latest.date} built={NOW} /> : ""} />

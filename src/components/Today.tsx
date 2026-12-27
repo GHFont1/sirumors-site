@@ -6,7 +6,8 @@ import { useAuth } from "@/components/auth/AuthProvider";
 type StoryKeys={date:string; kind:string; follows:string[]};
 const key="sir-favorites-v1";
 const visit="sir-home-visit";
-const tabs=[["all","Latest"],["following","Following"],["new","Since last visit"],["reset","Resets"],["release","Releases"],["rumor","Rumors"],["breaking","Breaking"]];
+const tabs=[["all","All"],["reset","Resets"],["release","Releases"],["rumor","Rumors"],["breaking","Breaking"],
+  ["official","From the labs"],["update","Tool updates"],["news","News"],["video","Videos"],["hot","Hot"]];
 const labels=["WebDev","Agent tasks","Writing","Images"];
 
 export function TaskSwitcher({children}:{children:ReactNode[]}){
@@ -49,11 +50,21 @@ export function BriefFeed({items,picks,children}:{items:StoryKeys[];picks:{id:st
   };
   const isNew=(u:StoryKeys)=>previous>0&&Date.parse(u.date)>previous;
   const followed=(u:StoryKeys)=>u.follows.some(k=>local.includes(k)||follows.has(k));
-  const show=(u:StoryKeys,i:number)=>tab==="all"?i>0:tab==="following"?followed(u):tab==="new"?isNew(u):u.kind===tab;
+  const visible=items.map((u,i)=>({u,i})).filter(({u})=>
+    tab==="all" || (tab==="following" ? followed(u) : tab==="new" ? isNew(u) : u.kind===tab));
+  const dateLabel = new Intl.DateTimeFormat("en-US", {
+    timeZone: ready ? undefined : "America/New_York", weekday:"long",month:"long",day:"numeric",year:"numeric"
+  });
+  const days=visible.map(({u})=>dateLabel.format(new Date(u.date)));
+  const filters=tabs.filter(([id])=>id==="all" || items.some(u=>u.kind===id));
   return <div>
-    {tab==="all"&&children[0]}
-    <div className="my-4 flex flex-wrap gap-1" aria-label="Filter updates">{tabs.map(([id,label])=>
-      <button key={id} aria-pressed={id===tab} className="rounded-lg px-2.5 py-2 text-[13px] max-[365px]:px-1.5 max-[365px]:text-[12px] font-semibold text-muted hover:bg-chip aria-pressed:bg-chip aria-pressed:text-accent" onClick={()=>setTab(id)}>{label}{id==="new"&&previous>0?" · "+items.filter(isNew).length:""}</button>)}</div>
+    <div className="mb-3 flex sm:flex-wrap gap-1.5 max-sm:overflow-x-auto no-scrollbar" role="group" aria-label="Filter updates">
+      {[...filters,["following","Following"],["new","Since last visit"]].map(([id,label])=>
+        <button key={id} type="button" aria-pressed={id===tab} onClick={()=>setTab(id)}
+          className="shrink-0 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-semibold text-muted hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-text">
+          {label}{id==="new"&&previous>0?" · "+items.filter(isNew).length:""}
+        </button>)}
+    </div>
     {tab==="following"&&<section className="card mb-4 p-4">
       <h2 className="text-lg font-bold">Follow your tools</h2>
       <p className="mt-1 text-sm text-muted">These picks stay {saved?"on this browser":"until the page closes"}. Your <a href="/me/" className="underline">account follows</a> also appear here.</p>
@@ -65,7 +76,12 @@ export function BriefFeed({items,picks,children}:{items:StoryKeys[];picks:{id:st
       </label>
     </section>}
     {tab==="new"&&previous>0&&<p className="mb-3 text-sm text-muted">Published since {new Date(previous).toLocaleString()} · Up to 14 days of highlights</p>}
-    {!items.some(show)&&<p className="card p-4 text-sm text-muted">{tab==="new"&&!previous?"Your next visit will show what changed since today.":tab==="following"&&!local.length&&!follows.size?"Choose a topic above to build your feed.":"No matching highlights in the past 14 days."} <a href="/news/" className="underline">Browse all news</a></p>}
-    <div className="divide-y divide-line border-t border-line">{items.map((u,i)=>show(u,i)?<div key={i}>{children[i]}</div>:null)}</div>
+    {!visible.length&&<p className="card p-4 text-sm text-muted">{tab==="new"&&!previous?"Your next visit will show what changed since today.":tab==="following"&&!local.length&&!follows.size?"Choose a topic above to build your feed.":"No matching highlights in the past 14 days."} <a href="/news/" className="underline">Browse all news</a></p>}
+    <div className="space-y-3">{visible.map(({i},j)=><div key={i}>
+      {days[j]!==days[j-1] && <h3 className="mb-2 mt-5 flex items-center gap-3 text-sm font-bold text-muted">
+        {days[j]}<span className="h-px flex-1 bg-line" />
+      </h3>}
+      {children[i]}
+    </div>)}</div>
   </div>;
 }
