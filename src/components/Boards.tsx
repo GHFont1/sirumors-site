@@ -62,12 +62,10 @@ export function MarketCard({ m, rows = 4 }: { m: Market; rows?: number }) {
   );
 }
 
-/** A ranking board: the #1 model big, the chasers with gap bars. */
+/** Use the board’s own units throughout. */
 export function RankBoard({ b, rows = 5, compactCard = false }: { b: Board; rows?: number; compactCard?: boolean }) {
   const [first, ...rest] = b.top;
   const shown = rest.slice(0, rows - 1);
-  const low = Math.min(...b.top.slice(0, rows).map((r) => r.rating));
-  const span = Math.max(1, first.rating - low);
   const c = first.company ? companyBySlug(first.company) : undefined;
   const held = b.leaderSince ? daysBetween(b.leaderSince, NOW) : null;
   return (
@@ -76,7 +74,7 @@ export function RankBoard({ b, rows = 5, compactCard = false }: { b: Board; rows
       <div className="mt-2 flex items-center gap-3">
         <Logo slug={c?.slug} name={c?.name ?? first.org} size={compactCard ? 34 : 42} />
         <div className="min-w-0">
-          <div className={`truncate font-extrabold tracking-tight ${compactCard ? "text-lg" : "text-xl"}`}>👑 {first.model}</div>
+          <div className={`break-words font-extrabold tracking-tight ${compactCard ? "text-lg" : "text-xl"}`}>{first.raw}</div>
           <div className="text-xs text-muted">
             {c?.name ?? first.org} · <span className="tabular font-semibold">{first.rating} {b.unit}</span>
             {held != null && held >= 2 ? ` · #1 for ${held}d` : b.prevLeader ? ` · new #1, passed ${b.prevLeader}` : ""}
@@ -91,11 +89,8 @@ export function RankBoard({ b, rows = 5, compactCard = false }: { b: Board; rows
               <li key={r.raw} className="flex items-center gap-2.5 text-sm">
                 <span className="tabular w-4 text-xs font-bold text-faint">{i + 2}</span>
                 <Logo slug={rc?.slug} name={rc?.name ?? r.org} size={18} />
-                <span className="w-36 truncate font-semibold sm:w-40">{r.model}</span>
-                <span className="relative h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-chip">
-                  <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${12 + 88 * ((r.rating - low) / span)}%`, background: "var(--accent)", opacity: 0.7 }} />
-                </span>
-                <span className="tabular w-12 text-right text-xs text-muted">−{Math.round((first.rating - r.rating) * 10) / 10}</span>
+                <span className="min-w-0 flex-1 font-semibold">{r.raw}</span>
+                <span className="tabular text-right text-sm text-muted">{r.rating}</span>
               </li>
             );
           })}
@@ -112,34 +107,32 @@ export function RecentFrontierLaunches({compact = false}: {compact?: boolean}) {
       <Logo slug={m.company ?? undefined} name={m.orgName} size={30} />
       <span className="min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-wider text-accent">{NOW - Date.parse(m.launched!) < 7 * 86400000 ? "New" : "Released"} · {fmtDate(m.launched!,false)}</span>
         <strong className="block text-base">{m.model}</strong>
-        <span className="block text-xs text-muted">{m.rank ? `Ranked #${m.rank}` : "Awaiting a ranking"} · Compare →</span>
+        <span className="block text-xs text-muted">{m.rank ? `Combined #${m.rank}` : m.boards.agent ? `Agents #${m.boards.agent.pos} · No coding result` : m.boards.coding ? `Coding #${m.boards.coding.pos} · No agent result` : "Awaiting results"} · Compare →</span>
       </span>
     </a>)}
-    <p className="mt-3 text-xs text-muted">Arena · Coding {comparisonDates.coding && fmtDate(comparisonDates.coding,false)} · Agents {comparisonDates.agent && fmtDate(comparisonDates.agent,false)}</p>
+    <p className="mt-3 text-xs text-muted">Arena · WebDev {comparisonDates.coding && fmtDate(comparisonDates.coding,false)} · Agents {comparisonDates.agent && fmtDate(comparisonDates.agent,false)}</p>
+    <a href="/models/#method" className="mt-1 inline-block text-xs font-bold hover:underline"><span className="text-accent">How the ranking works →</span></a>
   </div>;
 }
 
 export function FrontierList({ items, limit = 10 }: { items: FrontierModel[]; limit?: number }) {
   if (!items.length) return <p className="py-3 text-sm text-muted">Rankings are loading.</p>;
   return (
-    <ol className="space-y-0.5">
-      {items.slice(0, limit).map((m) => {
-        const co = m.company ? companyBySlug(m.company) : undefined;
-        return (
-          <li key={m.slug}>
-            <Link href={`/models/${m.slug}/`} className="flex items-center gap-2.5 rounded-lg p-1.5 hover:bg-chip">
-              <span className={`tabular w-5 text-right text-sm font-extrabold ${m.rank === 1 ? "" : "text-faint"}`} style={m.rank === 1 ? { color: "var(--accent-2)" } : undefined}>{m.rank}</span>
-              <Logo slug={co?.slug} name={m.orgName} size={26} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold">{m.rank === 1 ? "👑 " : ""}{m.model}</span>
-                <span className="block truncate text-[11px] text-muted">{co?.name ?? m.orgName}</span>
-              </span>
-              <span className="tabular text-xs font-bold text-muted">{Math.round(m.score)}</span>
-              <span aria-hidden className="text-faint">›</span>
-            </Link>
-          </li>
-        );
-      })}
+    <ol className="divide-y divide-line">
+      {items.slice(0, limit).map(m => (
+        <li key={m.slug} className="break-inside-avoid">
+          <Link href={`/models/${m.slug}/#benchmarks`} className="group flex items-center gap-2.5 rounded-lg px-1 py-2.5 hover:bg-chip">
+            <span className="tabular w-5 shrink-0 text-right text-sm font-bold text-muted">{m.rank}</span>
+            <Logo slug={m.company ?? undefined} name={m.orgName} size={26} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-bold group-hover:underline">{m.model}</span>
+              <span className="tabular block text-xs text-muted">Coding #{m.boards.coding.pos} · Agents #{m.boards.agent.pos}</span>
+            </span>
+            <span className="sr-only">View benchmarks</span>
+            <span aria-hidden className="text-accent">→</span>
+          </Link>
+        </li>
+      ))}
     </ol>
   );
 }
@@ -253,10 +246,9 @@ export function LabList({ items }: { items: FrontierModel[] }) {
     <ol className="space-y-1">
       {items.map((m, i) => {
         const co = m.company ? companyBySlug(m.company) : undefined;
-        const inList = m.rank <= 40;
         return (
           <li key={m.slug}>
-            <Link href={inList ? `/models/${m.slug}/` : "/models/"} className="flex items-center gap-3 rounded-lg p-2 hover:bg-chip">
+            <Link href={`/models/${m.slug}/#benchmarks`} className="flex items-center gap-3 rounded-lg p-2 hover:bg-chip">
               <span className="tabular w-5 text-right text-sm font-extrabold text-faint">{i + 1}</span>
               <Logo slug={co?.slug} name={m.orgName} size={30} />
               <span className="min-w-0 flex-1">

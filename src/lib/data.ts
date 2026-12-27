@@ -149,13 +149,20 @@ export const xresetsAt = xresetsData.fetchedAt ?? "";
 const historyData = load<{ days: Record<string, DayCounts> }>("history.json", { days: {} });
 export type RankRow = { model: string; raw: string; org: string; company: string | null; rating: number; votes: number; rank: number };
 /** One model on the frontier list: scored on the coding and agent boards (scripts/frontier.mjs); overall and hard-prompt placings are display only. */
-export type FrontierModel = { rank: number; slug: string; model: string; org: string; orgName: string; company: string | null; open: boolean; score: number; boards: Record<string, { pos: number; rating: number; votes: number }> };
+export type BoardResult = {
+  pos: number; rating: number; votes: number; raw?: string; value?: number;
+  lower?: number; upper?: number; points?: number;
+};
+type Scale = { top: number; zero: number; zeroPosition: number; count: number };
+export type FrontierModel = { rank: number; slug: string; model: string; org: string; orgName: string; company: string | null; open: boolean; score: number; boards: Record<string, BoardResult> };
 export type Board = { id: string; label: string; blurb: string; unit: string; published: string; top: RankRow[]; leaderSince?: string; prevLeader?: string | null };
 export type Outcome = { name: string; yes: number; change: number | null; volume: number };
 export type Market = { id: string; slug: string; title: string; url: string; image: string | null; volume: number; volume24h: number; endDate: string | null; binary: boolean; outcomes: Outcome[]; priority: number };
-const rankingsData = load<{ generatedAt?: string; published?: string; boards: Board[]; benchmarkRows?: FrontierModel[]; frontier?: FrontierModel[]; labs?: FrontierModel[] }>("rankings.json", { boards: [] });
-export const frontier = rankingsData.frontier ?? [];
-export const benchmarkRows = rankingsData.benchmarkRows ?? frontier;
+const rankingsData = load<{ generatedAt?: string; published?: string; boards: Board[]; scales?: Record<string, Scale>; partial?: Omit<FrontierModel, "rank" | "score">[]; benchmarkRows?: FrontierModel[]; frontier?: FrontierModel[]; labs?: FrontierModel[] }>("rankings.json", { boards: [] });
+export const frontier = rankingsData.benchmarkRows ?? rankingsData.frontier ?? [];
+export const scales = rankingsData.scales ?? {};
+export const partialResults = rankingsData.partial ?? [];
+export const rankingsAt = rankingsData.generatedAt;
 type HistoricalModel = FrontierModel & { asOf: string };
 type PageArchive = { pages: PageItem[]; models: HistoricalModel[] };
 // Never silently replace a damaged archive with an empty snapshot.

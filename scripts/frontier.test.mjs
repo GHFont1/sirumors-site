@@ -1,7 +1,7 @@
 // node --test scripts/frontier.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { frontierList } from "./frontier.mjs";
+import { frontierList, frontierResults } from "./frontier.mjs";
 
 const row = (model_name, rating, category = "overall") => ({ model_name, organization: "lab", license: "Proprietary", rating, vote_count: 1000, category });
 // 25 filler models per board so the zero point (20th place) is realistic.
@@ -49,4 +49,36 @@ test("variants collapse to the best one and a model must be on both scored board
   assert.equal(list.filter((m) => m.model === "Worker").length, 1);
   assert.equal(list.find((m) => m.model === "Worker").boards.coding.rating, 1822);
   assert.equal(list.find((m) => m.model === "Chatter"), undefined);
+});
+
+test("retain the best tested setting, sample, bounds and exact calculation inputs", () => {
+  const c = cache();
+  Object.assign(c.webdev[0], {rating_lower: 1810, rating_upper: 1840});
+  Object.assign(c.agent[0], {vote_count: 4321, score_ci_lower: .25, score_ci_upper: .30});
+  const {ranked, scales} = frontierResults(c);
+  const {coding, agent, overall} = ranked[0].boards;
+  assert.equal(coding.raw, "Worker (xHigh)");
+  assert.deepEqual([coding.lower, coding.upper], [1810, 1840]);
+  assert.equal(agent.raw, "Worker (Max)");
+  assert.deepEqual([agent.lower, agent.upper, agent.votes], [25, 30, 4321]);
+  assert.equal(overall.points, undefined);
+  assert.equal(scales.coding.zeroPosition, 20);
+  for (const m of ranked) {
+    const points = ["coding", "agent"].map(id => {
+      const {top, zero} = scales[id];
+      return Math.max(-50, 100 * (m.boards[id].value - zero) / (top - zero));
+    });
+    assert.equal(Math.round(5 * (points[0] + points[1])) / 10, m.score);
+  }
+});
+
+test("keep a lone agent result outside the top eight without assigning a combined rank", () => {
+  const c = cache();
+  c.agent.push(row("New arrival (High)", 5.7));
+  const {ranked, partial} = frontierResults(c);
+  const arrival = partial.find(m => m.model === "New Arrival");
+  assert.equal(ranked.some(m => m.model === "New Arrival"), false);
+  assert.equal(arrival.rank, undefined);
+  assert.ok(arrival.boards.agent.pos > 8);
+  assert.equal(arrival.boards.coding, undefined);
 });

@@ -1,4 +1,4 @@
-import { companies, topics, generatedAt, xresetsAt, resetHistory, frontier, boardsPublished, releaseLines, pageId } from "@/lib/data";
+import { companies, topics, generatedAt, xresetsAt, resetHistory, frontier, board, boardsPublished, releaseLines, pageId } from "@/lib/data";
 import { isIndexablePage, pageItems } from "@/lib/pages";
 export const dynamic = "force-static";
 
@@ -16,5 +16,5 @@ export function GET() {
   const names = Object.fromEntries([...companies,...topics].map(x=>[x.slug,x.name]));
   const estimates = releaseLines.filter(l=>!l.retired && !l.stale && l.expectedNext && l.lastRelease)
     .map(l=>({name:l.name,last:l.lastRelease,next:l.expectedNext,gap:l.medianGapDays}));
-  return Response.json({schema:1,generatedAt,xresetsAt,boardsPublished,stories,resets,names,models:frontier,estimates});
+  return Response.json({schema:1,generatedAt,xresetsAt,boardsPublished,stories,resets,names,boardDates:{coding:board("coding")?.published,agent:board("agent")?.published},models:frontier.slice(0,40),estimates});
 }

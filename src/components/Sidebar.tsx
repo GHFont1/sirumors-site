@@ -24,8 +24,9 @@ export function Sidebar() {
   const odds = markets[0];
   return (
     <aside className="space-y-4">
-      <Side title="Best frontier models" href="/models/" linkLabel="Full ranking">
+      <Side title="Coding & agent rankings" href="/models/" linkLabel="Full ranking">
         <RecentFrontierLaunches compact />
+        <p className="mb-1 text-xs text-muted">Select a model to see its benchmarks.</p>
         <FrontierList items={frontier} limit={10} />
       </Side>
 

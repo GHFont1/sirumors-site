@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parquetReadObjects } from "hyparquet";
-import { ORG, base, pretty, frontierList } from "./frontier.mjs";
+import { ORG, base, pretty, frontierResults } from "./frontier.mjs";
 
 const DATA = process.argv.includes("--data") ? process.argv[process.argv.indexOf("--data") + 1] : "data";
 const log = (...a) => console.log("[boards]", ...a);
@@ -61,8 +61,8 @@ async function fetchBoardRows(cfg) {
 
 // ---------- Rankings ----------
 const BOARDS = [
-  { id: "overall", label: "Best AI model", blurb: "Overall text Arena", cfg: "text", cat: "overall" },
-  { id: "coding", label: "Best for coding", blurb: "WebDev Arena", cfg: "webdev", cat: "overall" },
+  { id: "overall", label: "Best in chat", blurb: "Overall text Arena", cfg: "text", cat: "overall" },
+  { id: "coding", label: "Web development", blurb: "WebDev Arena", cfg: "webdev", cat: "overall" },
   { id: "agent", label: "Best agent", blurb: "Agent Arena", cfg: "agent", cat: "overall" },
   { id: "open", label: "Best open model", blurb: "Overall text, open weights only", cfg: "text", cat: "overall", open: true },
   { id: "hard", label: "Best for hard problems", blurb: "Hard prompts", cfg: "text", cat: "hard_prompts" },
@@ -82,23 +82,23 @@ async function rankings() {
     try {
       if (!cache[b.cfg]) {
         const rawRows = await fetchBoardRows(b.cfg);
-        // Most boards report an Elo-style rating; the agent board reports a win score (0 to 1).
+        // Most boards report an Arena rating; the agent aggregate reports an IPS score.
         cache[b.cfg] = rawRows
-          .map((r) => ({ ...r, rating: r.rating != null ? Number(r.rating) : Number(r.score) * 100, rank: Number(r.rank), vote_count: Number(r.vote_count ?? r.session_count ?? 0) }));
+          .map((r) => ({ ...r, rating: b.cfg === "agent" ? (r.score == null ? NaN : Number(r.score) * 100) : Number(r.rating ?? NaN), rank: Number(r.rank), vote_count: Number(r.vote_count ?? r.session_count ?? 0) }));
       }
-      const rows = cache[b.cfg].filter((r) => r.category === b.cat && (!b.open || !/proprietary/i.test(r.license ?? "")))
+      const rows = cache[b.cfg].filter((r) => r.category === b.cat && Number.isFinite(r.rating) && (!b.open || !/proprietary/i.test(r.license ?? "")))
         .sort((x, y) => y.rating - x.rating);
       const seen = new Set();
       const top = [];
       for (const r of rows) {
-        const k = base(r.model_name);
+        const k = base(r.model_name).replace(/-search$/, "");
         if (seen.has(k)) continue;
         seen.add(k);
-        top.push({ model: pretty(r.model_name), raw: r.model_name, org: String(r.organization ?? "").toLowerCase(), company: ORG[String(r.organization ?? "").toLowerCase()] ?? null, rating: b.cfg === "agent" ? Math.round(r.rating * 10) / 10 : Math.round(r.rating), votes: r.vote_count, rank: r.rank });
+        top.push({ model: pretty(r.model_name), raw: r.model_name, org: String(r.organization ?? "").toLowerCase(), company: ORG[String(r.organization ?? "").toLowerCase()] ?? null, rating: b.cfg === "agent" ? Math.round(r.rating * 10) / 10 : Math.round(r.rating), votes: r.vote_count, rank: top.length + 1 });
         if (top.length === 8) break;
       }
       if (top.length) {
-        boards.push({ id: b.id, label: b.label, blurb: b.blurb, unit: b.cfg === "agent" ? "score" : "Elo", published: rows[0]?.leaderboard_publish_date ?? "", top });
+        boards.push({ id: b.id, label: b.label, blurb: b.blurb, unit: b.cfg === "agent" ? "IPS × 100" : "rating", published: rows[0]?.leaderboard_publish_date ?? "", top });
         published = published > (rows[0]?.leaderboard_publish_date ?? "") ? published : rows[0]?.leaderboard_publish_date ?? "";
       }
     } catch (e) { log(`board ${b.id} failed: ${e.message}`); }
@@ -115,7 +115,12 @@ async function rankings() {
     b.leaderSince = h[h.length - 1].since;
     b.prevLeader = h.length > 1 ? h[h.length - 2].model : null;
   }
-  const all = frontierList(cache);
+  const { ranked: all, scales, partial } = frontierResults(cache);
+  for (const id of ["coding", "agent"]) {
+    const scale = scales[id];
+    if (!scale || scale.zeroPosition < 20 || scale.top <= scale.zero)
+      throw new Error("Insufficient rating spread or missing top 20 on " + id);
+  }
   if (all.length < 5) throw new Error("Insufficient matched coding and agent results");
   for (const id of ["coding","agent"]) {
     const date = boards.find(b => b.id === id)?.published;
@@ -126,7 +131,7 @@ async function rankings() {
   // rest show where they stand even when they are outside the top ten.
   const seenOrg = new Set();
   const labs = all.filter((m) => !seenOrg.has(m.org) && seenOrg.add(m.org));
-  write("rankings.json", { generatedAt: new Date().toISOString(), published, source: "Arena (arena.ai) leaderboards via Hugging Face", boards, frontier, labs, history, benchmarkRows: all });
+  write("rankings.json", { generatedAt: new Date().toISOString(), published, source: "Arena (arena.ai) leaderboards via Hugging Face", boards, frontier, labs, history, benchmarkRows: all, scales, partial });
   log(`rankings: ${boards.length} boards, published ${published}`);
 }
 

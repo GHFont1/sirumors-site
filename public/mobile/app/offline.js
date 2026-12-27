@@ -1,5 +1,5 @@
-const version="si-mobile-a56f20c55cf5";
-const files=["/mobile/app/app.webmanifest","/mobile/app/icon.svg","/mobile/app/index.html","/mobile/app/install.js","/mobile/app/orbit.webp","/mobile/app/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","/mobile/app/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","/mobile/app/assets/index-DEQ-uTsy.js","/mobile/app/assets/index-DMqeBEiF.css","/mobile/app/assets/web-CR55gwSI.js","/mobile/app/assets/web-CfENJzWX.js","/mobile/app/assets/web-DkLNPn-w.js","/mobile/app/assets/web-SVpRwRva.js","/mobile/app/"];
+const version="si-mobile-4ba265e82569";
+const files=["/mobile/app/app.webmanifest","/mobile/app/icon.svg","/mobile/app/index.html","/mobile/app/install.js","/mobile/app/orbit.webp","/mobile/app/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","/mobile/app/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","/mobile/app/assets/index-CCBodPRP.js","/mobile/app/assets/index-fn6EvtPJ.css","/mobile/app/assets/web-CCJwo9BB.js","/mobile/app/assets/web-CHH9H9hQ.js","/mobile/app/assets/web-DSFZM9rF.js","/mobile/app/assets/web-DmOadgHs.js","/mobile/app/"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('si-mobile-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{

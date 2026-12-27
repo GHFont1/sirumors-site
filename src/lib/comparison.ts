@@ -1,4 +1,4 @@
-import { NOW, allReleases, benchmarkRows, boards, companyBySlug, frontier, labAnnouncements, type FrontierModel } from "./data";
+import { NOW, allReleases, partialResults, boards, companyBySlug, frontier, labAnnouncements, type FrontierModel } from "./data";
 
 type PickModel = Pick<FrontierModel, "slug" | "model" | "orgName" | "company" | "boards"> & {
   href: string; rank?: number; score?: number; launched?: string;
@@ -15,15 +15,11 @@ function include(model: string, company: string | null, orgName: string, date: s
     return;
   }
   const slug = model.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
-  const matched = benchmarkRows.find(m => key(m.model) === key(model));
-  if (matched) {
-    entries.set(key(model), { ...matched, launched: date, href });
-    return;
-  }
-  const partial: PickModel["boards"] = {};
+  const matched = partialResults.find(m => key(m.model) === key(model));
+  const partial: PickModel["boards"] = {...matched?.boards};
   for (const b of boards) {
     const row = b.top.find(r => key(r.model) === key(model));
-    if (row) partial[b.id] = { pos: row.rank, rating: row.rating, votes: row.votes };
+    if (row && !partial[b.id]) partial[b.id] = { pos: row.rank, rating: row.rating, votes: row.votes };
   }
   entries.set(key(model), {slug, model, company, orgName, launched: date, href, boards: partial});
 }

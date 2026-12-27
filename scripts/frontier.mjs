@@ -28,6 +28,13 @@ const FLOOR = -0.5;
 
 /** cache: { text: rows, webdev: rows, agent: rows }, each row { model_name, organization, license, rating, vote_count, category }. */
 export function frontierList(cache) {
+  return frontierResults(cache).ranked;
+}
+
+// Keep each board's selected effort, uncertainty and anchors with the same snapshot
+// as the ranking. A single-board result is useful even before a model qualifies.
+export function frontierResults(cache) {
+  const scales = {};
   const models = new Map();
   for (const [id, cfg, cat] of SHOWN) {
     if (!cache[cfg]) continue;
@@ -42,15 +49,31 @@ export function frontierList(cache) {
     if (!list.length) continue;
     const top = list[0].r.rating;
     const zero = list[Math.min(ZERO_AT, list.length) - 1].r.rating;
+    if (SCORED.includes(id)) {
+      scales[id] = { top, zero, zeroPosition: Math.min(ZERO_AT, list.length), count: list.length };
+    }
     list.forEach(({ k, r }, i) => {
       const org = String(r.organization ?? "").toLowerCase();
       const m = models.get(k) ?? { slug: k.replace(/\./g, "-"), model: pretty(r.model_name), org, orgName: ORG_NAME[org] ?? String(r.organization ?? ""), company: ORG[org] ?? null, open: !/proprietary/i.test(r.license ?? ""), boards: {} };
-      m.boards[id] = { pos: i + 1, rating: cfg === "agent" ? Math.round(r.rating * 10) / 10 : Math.round(r.rating), votes: r.vote_count, norm: top > zero ? Math.max(FLOOR, (r.rating - zero) / (top - zero)) : 1 };
+      const agent = id === "agent";
+      const lower = agent ? r.score_ci_lower : r.rating_lower;
+      const upper = agent ? r.score_ci_upper : r.rating_upper;
+      const factor = agent ? 100 : 1;
+      const points = top > zero ? Math.max(FLOOR, (r.rating - zero) / (top - zero)) * 100 : 100;
+      m.boards[id] = {
+        pos: i + 1, rating: agent ? Math.round(r.rating * 10) / 10 : Math.round(r.rating),
+        votes: r.vote_count, raw: r.model_name, value: r.rating,
+        ...(Number.isFinite(lower) && Number.isFinite(upper) ? { lower: lower * factor, upper: upper * factor } : {}),
+        ...(SCORED.includes(id) ? { points } : {}),
+      };
       models.set(k, m);
     });
   }
-  return [...models.values()].filter((m) => SCORED.every((id) => m.boards[id]))
-    .map((m) => ({ ...m, score: Math.round(1000 * SCORED.reduce((a, id) => a + m.boards[id].norm, 0) / SCORED.length) / 10 }))
+  const rows = [...models.values()];
+  const ranked = rows.filter((m) => SCORED.every((id) => m.boards[id]))
+    .map((m) => ({ ...m, score: Math.round(10 * SCORED.reduce((a, id) => a + m.boards[id].points, 0) / SCORED.length) / 10 }))
     .sort((a, b) => b.score - a.score || a.boards.coding.pos + a.boards.agent.pos - (b.boards.coding.pos + b.boards.agent.pos))
-    .map((m, i) => ({ ...m, rank: i + 1, boards: Object.fromEntries(Object.entries(m.boards).map(([k, v]) => [k, { pos: v.pos, rating: v.rating, votes: v.votes }])) }));
+    .map((m, i) => ({ ...m, rank: i + 1 }));
+  const partial = rows.filter(m => !SCORED.every(id => m.boards[id]));
+  return { ranked, scales, partial };
 }

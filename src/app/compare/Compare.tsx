@@ -2,7 +2,19 @@
 import { useEffect, useState } from "react";
 import type { choices } from "@/lib/comparison";
 import { fmtDate } from "@/lib/format";
-const fields = [["coding","Coding"],["agent","Agents"],["overall","Chat"],["hard","Hard prompts"]];
+const fields = [
+  ["coding", "Coding · WebDev", "50%"],
+  ["agent", "Agents", "50%"],
+  ["overall", "Chat", "Reference only"],
+  ["hard", "Hard prompts", "Reference only"],
+];
+
+function rankingStatus({boards}: (typeof choices)[number]) {
+  if (!boards.coding && !boards.agent) return "Awaiting both results";
+  if (!boards.coding) return "Awaiting coding result";
+  if (!boards.agent) return "Awaiting agent result";
+  return "Awaiting a ranking";
+}
 export function Compare({models,first,second,dates}:{models:typeof choices;first:string;second:string;dates:Record<string,string>}) {
   const [ids, setIds] = useState([first,second]);
   const [copied,setCopied] = useState("");
@@ -28,18 +40,43 @@ export function Compare({models,first,second,dates}:{models:typeof choices;first
         }}>{models.map(x => <option value={x.slug} key={x.slug} disabled={ids[1-i]===x.slug}>{x.model}</option>)}</select>
         <a href={m.href} className="mt-4 block break-words text-base font-extrabold tracking-tight hover:text-accent sm:text-2xl">{m.model}</a>
         <p className="text-xs text-muted">{m.orgName}{m.launched && " · "+fmtDate(m.launched)}</p>
-        <p className="mt-3 text-sm font-bold text-accent">{m.rank ? `#${m.rank} · SI score ${m.score}` : "Awaiting a ranking"}</p>
+        {m.rank ? (
+          <a className="mt-3 inline-block text-sm font-bold hover:underline" href={`/models/${m.slug}/#benchmarks`}>
+            <span className="block">#{m.rank} combined</span>
+            <span className="text-accent">View benchmarks →</span>
+          </a>
+        ) : <p className="mt-3 text-sm font-semibold text-muted">{rankingStatus(m)}</p>}
       </div>)}
     </div>
-    {fields.map(([id,label]) => {
+    {fields.map(([id, label, weight]) => {
       const results = pair.map(m => m.boards[id]);
+      const agent = id === "agent";
       return <div key={id} className="border-t border-line">
-        <h2 className="flex justify-between gap-2 bg-chip px-3 py-2 text-sm font-bold sm:px-6">{label}<span className="text-xs font-normal text-muted">Arena · {dates[id] ? fmtDate(dates[id]) : "No data"}</span></h2>
-        <div className="grid grid-cols-2 divide-x divide-line">{results.map((r,i) => <div key={i} className="p-3 sm:px-6">
-          {r ? <><strong className="tabular text-xl" style={{color:results[1-i] && r.pos < results[1-i].pos ? "var(--good)" : undefined}}>#{r.pos}</strong><span className="ml-2 text-sm text-muted">{r.rating} {id==="agent"?"points":"Elo"}</span></> : <span className="text-sm text-muted">No result yet</span>}
-        </div>)}</div>
+        <h2 className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-chip px-3 py-2 text-sm font-bold sm:px-6">
+          <span>{label} <span className="ml-1 text-xs font-semibold text-muted">· {weight}</span></span>
+          <span className="text-xs font-normal text-muted">Arena · {dates[id] ? fmtDate(dates[id]) : "Date unavailable"}</span>
+        </h2>
+        <div className="grid grid-cols-2 divide-x divide-line">
+          {results.map((r, i) => <div key={i} className="min-w-0 p-3 sm:px-6 sm:py-4">
+            {r ? <>
+              <div className="tabular flex flex-wrap items-baseline gap-x-2">
+                <strong className="text-xl">#{r.pos}</strong>
+                <span className="text-sm font-semibold">{(r.value ?? r.rating).toFixed(agent ? 2 : 1)} {agent ? "IPS ×100" : "Arena rating"}</span>
+              </div>
+              {r.raw && <p className="mt-1 break-words text-sm">{r.raw}</p>}
+              <div className="tabular mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+                <span>{r.votes > 0 ? r.votes.toLocaleString("en-US") + (agent ? " sessions" : " votes") : "Sample size unavailable"}</span>
+                {r.lower != null && r.upper != null && <span>Confidence interval {r.lower.toFixed(agent ? 2 : 1)}–{r.upper.toFixed(agent ? 2 : 1)}</span>}
+              </div>
+            </> : <span className="text-sm text-muted">No result in this snapshot</span>}
+          </div>)}
+        </div>
       </div>;
     })}
+    <p className="border-t border-line px-3 py-3 text-xs leading-relaxed text-muted sm:px-6">
+      Each board shows the highest-rated setting for each model. Check the settings before comparing results.
+      Confidence intervals show the uncertainty in each estimate. A higher rank alone does not prove a meaningful difference.
+    </p>
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4">
       <a className="text-sm font-semibold text-accent" href="/models/">Full rankings →</a>
       <button className="rounded-lg bg-chip px-4 py-2 text-sm font-semibold" onClick={async()=>{try{await navigator.clipboard.writeText(location.origin+"/compare/#"+ids.join(","));setCopied("Link copied");}catch{location.hash=ids.join(",");setCopied("Copy the address bar link");}}}>{copied || "Copy comparison link"}</button>

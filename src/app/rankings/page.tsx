@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { boards, boardsPublished, frontier, labBest, markets } from "@/lib/data";
-import { fmtDate } from "@/lib/format";
+import { boards, frontier, labBest, markets } from "@/lib/data";
+
 import { Section } from "@/components/Blocks";
 import { RecentFrontierLaunches, FrontierList, LabList, MarketCard, RankBoard } from "@/components/Boards";
 
@@ -17,14 +17,14 @@ export default function RankingsPage() {
   return (
     <>
       <div className="kicker">SI Rankings</div>
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">The best AI models <span className="grad-text">right now</span></h1>
+      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">AI rankings <span className="grad-text">by task</span></h1>
       <p className="mt-1 max-w-2xl text-muted">
-        Who&apos;s #1 for everything, from millions of blind head-to-head votes on Arena{boardsPublished ? ` (updated ${fmtDate(boardsPublished)})` : ""}. Bars show how far each model trails the leader.
+        The combined ranking gives equal weight to Arena’s WebDev and agent results. The individual boards below show which models lead on each task.
       </p>
       <div className="mt-5"><RecentFrontierLaunches /></div>
       {!boards.length && <p className="card mt-6 p-6 text-sm text-muted">Rankings are loading. Check back shortly.</p>}
       {frontier.length > 0 && (
-        <Section title="Best frontier models" kicker="One list, in order" href="/models/" linkLabel="Full ranking">
+        <Section title="Coding & agents" kicker="Select a model for its benchmarks" href="/models/" linkLabel="Full ranking">
           <div className="card p-3 sm:columns-2 sm:gap-6"><FrontierList items={frontier} limit={10} /></div>
         </Section>
       )}
@@ -46,7 +46,7 @@ export default function RankingsPage() {
           {more.map((b) => <div key={b.id} id={b.id} className="scroll-mt-32"><RankBoard b={b} rows={4} /></div>)}
         </div>
       </Section>
-      <p className="mt-8 text-xs text-faint">Source: Arena (arena.ai) public leaderboards. Variants of one model (high, max, thinking) are shown once at their best score. Agent board scores are win rates, not Elo.</p>
+      <p className="mt-8 text-xs text-faint">Source: Arena (arena.ai) public leaderboards. Variants of one model (high, max, thinking) are shown once at their best score. The agent board shows the aggregate IPS score multiplied by 100.</p>
     </>
   );
 }

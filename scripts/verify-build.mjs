@@ -87,3 +87,28 @@ for (const r of xr.events.slice(0,5)) {
 }
 const liveResets = JSON.parse(readFileSync("out/data/reset-times.json", "utf8"));
 if (liveResets.latest[0]?.id !== xr.events[0]?.id || liveResets.at !== xr.fetchedAt) throw new Error("Reset dashboard feed mismatch");
+
+// The displayed placements and downloadable audit must come from the same snapshot.
+const evidence = JSON.parse(readFileSync("out/data/benchmarks.json", "utf8"));
+const ranked = rk.benchmarkRows ?? rk.frontier;
+if (evidence.ranked.length !== ranked.length || !htmlFor("models").includes('id="method"'))
+  throw new Error("Missing rankings or methodology");
+for (const [i, m] of ranked.entries()) {
+  const modelPage = htmlFor("models/" + m.slug);
+  const row = evidence.ranked[i];
+  if (row.slug !== m.slug || row.rank !== i + 1 || !modelPage.includes('id="benchmarks"') ||
+      !modelPage.includes('href="/data/benchmarks.json"') ||
+      (i < 10 && !home.includes(`href="/models/${m.slug}/#benchmarks"`)))
+    throw new Error("Missing benchmark evidence for " + m.slug);
+  const points = ["coding", "agent"].map(id => {
+    const {scale, published} = evidence.boards[id];
+    const result = row.boards[id];
+    if (!scale || !result.raw || !Number.isFinite(result.value) || result.pos !== m.boards[id].pos ||
+        published !== rk.boards.find(b => b.id === id)?.published)
+      throw new Error(`Invalid ${id} evidence for ${m.slug}`);
+    return Math.max(-50, (result.value - scale.zero) / (scale.top - scale.zero) * 100);
+  });
+  if (Math.round((points[0] + points[1]) * 5) / 10 !== m.score)
+    throw new Error("Calculation mismatch for " + m.slug);
+}
+console.log("Verified benchmark inputs and model links for", ranked.length, "models");

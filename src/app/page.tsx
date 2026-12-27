@@ -29,7 +29,7 @@ export default function Home() {
       {launches[0] && <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
         <span className="kicker">New release</span>
         <a href={launches[0].href} className="text-lg font-extrabold hover:text-accent">{launches[0].model}</a>
-        <span className="text-muted">{launches[0].rank ? `Ranked #${launches[0].rank}` : "Awaiting a ranking"}</span>
+        <span className="text-muted">{launches[0].rank ? `Coding & agents #${launches[0].rank}` : "Awaiting a ranking"}</span>
         <a className="font-bold text-accent sm:ml-auto" href={`/compare/#${launches[0].slug}`}>Compare models →</a>
       </div>}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] [&>*]:min-w-0">
