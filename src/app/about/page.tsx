@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NOW, meta } from "@/lib/data";
 import { TimeAgo } from "@/components/TimeAgo";
+import { RetailLink } from "@/components/site/RetailLink";
 import { Prose } from "@/components/site/Prose";
 
 export const metadata: Metadata = {
@@ -26,8 +27,9 @@ export default function AboutPage() {
       <h2>Rumors are rated, not presented as fact</h2>
       <p>Our <Link href="/rumors/#history">rumor archive</Link> separates reporting from verified outcomes. We show the earliest dated coverage available to us, name the evidence behind an assessment and keep corrections visible. Multiple stories may rely on the same source.</p>
 
-      <h2>Independent</h2>
+      <h2 id="independence" className="scroll-mt-28">Editorial independence</h2>
       <p>SI Rumors is independent. We are not affiliated with, endorsed by or paid by any AI company. Company names and logos belong to their owners and are used only to identify them.</p>
+      <p id="our-team">Our team also runs <RetailLink store="athletics" /> and <RetailLink store="pets" /> in Holbrook, New York.</p>
 
       <h2>Corrections</h2>
       <p>If we get something wrong, we fix it. Tell us through the <Link href="/contact/">contact page</Link> and include a link to the correct information.</p>
