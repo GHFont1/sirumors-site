@@ -15,6 +15,7 @@ const log = (...a) => console.log("[xresets]", ...a);
 import { ACCOUNTS, events, timeline, RETRACTED } from "./resets-core.mjs";
 export { PRODUCT } from "./resets-core.mjs";
 
+import { discover } from "./reset-discovery.mjs";
 import { withHistory, reviewedSource } from "./reset-history.mjs";
 const history = store => withHistory(events(Object.values(store).filter(t=>!reviewedSource(t))));
 const prev = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : { tweets: {} };
@@ -34,6 +35,12 @@ await Promise.all(Array.from({ length: 3 }, async () => {
     } catch (e) { log(`${a.handle} failed: ${e.message}`); }
   }
 }));
+if (!process.argv.includes("--cached-only")) {
+  const extra = await discover(store, undefined, log);
+  for (const t of extra) store[t.id]=t;
+  fetched+=extra.length;
+  log("Verified additional primary posts:",extra.length);
+}
 if (!fetched) {
   // Reapply corrections to known posts without claiming we refreshed the feed.
   if (!prev.fetchedAt || !Object.keys(store).length) process.exit(1);

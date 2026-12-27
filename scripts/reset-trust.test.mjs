@@ -81,3 +81,21 @@ test("automatic, saved, future and combined grants stay distinct",()=>{
  assert.equal(event("When do Gemini quotas reset?",{company:"google"}),undefined);
  assert.equal(event("Shhhhhh",{curated:"banked",id:"2105120226027450685"}),undefined);
 });
+
+import { discover } from "./reset-discovery.mjs";
+test("a missing profile can recover from a verified post, never from an index alone",async()=>{
+ const id="2136233307503525905";
+ const link="https://x.com/_mohansolo/status/"+id;
+ function reader(name){
+   return async url=>{
+     if(url.includes("reset-tracker.com"))throw Error("unavailable");
+     if(url.includes("gemini-resets.com"))return JSON.stringify({data:[link,link,link.replace(id,"2136233307503525904")].map(url=>({source:{url}}))});
+     assert.equal(url,"https://api.fxtwitter.com/_mohansolo/status/"+id);
+     return JSON.stringify({tweet:{id,author:{screen_name:name},created_timestamp:1711111111,text:"Resetting Gemini quotas on Antigravity."}});
+   }
+ }
+ assert.equal((await discover({},reader("other"),()=>{})).length,0);
+ const [r,...rest]=await discover({},reader("_mohansolo"),()=>{});
+ assert.equal(r.url,link);
+ assert.equal(rest.length,0);
+});
