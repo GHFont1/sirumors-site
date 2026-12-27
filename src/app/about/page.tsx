@@ -24,7 +24,7 @@ export default function AboutPage() {
       <p>Every story has its own page here, written in our own words. Each one is researched across the company&apos;s own announcement and the best available reporting, and written up with the help of AI tools under strict rules: only facts the research supports, nothing invented, no copying, and anything the company has not confirmed is clearly marked as unconfirmed.</p>
 
       <h2>Rumors are rated, not presented as fact</h2>
-      <p>Leaks get a confidence score based on how many independent, credible outlets report them and their track record. A rumor flips to Confirmed when the company makes it official. The score measures how widely and credibly something is reported, not whether it is true. See the <Link href="/faq/">FAQ</Link> for how scores, release estimates, resets and the rankings work.</p>
+      <p>Our <Link href="/rumors/#history">rumor archive</Link> separates reporting from verified outcomes. We show the earliest dated coverage available to us, name the evidence behind an assessment and keep corrections visible. Multiple stories may rely on the same source.</p>
 
       <h2>Independent</h2>
       <p>SI Rumors is independent. We are not affiliated with, endorsed by or paid by any AI company. Company names and logos belong to their owners and are used only to identify them.</p>

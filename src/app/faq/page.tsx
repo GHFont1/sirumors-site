@@ -4,7 +4,7 @@ import { Prose } from "@/components/site/Prose";
 
 export const metadata: Metadata = {
   title: "FAQ: How SI Rumors Works",
-  description: "Answers about SI Rumors: what counts as news, how rumor confidence scores work, what a usage reset is, how release estimates and the frontier model ranking are made, alerts and the daily digest.",
+  description: "Answers about SI Rumors: what counts as news, how we verify claims, what a usage reset is, how release estimates and the frontier model ranking are made, alerts and the daily digest.",
   alternates: { canonical: "/faq/" },
 };
 
@@ -13,9 +13,9 @@ const QA: [string, string, React.ReactNode?][] = [
   ["What does SI stand for?", "Superintelligence."],
   ["How do you decide what is news?", "A story is published when a company announces something itself, when major news outlets report it, when it is a significant government action, or when it is a rumor with real backing. Opinion pieces, commentary and minor posts are left out."],
   ["Who writes the stories?", "Every story is researched and written for SI Rumors in our own words, with the help of AI tools under strict editorial rules: only facts the research supports, no invented details, no copying, and unconfirmed information is always labeled as unconfirmed."],
-  ["How do rumor confidence scores work?", "Each rumor gets a score from 0 to 100 based on how many independent, credible outlets report it and their track record. Scores fall into Whisper, Rumor, Strong rumor and Confirmed. A rumor becomes Confirmed when the company makes it official. The score reflects how widely and credibly something is reported, not a guarantee that it is true."],
-  ["What is a usage reset?", "AI subscriptions like ChatGPT and Codex, Claude, Gemini and Grok limit how much you can use them in a period. A reset restores everyone's limits early. A banked reset is one you can save and use when you choose. SI Rumors records a reset only when the company or its staff announce it, and emails an alert the moment one lands."],
-  ["How are next-release dates estimated?", "A release counts only when the company announces it itself. The expected next date is the last release plus the typical gap between that product line's recent releases. It is an estimate based on past timing, not a leak."],
+  ["How do you check a rumor?", "We keep the earliest reporting we can document. An outcome needs evidence tied to the original claim. We distinguish partial confirmation, disputes and corrections. Repeated coverage alone cannot confirm a rumor."],
+  ["What is a usage reset?", "A reset restores some or all of an eligible account’s allowance. The announcement may apply to one plan, product or time window. A banked credit can be used later. Our tracker separates public reports from the personal refill time you enter."],
+  ["How are next-release dates estimated?", "We need at least three intervals between distinct release dates. The median of the latest three to five intervals gives a rough estimate. The range shows how much those gaps varied. We retire an estimate once its UTC date passes."],
   ["How do you rank models for coding and agents?", "We give Arena’s WebDev and agent ratings equal weight. A model needs results on both boards. We use its highest-rated setting on each, which can differ across boards. We rescale each rating so the leader gets 100 points and 20th place gets zero, with a minimum of −50. The average determines the order. Point gaps do not measure percentage differences in performance. Chat results are for context only. Select a model to see the dates, settings, sample sizes and calculation."],
   ["Where do the odds come from?", "The odds come from public prediction markets and show what traders collectively expect. They are not predictions by SI Rumors and are not betting or financial advice."],
   ["How do I get alerts?", "Enter your email in the Daily digest box on any page for a short morning email with the day's biggest AI news, plus instant emails when a usage reset or a major release lands. With a free account you can also follow specific companies, people and products and choose exactly which emails you get."],

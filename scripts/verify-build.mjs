@@ -51,7 +51,7 @@ for (const [slug, company] of [["codex", "openai"], ["claude", "anthropic"]]) {
   const html = readFileSync(`out/${slug}/index.html`, "utf8");
   for (const banked of [false, true]) {
     const latest = xr.events.find(e => e.company === company && e.status === "done" && e.banked === banked);
-    const label = banked ? "Last banked credit" : "Last full reset";
+    const label = banked ? "Last banked credit" : "Latest reset report";
     if (latest && !html.includes(`href="/n/${latest.id}/">${label}`)) throw new Error(`${slug}: incorrect ${label}`);
   }
 }
@@ -112,3 +112,22 @@ for (const [i, m] of ranked.entries()) {
     throw new Error("Calculation mismatch for " + m.slug);
 }
 console.log("Verified benchmark inputs and model links for", ranked.length, "models");
+
+// Discovery and credibility checks. Keep the history navigable across snapshots.
+for (const name of ["briefing","rumors","models","rankings","compare","releases","resets"]) {
+  if (!paths.has("/"+name+"/")) throw new Error("Missing hub: "+name);
+}
+const search = JSON.parse(readFileSync("out/data/search.json", "utf8"));
+for (const item of search) {
+  if (!paths.has(item.path)) throw new Error("Unpublished search destination: "+item.path);
+}
+for (const p of [...paths].filter(s=>s.startsWith("/versus/"))) {
+  if (!home.includes('href="'+p+'"') || !htmlFor(p.slice(1,-1)).includes('id="discussion"'))
+    throw new Error("Unlinked model comparison: "+p);
+}
+for (const [name,marker] of [["models",'id="finder"'],["rumors",'id="history"'],["rumors",'id="sources"'],["rankings",'id="speed"'],["rankings",'id="value"']]) {
+  if (!htmlFor(name).includes(marker)) throw new Error("Missing "+name+" "+marker);
+}
+if (xr.events.some(r=>r.id==="x-2136577944524915026" && !r.title.includes("Portal"))) throw new Error("Nous audience regression");
+if (!home.includes("Since last visit") || !home.includes('href="/briefing/"')) throw new Error("Missing daily tools");
+console.log("Verified",search.length,"search destinations and", [...paths].filter(s=>s.startsWith("/versus/")).length, "comparison pages");

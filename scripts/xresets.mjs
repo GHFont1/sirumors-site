@@ -12,7 +12,7 @@ import { join } from "node:path";
 const DATA = process.argv.includes("--data") ? process.argv[process.argv.indexOf("--data") + 1] : "data";
 const FILE = join(DATA, "xresets.json");
 const log = (...a) => console.log("[xresets]", ...a);
-import { ACCOUNTS, events, timeline } from "./resets-core.mjs";
+import { ACCOUNTS, events, timeline, RETRACTED } from "./resets-core.mjs";
 export { PRODUCT } from "./resets-core.mjs";
 
 const prev = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : { tweets: {} };
@@ -37,7 +37,7 @@ if (!fetched) {
   if (!prev.fetchedAt || !Object.keys(store).length) process.exit(1);
   const revised = events(Object.values(store));
   const ids = new Set(revised.map(r => r.id));
-  if (!revised.length || prev.events.some(r => !ids.has(r.id))) throw new Error("Cached replay would drop reset records");
+  if (!revised.length || prev.events.some(r => !ids.has(r.id) && !RETRACTED.has(r.id.slice(2)))) throw new Error("Cached replay would drop reset records");
   writeFileSync(FILE, JSON.stringify({ ...prev, events: revised }, null, 1));
   log("Reclassified cached posts, preserving fetch time", prev.fetchedAt);
   process.exit(0);

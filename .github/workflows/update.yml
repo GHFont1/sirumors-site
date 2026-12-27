@@ -60,6 +60,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/ingest.mjs --data data
 
+      - name: Preserve rumor sources and reviewed outcomes
+        run: node scripts/rumor-ledger.mjs --data data
+
       - name: Model rankings and prediction markets
         id: boards
         continue-on-error: true

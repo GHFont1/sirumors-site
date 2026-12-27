@@ -20,7 +20,9 @@ export const pretty = (m) => base(m).split(/[-_]/).map((w) => (/^\d/.test(w) ? w
   .replace(/(\d) (\d)/g, "$1.$2").replace(/^GPT (\d)/, "GPT-$1").replace(/\bGlm\b/, "GLM").replace(/\bMimo\b/, "MiMo").replace(/\bQwen(\d)/, "Qwen $1").replace(/\bOss\b/, "OSS");
 
 /** Boards shown on every model: [id, dataset config, category]. */
-export const SHOWN = [["overall", "text", "overall"], ["hard", "text", "hard_prompts"], ["coding", "webdev", "overall"], ["agent", "agent", "overall"]];
+export const SHOWN = [["overall", "text", "overall"], ["hard", "text", "hard_prompts"], ["coding", "webdev", "overall"], ["agent", "agent", "overall"],
+  ["math","text","math"], ["writing","text","creative_writing"], ["search","search","overall"],
+  ["document","document","overall"], ["vision","vision","overall"], ["image","text_to_image","overall"], ["video","text_to_video","overall"]];
 /** Boards that decide the frontier score. A model must be on all of them. */
 export const SCORED = ["coding", "agent"];
 const ZERO_AT = 20; // the model in this place on a board scores 0 there

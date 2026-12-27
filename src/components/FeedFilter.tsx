@@ -61,7 +61,7 @@ export function FeedFilter({ items, companies }: { items: LiteStory[]; companies
               <a href={s.url} className="text-[15px] font-semibold leading-snug hover:text-accent">{s.title}</a>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
                 <span className="font-semibold" style={s.type === "official" ? { color: "var(--good)" } : undefined}>{s.source}</span>
-                {s.isRumor && <span style={{ color: "var(--rumor)" }}>Rumor · {s.confidence ?? "?"}/100</span>}
+                {s.isRumor && <span style={{ color: "var(--rumor)" }}>Rumor history</span>}
               </div>
             </div>
           </div>

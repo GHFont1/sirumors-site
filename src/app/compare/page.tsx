@@ -1,7 +1,8 @@
-import { choices, comparisonDates, launches } from "@/lib/comparison";
+import { PairLinks } from "@/components/PairLinks";
+import { marketAt, choices, comparisonDates, launches } from "@/lib/comparison";
 import { Compare } from "./Compare";
 
-export const metadata = { title: "Compare AI models side by side", description: "Compare the newest releases with ranked models across coding, agent tasks, chat and hard prompts.", alternates: {canonical: "/compare/"} };
+export const metadata = { title: "Compare AI models side by side", description: "Compare API prices, context windows, speed and published model results for coding, agents, research, creative work and more.", alternates: {canonical: "/compare/"} };
 export default function ComparePage() {
   const left = launches[0] ?? choices[0];
   const right = choices.find(m => m.company !== left?.company && m.rank) ?? choices.find(m => m.slug !== left?.slug);
@@ -13,6 +14,7 @@ export default function ComparePage() {
       <a className="text-accent hover:underline" href="/models/#method">How we rank models →</a>
       <a className="text-accent hover:underline" href="/data/benchmarks.json" download>Download benchmark data (JSON) ↓</a>
     </div>
-    {left && right ? <Compare models={choices} first={left.slug} second={right.slug} dates={comparisonDates} /> : <p>Comparison data is temporarily unavailable.</p>}
+    {left && right ? <Compare models={choices} first={left.slug} second={right.slug} dates={comparisonDates} at={marketAt} /> : <p>Comparison data is temporarily unavailable.</p>}
+    <PairLinks />
   </>;
 }

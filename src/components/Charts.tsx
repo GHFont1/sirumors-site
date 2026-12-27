@@ -8,8 +8,8 @@ const monthYear = (iso: string) => { const d = new Date(iso + "T12:00:00Z"); ret
 function Tip({ x, y, children }: { x: number; y: number; children: React.ReactNode }) {
   return (
     <div
-      className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs shadow-lg"
-      style={{ left: `${x}%`, top: y, marginTop: -8 }}
+      className="pointer-events-none absolute z-10 w-max max-w-[min(15rem,100%)] -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs shadow-lg"
+      style={{ left: `clamp(min(7.5rem, 50%), ${x}%, max(50%, 100% - 7.5rem))`, top: y, marginTop: -8 }}
     >
       {children}
     </div>
@@ -87,7 +87,9 @@ export function Bars({ data, height = 160, label = "", tickEvery = 1 }: { data: 
       </div>
       <div className="mt-1 flex pr-6 text-[10px] text-faint" style={{ gap: 2 }}>
         {data.map((d, i) => (
-          <div key={i} className="flex-1 overflow-visible whitespace-nowrap text-center">{i % tickEvery === 0 ? d.label : ""}</div>
+          <div key={i} className="min-w-0 flex-1 text-center">
+            {i % tickEvery === 0 && <span className={`relative left-1/2 w-max -translate-x-1/2 whitespace-nowrap ${tickEvery === 1 && n >= 10 && i % 3 !== 0 ? "hidden sm:block" : "block"}`}>{d.label}</span>}
+          </div>
         ))}
       </div>
     </div>
@@ -148,8 +150,8 @@ export function ReleaseTimeline({ lines, from, to, now }: { lines: TLLine[]; fro
       <div className="grid grid-cols-[110px_1fr] gap-3 sm:grid-cols-[150px_1fr]">
         <div />
         <div className="relative h-4 text-[10px] text-faint">
-          {ticks.map((t) => (
-            <span key={t} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${pos(t)}%` }}>{monthYear(t)}</span>
+          {ticks.map((t,i) => (
+            <span key={t} className={`absolute -translate-x-1/2 whitespace-nowrap ${i % 6 === 0 ? "block" : i % 2 === 0 ? "hidden sm:block" : "hidden lg:block"}`} style={{ left: `${pos(t)}%` }}>{monthYear(t)}</span>
           ))}
         </div>
       </div>

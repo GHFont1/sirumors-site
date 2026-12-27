@@ -39,7 +39,7 @@ export function Stat({ label, value, sub, tone }: { label: string; value: React.
 
 export function NextUpCard({ l }: { l: ReleaseLine }) {
   const last = l.releases[l.releases.length - 1];
-  const days = l.expectedNext ? daysBetween(NOW, l.expectedNext) : null;
+  if (!l.expectedNext) return null;
   const c = companyBySlug(l.company);
   return (
     <div className="card flex flex-col gap-2 p-4">
@@ -49,16 +49,13 @@ export function NextUpCard({ l }: { l: ReleaseLine }) {
         <span className="ml-auto"><FollowButton kind="line" slug={l.id} label={l.name} size="sm" /></span>
       </div>
       <div className="text-xs text-muted">Last: <span className="font-semibold text-text">{last?.name}</span> · {last ? fmtDate(last.date) : "—"}</div>
-      <div className="mt-auto flex items-baseline justify-between gap-2">
-        <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">Expected next</div>
-          <div className="tabular text-lg font-extrabold">~{fmtDate(l.expectedNext!, false)}</div>
-        </div>
-        <div className="tabular text-right text-sm font-bold" style={{ color: days != null && days < 0 ? "var(--warn)" : "var(--accent-2)" }}>
-          {days == null ? "" : days < 0 ? `${-days}d overdue` : days === 0 ? "today" : `in ${days}d`}
-        </div>
-      </div>
-      <div className="text-[11px] text-faint">Every ~{l.medianGapDays} days lately</div>
+      <div className="mt-auto text-[11px] font-semibold uppercase tracking-wide text-muted">Median estimate</div>
+      <div className="tabular text-lg font-extrabold">{fmtDate(l.expectedNext)}</div>
+      <p className="text-xs text-muted">Median gap of {l.medianGapDays} days across {l.gapCount} intervals.</p>
+      {l.windowStart && l.windowEnd && <details className="text-xs">
+        <summary className="cursor-pointer font-semibold text-accent">View timing range</summary>
+        <p className="mt-2 text-muted">Repeating the shortest and longest recent gaps would give {fmtDate(l.windowStart)} to {fmtDate(l.windowEnd)}. These dates describe past timing only.</p>
+      </details>}
     </div>
   );
 }
@@ -137,7 +134,7 @@ export function Hub({ filter, kind, slug, header }: { filter: Filter; kind: "c" 
           </Section>
         </div>
         <aside>
-          <Section title="Rumors" kicker="Rated by confidence" href="/rumors/">
+          <Section title="Rumors" kicker="Reports and evidence" href="/rumors/">
             <div className="card px-4"><RumorList items={rum} /></div>
           </Section>
           {next && (

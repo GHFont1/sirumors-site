@@ -9,7 +9,7 @@
 // the account's previous posts as context, because Tibo's wording varies too much for word rules
 // ("Done and dusted"). Verdicts are cached per post; the word rules are the fallback.
 import webpush from "web-push";
-import { ACCOUNTS, timeline, tidy } from "./resets-core.mjs";
+import { ACCOUNTS, timeline, tidy, pushTitle } from "./resets-core.mjs";
 import { judge } from "./reset-judge.mjs";
 
 const URL_ = "https://qzeygvpgdlmjbmhsfunt.supabase.co";
@@ -110,7 +110,7 @@ for (const [topic, cfg] of Object.entries(TOPICS)) {
     if (recent.some((e) => e.key.startsWith(`${topic}:${flavor}:`) || (flavor === "soon" && e.kind === "done"))) continue;
     const quote = tidy(t.text).slice(0, 140);
     const who = t.handle === "thsottiaux" ? "Tibo" : `@${t.handle}`;
-    const title = t.kind === "soon" ? `${cfg.name} reset coming` : banked ? `Banked ${cfg.name} reset is in your account` : `${cfg.name} usage limits just reset`;
+    const title = pushTitle(t, cfg.name);
     if (t.by) log(`${t.handle} ${t.id}: ${flavor} (${t.by})`);
     const ev = { key: `${topic}:${flavor}:${t.id}`, topic, kind: t.kind, tweet_id: t.id, title, body: `${who}: “${quote}”`, url: cfg.url };
     if (DRY) { log("would send", ev); continue; }

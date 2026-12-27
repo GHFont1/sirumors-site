@@ -1,7 +1,18 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Terms } from "./modelTasks";
 import { NOW, allReleases, partialResults, boards, companyBySlug, frontier, labAnnouncements, type FrontierModel } from "./data";
 
-type PickModel = Pick<FrontierModel, "slug" | "model" | "orgName" | "company" | "boards"> & {
-  href: string; rank?: number; score?: number; launched?: string;
+const market = (() => {
+  try {
+    const file = join(process.env.SIR_DATA || join(/*turbopackIgnore: true*/ process.cwd(),"data"),"model-market.json");
+    const data = JSON.parse(readFileSync(file,"utf8")) as {at:string;models:Record<string,Terms>};
+    if (NOW - Date.parse(data.at) < 24 * 3600000) return data;
+  } catch { /* Ranking evidence remains available if the optional catalog is down. */ }
+})();
+export const marketAt = market?.at ?? "";
+export type PickModel = Pick<FrontierModel, "slug" | "model" | "orgName" | "company" | "boards"> & {
+  href: string; api?: Terms; rank?: number; score?: number; launched?: string;
 };
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const entries = new Map<string, PickModel>();
@@ -31,7 +42,14 @@ for (const a of labAnnouncements) {
   const company = ({OpenAI:"openai", Anthropic:"anthropic", "Google DeepMind":"google"} as Record<string,string>)[a.lab];
   for (const model of a.models ?? []) include(model, company ?? null, a.lab, a.date, `/releases/#lab-${a.id}`);
 }
-export const choices = [...entries.values()];
+for (const m of partialResults) {
+  const best = Object.entries(m.boards).sort((a,b)=>a[1].pos-b[1].pos)[0];
+  if (!best || best[1].pos > 10 || entries.has(key(m.model))) continue;
+  entries.set(key(m.model), {...m, href: `/rankings/#${best[0]}`});
+}
+export const choices: PickModel[] = [...entries.values()].map(m => ({
+  ...m, api: market?.models[m.slug],
+}));
 export const launches = choices.filter(m => m.launched && NOW - Date.parse(m.launched) < 31 * 86400000)
   .sort((a,b) => b.launched!.localeCompare(a.launched!));
 export const comparisonDates = Object.fromEntries(boards.map(b => [b.id, b.published]));

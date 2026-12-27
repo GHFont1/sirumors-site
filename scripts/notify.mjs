@@ -155,17 +155,17 @@ async function main() {
 
   // ---- strong rumors ----
   for (const r of rumors) {
-    if (!["strong", "confirmed"].includes(r.status)) continue;
+    if (r.status !== "strong" || state.rumors[r.id] === "confirmed") continue;
     // Our own page for the rumor, never the publisher's.
     const page = `/n/s-${r.id}/`;
     if (state.rumors[r.id] === r.status) continue;
     if (firstRun || NOW - Date.parse(r.publishedAt) > 3 * DAY) { state.rumors[r.id] = r.status; continue; }
     const targets = [...r.companies.map((s) => ({ kind: "company", slug: s })), ...r.people.map((s) => ({ kind: "person", slug: s }))];
     if (!targets.length) { state.rumors[r.id] = r.status; continue; }
-    const label = r.status === "confirmed" ? "Confirmed" : "Strong rumor";
-    log.notified += await notifyFollowers(targets, { kind: "rumor", title: `${label}: ${r.title}`.slice(0, 200), body: `${r.source}${r.sourceCount > 1 ? ` and ${r.sourceCount - 1} more` : ""} · confidence ${r.confidence}/100`, url: page, dedupe_key: `rumor:${r.id}:${r.status}` });
+    const label = "Unconfirmed report";
+    log.notified += await notifyFollowers(targets, { kind: "rumor", title: `${label}: ${r.title}`.slice(0, 200), body: `${r.source}${r.sourceCount > 1 ? ` and ${r.sourceCount - 1} more` : ""}`, url: page, dedupe_key: `rumor:${r.id}:${r.status}` });
     log.queued += await queueEmails(targets, "rumors", (rec) => {
-      const m = emailHtml({ kicker: label, title: r.title, lines: [`Reported by ${r.source}${r.sourceCount > 1 ? ` and ${r.sourceCount - 1} more outlets` : ""}. Confidence ${r.confidence}/100.`], cta: "Read it on SI Rumors", ctaUrl: SITE + page, token: rec.unsubscribe_token, what: "rumors" });
+      const m = emailHtml({ kicker: label, title: r.title, lines: [`Reported by ${r.source}${r.sourceCount > 1 ? ` and ${r.sourceCount - 1} more outlets` : ""}.`], cta: "Read it on SI Rumors", ctaUrl: SITE + page, token: rec.unsubscribe_token, what: "rumors" });
       return { subject: `${label}: ${r.title}`.slice(0, 120), ...m };
     }, `rumor:${r.id}:${r.status}`);
     state.rumors[r.id] = r.status;
@@ -180,7 +180,7 @@ async function main() {
     state.resets[e.id] = "done";
     if (NOW - Date.parse(e.date) > 12 * 3600000) continue;
     log.queued += await queueBroadcast("resets", (rec) => {
-      const m = emailHtml({ kicker: `${e.product} reset`, title: e.title, lines: [`${e.product} usage limits${e.banked ? " got a banked reset you can use any time" : " were just reset"}.`, `"${e.quote}" (${e.byName ?? e.by})`], cta: "See the reset on SI Rumors", ctaUrl: SITE + pageOf(e.id), token: rec.token, what: "resets", why: "You get reset alerts from SI Rumors." });
+      const m = emailHtml({ kicker: `${e.product} reset`, title: e.title, lines: [`${e.audience ? "Reported for " + e.audience : "Check your account for eligibility"}.`, `"${e.quote}" (${e.byName ?? e.by})`], cta: "See the reset on SI Rumors", ctaUrl: SITE + pageOf(e.id), token: rec.token, what: "resets", why: "You get reset alerts from SI Rumors." });
       return { subject: `${e.product} reset: ${e.title}`.slice(0, 120), ...m };
     }, `reset:${e.id}`, 1);
   }

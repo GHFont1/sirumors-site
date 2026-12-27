@@ -423,16 +423,16 @@ function cluster(items) {
   return sorted.filter((i) => i._lead).map(({ _tok, _lead, ...rest }) => rest);
 }
 
-function scoreRumor(r, officialTitles) {
+function scoreRumor(r) {
   const pressSources = new Set([r.source, ...(r.cluster || []).map((c) => c.source)]);
   let score = 25 + 14 * (pressSources.size - 1);
   if (r.type === "press" || r.type === "analysis") score += 10;
   if (/\b(bloomberg|reuters|the information|wall street journal|wsj|financial times|the verge|cnbc|axios|nytimes|new york times)\b/i.test([r.source, ...(r.cluster || []).map((c) => c.source)].join(" "))) score += 20;
   if (r.points > 200) score += 8;
   score = Math.min(95, score);
-  const toks = tokens(r.title);
-  const confirmed = officialTitles.find((o) => Date.parse(o.publishedAt) >= Date.parse(r.publishedAt) - DAY && jaccard(toks, tokens(o.title)) >= 0.3);
-  return { confidence: confirmed ? 100 : score, status: confirmed ? "confirmed" : score >= 70 ? "strong" : score >= 45 ? "developing" : "whisper", confirmedBy: confirmed ? { title: confirmed.title, url: confirmed.url } : undefined };
+  // The score only orders coverage. A shared product name or similar headline
+  // cannot settle a claim. Reviewed outcomes live in the dated rumor ledger.
+  return { confidence: score, status: score >= 70 ? "strong" : score >= 45 ? "developing" : "whisper" };
 }
 
 // ---------- the labs' own X posts (scripts/labx.mjs) ----------
@@ -522,6 +522,8 @@ function detectReleases(allItems, store) {
   return store;
 }
 
+import { releaseWindow } from "../src/lib/releaseWindow.mjs";
+
 function buildReleases(store) {
   const pinned = new Set(SEED.releases.filter((r) => r.source === "official").map((r) => `${r.line}:${r.version}`));
   const all = [
@@ -533,14 +535,7 @@ function buildReleases(store) {
     // collapse same-day duplicates (e.g. a model family announced together)
     const uniq = [];
     for (const r of rel) { if (!uniq.length || uniq[uniq.length - 1].date !== r.date || uniq[uniq.length - 1].version !== r.version) uniq.push(r); }
-    const days = [...new Set(uniq.map((r) => r.date))];
-    const gaps = days.slice(1).map((d, i) => (Date.parse(d) - Date.parse(days[i])) / DAY);
-    const recent = gaps.slice(-5).sort((a, b) => a - b);
-    const median = recent.length ? recent[Math.floor(recent.length / 2)] : null;
-    const last = days[days.length - 1];
-    const expected = median && last ? new Date(Date.parse(last) + median * DAY).toISOString().slice(0, 10) : null;
-    const stale = !l.retired && expected && median && NOW - Date.parse(expected) > 90 * DAY;
-    return { ...l, detect: undefined, releases: uniq, stale, medianGapDays: median ? Math.round(median) : null, lastRelease: last || null, expectedNext: l.retired ? null : expected, overdue: !l.retired && expected ? Date.parse(expected) < NOW : false };
+    return { ...l, detect: undefined, releases: uniq, ...releaseWindow(uniq, NOW, !!l.retired) };
   });
   return { lines, generatedAt: new Date(NOW).toISOString() };
 }
@@ -647,8 +642,7 @@ async function main() {
   const releases = buildReleases(releaseStore);
 
   const clustered = cluster(raw).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-  const official = clustered.filter((i) => i.type === "official");
-  const rumors = clustered.filter((i) => i.isRumor && NOW - Date.parse(i.publishedAt) < 14 * DAY).map((r) => ({ ...r, ...scoreRumor(r, official) }));
+  const rumors = clustered.filter((i) => i.isRumor && NOW - Date.parse(i.publishedAt) < 14 * DAY).map((r) => ({ ...r, ...scoreRumor(r) }));
   const rumorById = new Map(rumors.map((r) => [r.id, r]));
   const items = clustered
     .filter((i) => NOW - Date.parse(i.publishedAt) < 14 * DAY)

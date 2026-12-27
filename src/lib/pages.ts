@@ -1,3 +1,4 @@
+import { rumorBadge } from "./rumorHistory";
 import { resetPageTitle } from "./resetSeo";
 import { priorPages, NOW, foldedInto, allReleases, companyBySlug, pageId, releaseLines, resetHistory, rumors, stories, videos, type Story } from "./data";
 import { allUpdates, cleanTitle } from "./updates";
@@ -51,7 +52,7 @@ function storyItem(s: Story, also: Story[]): PageItem {
   const facts: [string, string][] = [["Published", fmtDate(s.publishedAt)]];
   if (s.type === "official") facts.push(["Source", s.source]);
   else if (major.length) facts.push(["Reported by", `${major.length} major ${major.length === 1 ? "outlet" : "outlets"}`]);
-  if (rumor) facts.push(["Confidence", `${s.confidence ?? 0}/100`]);
+
   return {
     id: `s-${s.id}`, kind: rumor ? "rumor" : "story", badge,
     headline: s.body ? s.title : cleanTitle(s.title, s.source),
@@ -101,22 +102,42 @@ export function pageItems(): PageItem[] {
     });
   }
 
-  // Resets: our own text from the reset record.
+  // Preserve the original URL without counting a plan FAQ as a past reset.
+  out.push({
+    id: "x-2115131295319662938", kind: "story", badge: "Correction",
+    headline: "How Nous Portal usage windows refill", date: "2026-10-27T17:19:32.000Z",
+    dek: "Nous Research described its regular account windows on October 27, 2026.",
+    body: [
+      "Correction, December 26, 2026. We previously counted this FAQ as an extra reset. We removed it from reset history and interval calculations.",
+      "The FAQ explains that daily and weekly windows begin when you first use them. Monthly allowances follow your billing period. Check the Usage page for your own times.",
+    ],
+    company: "nous", companies: ["nous"], topics: [], people: [], outlets: ["Nous Research on X"],
+    facts: [["Source", "Nous Research · October 27, 2026"], ["Record", "Account policy"]], ours: true,
+  });
   const resets = resetHistory();
   for (const r of resets) {
-    const prev = resets.find((x) => x.company === r.company && x.status === "done" && x.date < r.date);
+    const prev = resets.find(x => x.company === r.company && x.status === "done" && x.banked === r.banked && x.date < r.date);
     const gap = prev ? daysBetween(prev.date.slice(0, 10), r.date.slice(0, 10)) : null;
     const by = r.byName ?? (r.by === "thsottiaux" ? "Tibo" : `@${r.by}`);
+    const type = r.status === "coming" ? "Announcement" : r.banked ? "Banked credit" : r.partial ? "Partial refill" : "Reset";
+    const body = [
+      r.status === "coming" ? "The source announced a reset. This record has no completion confirmation."
+        : r.banked ? "Eligible accounts can save this credit to use later."
+        : r.partial ? "The source announced a partial adjustment to monthly usage."
+        : "Check your usage page to see whether your own balance changed. Rollout times can vary.",
+      r.nextBy ? `The same post announced another reset by ${fmtDate(r.nextBy)} at ${r.nextBy.slice(11,16)} UTC. This was an announced deadline, not a completion report.` : "",
+      prev ? `The previous ${r.banked ? "banked credit" : "reset"} report for this lab was on ${fmtDate(prev.date)} UTC. Eligibility can differ between reports.` : "",
+      r.correction ? `Correction, December 26, 2026. ${r.correction}` : "",
+    ].filter(Boolean);
     out.push({
-      id: r.id, kind: "reset", seoTitle: resetPageTitle(r), badge: r.status === "coming" ? "Announcement" : r.banked ? "Banked reset" : "Reset",
-      headline: `${r.title} · ${fmtDate(r.date)}`, dek: `On ${fmtDate(r.date)}, ${by} reported ${r.status === "coming" ? "an upcoming usage limit reset" : r.banked ? "a banked reset subscribers could save for later" : "a usage limit reset"} for ${r.product}.`,
-      body: [
-        `${by} posted on X on ${fmtDate(r.date)}${r.status === "coming" ? " that a reset was planned. This record has no completion confirmation" : " that usage limits were reset"}${r.banked ? ". This one is banked: subscribers can keep it and use it when they want" : ""}.`,
-        prev ? `The last ${r.product} reset before this was on ${fmtDate(prev.date)}, ${gap === 0 ? "the same day" : `${gap} days earlier`}.` : `No earlier completed ${r.product} reset appears in our records.`,
-      ],
-      date: r.date, company: r.company, companies: [r.company], topics: r.company === "openai" ? ["codex"] : [], people: [], outlets: [`${by} on X`], ours: true,
+      id: r.id, kind: "reset", seoTitle: resetPageTitle(r), badge: type,
+      headline: `${r.title} · ${fmtDate(r.date)} UTC`,
+      dek: `${by} posted this update on X. ${r.audience ? "Named audience: " + r.audience + "." : "Check the source wording below for eligibility."}`,
+      body, date: r.date, company: r.company, companies: [r.company], topics: r.company === "openai" ? ["codex"] : [], people: [], outlets: [`${by} on X`], ours: true,
       quote: { text: r.quote, by: `${by} on X` },
-      facts: [["Date", fmtDate(r.date)], ["Product", r.product], ["Type", r.status === "coming" ? "Announcement" : r.banked ? "Banked reset" : "Full reset"], ...(gap != null ? [["Since last reset", `${gap} days`] as [string, string]] : [])],
+      facts: [["Report date (UTC)", fmtDate(r.date)], ["Product", r.product], ["Type", type],
+        ...(r.audience ? [["Audience", r.audience] as [string,string]] : []),
+        ...(gap != null ? [["Since prior report", `${gap} days`] as [string, string]] : [])],
     });
   }
 
@@ -149,6 +170,10 @@ export function pageItems(): PageItem[] {
   out.push(...saved.values());
   const ids = new Set<string>();
   cache = out.filter((p) => { const k = pageId(p.id); if (ids.has(k)) return false; ids.add(k); return true; });
+  for (const p of cache) if (p.kind === "rumor") {
+    p.badge = rumorBadge(p.id);
+    p.facts = p.facts.filter(([k]) => k !== "Confidence");
+  }
   return cache;
 }
 

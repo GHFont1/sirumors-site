@@ -21,7 +21,10 @@ export function PersonalTimer({name}:{name:string}) {
   },[key]);
   useEffect(()=>{
     if (!at) return;
-    const timer = setInterval(()=>setNow(Date.now()),1000);
+    const timer = setInterval(()=>{
+      setNow(Date.now());
+      if (Date.parse(at) <= Date.now()) clearInterval(timer);
+    },1000);
     return ()=>clearInterval(timer);
   },[at]);
   const remaining = Math.ceil((Date.parse(at)-now)/1000);
@@ -36,6 +39,7 @@ export function PersonalTimer({name}:{name:string}) {
     <p className="my-2 text-xs text-muted">Enter the refill time shown in your account in your local time zone. This countdown stays in this browser.</p>
     <div className="flex flex-wrap items-center gap-3">
       <input className="min-w-0 max-w-full rounded-lg border border-line bg-surface p-2" aria-label={name+" local refill"} type="datetime-local" value={at} onChange={e=>update(e.target.value)} />
+      {remaining > 0 && <CalendarReminder iso={at} title={"Check my "+name+" refill"} />}
       {at && <><span className="tabular text-lg font-bold text-accent">{remaining>0 ? countdown : "Timer finished"}</span>
         <button className="underline" onClick={()=>update("")}>Clear</button></>}
     </div>
@@ -72,5 +76,39 @@ export function ResetWatch({built,known}:{built:string;known:string[]}) {
     {failed?"Refresh unavailable · Last feed":"Last feed update"} · <ResetClock iso={checked} />
     {updates.map(r=><a key={r.id} className="card mt-2 block p-3 font-bold text-accent" href={r.url}>{r.title} · <ResetClock iso={r.date}/> →</a>)}
     {updates.length>0 && <button className="mt-2 underline" onClick={()=>location.reload()}>Refresh dashboard</button>}
+  </div>;
+}
+
+// Calendar files stay in this browser until explicitly downloaded. Calendar clients
+// handle reminders even when this page is closed, without a second push subscription.
+export function CalendarReminder({iso, title}: {iso: string; title: string}) {
+  const at = Date.parse(iso);
+  if (!Number.isFinite(at)) return null;
+  const stamp = (ms:number)=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+  const text = title.replace(/[\r\n,;\\]/g," ");
+  function download() {
+    const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SI Rumors//Reminders//EN","BEGIN:VEVENT",
+      "UID:"+stamp(at)+"-"+text.replace(/[^a-z0-9]/gi,"")+"@sirumors.com","DTSTAMP:"+stamp(Date.now()),"DTSTART:"+stamp(at),
+      "DTEND:"+stamp(at+5*60000),"SUMMARY:"+text,"BEGIN:VALARM","TRIGGER:-PT5M","ACTION:DISPLAY",
+      "DESCRIPTION:"+text,"END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+    const href = URL.createObjectURL(new Blob([body],{type:"text/calendar;charset=utf-8"}));
+    const a = document.createElement("a");
+    a.href=href; a.download="SI-Rumors-reminder.ics"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(href),30000);
+  }
+  return <button className="text-left text-xs font-semibold text-accent hover:underline" onClick={download}>Calendar reminder · 5 min before ↓</button>;
+}
+
+export function AnnouncedReset({iso}: {iso:string}) {
+  const [passed,setPassed] = useState<boolean|null>(null);
+  useEffect(()=>{
+    const update=()=>setPassed(Date.now()>=Date.parse(iso));
+    update(); const timer=setInterval(update,30000);
+    return ()=>clearInterval(timer);
+  },[iso]);
+  return <div className="rounded-lg bg-chip px-3 py-2 text-sm">
+    <p className="font-semibold">Announced deadline · <ResetClock iso={iso} /></p>
+    <p className="mt-1 text-xs text-muted">{passed ? "The deadline passed. Check for a new completion report." : "Timing and eligibility can change. Check your account."}</p>
+    {passed === false && <CalendarReminder iso={iso} title="Check the announced OpenAI reset" />}
   </div>;
 }

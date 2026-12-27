@@ -9,7 +9,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = topicBySlug((await params).slug);
-  return t ? { title: `${t.name}: AI News and Rumors`, description: `${t.blurb} Live coverage, rumors rated by confidence and trends.`, alternates: { canonical: `/t/${t.slug}/` } } : {};
+  return t ? { title: `${t.name}: AI News and Rumors`, description: `${t.blurb} Live coverage, rumors with evidence and trends.`, alternates: { canonical: `/t/${t.slug}/` } } : {};
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ slug: string }> }) {

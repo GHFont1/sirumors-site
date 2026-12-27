@@ -94,6 +94,7 @@ export type ReleaseLine = {
   medianGapDays: number | null;
   lastRelease: string | null;
   expectedNext: string | null;
+  expiredEstimate?: string | null; gapCount?: number; windowStart?: string | null; windowEnd?: string | null;
   overdue: boolean;
   stale: boolean;
 };
@@ -102,7 +103,7 @@ export type GhRelease = { tag: string; name: string; date: string; pre: boolean;
 export type Repo = { repo: string; name: string; company: string; releases: GhRelease[] };
 export type ResetEvent = { id: string; date: string; product: string; title: string; url: string; source: string };
 /** A usage-limit reset at any lab, as the lab (or its staff) posted it on X. */
-export type XReset = { id: string; company: string; product: string; byName?: string; sourceUrl?: string; date: string; announcedAt: string; status: "done" | "coming"; banked: boolean; title: string; quote: string; url: string; by: string; tweets: { handle: string; url: string; at: string }[] };
+export type XReset = { id: string; audience?: string; nextBy?: string; correction?: string; partial?: boolean; company: string; product: string; byName?: string; sourceUrl?: string; date: string; announcedAt: string; status: "done" | "coming"; banked: boolean; title: string; quote: string; url: string; by: string; tweets: { handle: string; url: string; at: string }[] };
 export type DayCounts = { n: number; r: number; c: Record<string, number>; t: Record<string, number>; p: Record<string, number> };
 export type Health = Record<string, { ok: boolean; items?: number; error?: string; optional?: boolean; name?: string }>;
 
@@ -214,7 +215,11 @@ export const rumors = [...fold(rumorsData.rumors.filter(isMajor))].sort(
 );
 export const videos = videosData.videos;
 // Lines with nothing confirmed yet (a new company before its first lab-announced release) stay hidden.
-export const releaseLines = releasesData.lines.filter((l) => l.releases.length);
+import { releaseWindow } from "./releaseWindow.mjs";
+const forecastAt = Date.now();
+export const releaseLines: ReleaseLine[] = releasesData.lines.filter((l) => l.releases.length).map(l => ({
+  ...l, ...releaseWindow(l.releases, forecastAt, !!l.retired),
+}));
 export const repos = githubData.repos;
 export const resets = resetsData.events;
 export const history = historyData.days;

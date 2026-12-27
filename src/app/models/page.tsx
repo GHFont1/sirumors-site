@@ -1,3 +1,5 @@
+import { choices, comparisonDates, marketAt } from "@/lib/comparison";
+import { Finder } from "./Finder";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { frontier, labBest } from "@/lib/data";
@@ -5,7 +7,7 @@ import { LabList, RecentFrontierLaunches } from "@/components/Boards";
 import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
-  title: "AI model rankings for coding and agents",
+  title: "AI model finder and rankings by task, price and context",
   description: "Compare Arena WebDev and agent results, tested settings and confidence intervals for Claude, GPT, Gemini and other models.",
   alternates: { canonical: "/models/" },
 };
@@ -14,9 +16,10 @@ export default function ModelsPage() {
   return (
     <>
       <div className="kicker">SI Rankings</div>
-      <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">AI models for <span className="grad-text">coding &amp; agents</span></h1>
+      <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">Find the right <span className="grad-text">AI model</span></h1>
+      <Finder models={choices} dates={comparisonDates} at={marketAt} />
+      <h2 className="mt-8 text-2xl font-bold tracking-tight">Coding &amp; agent rankings</h2>
       <p className="mt-2 max-w-2xl text-muted">We give web development and agent tasks equal weight. Select a model to see which settings Arena tested and how the results determined its rank.</p>
-      <Link className="mt-3 inline-block font-bold hover:underline" href="/compare/"><span className="text-accent">Compare two models →</span></Link>
       <div className="mt-4"><RecentFrontierLaunches /></div>
       {!frontier.length && <p className="card mt-6 p-6 text-sm text-muted">Rankings are loading. Check back shortly.</p>}
       <div className="card mt-4 overflow-hidden">

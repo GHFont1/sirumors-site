@@ -1,0 +1,52 @@
+[
+  {
+    "id": "s-3eac2135c247",
+    "reviewed": "2026-12-27",
+    "status": "partial",
+    "source": "TestingCatalog",
+    "claim": "A Claude Code build reportedly identified Opus 5.6 and Sonnet 5.6 before launch.",
+    "note": "Crypto Briefing credited TestingCatalog. The two names matched Anthropic’s release. The announcement does not verify where the identifiers were found.",
+    "correction": "We previously marked the entire story confirmed. The release establishes only the names and availability of the models.",
+    "evidence": [
+      {"id":"r-claude-opus-5.6","label":"Opus 5.6 release"},
+      {"id":"r-claude-sonnet-5.6","label":"Sonnet 5.6 release"}
+    ]
+  },
+  {
+    "id": "s-a1817783c278",
+    "reviewed": "2026-12-27",
+    "status": "open",
+    "claim": "A reported Flow test prompted speculation about Gemini Omni Pro.",
+    "note": "The test description does not name Gemini Omni Pro. A matching announcement from Google would settle the model identity.",
+    "correction": "We removed a confirmation label that was unsupported by the cited report.",
+    "evidence": [{"id":"s-a1817783c278","label":"Original Flow report"}]
+  },
+  {
+    "id": "s-83a6374a8982",
+    "also": ["s-ae69ee9254f0"],
+    "reviewed":"2026-12-27",
+    "status":"disputed",
+    "claim":"SpaceX was reportedly developing a custom chip with Broadcom.",
+    "note":"Elon Musk denied the report. A denial alone leaves the underlying claim unresolved.",
+    "evidence":[{"id":"s-83a6374a8982","label":"Reporting on the denial"}]
+  },
+  {
+    "id":"s-efb582c00a5b",
+    "reviewed":"2026-12-27",
+    "status":"confirmed",
+    "claim":"Tesla would open Cybercab rides in Miami on December 10.",
+    "note":"The launch report and a follow-up on rider wait times support the location and date. This finding covers the start of rides only. Fleet size and ride targets remain unverified.",
+    "evidence":[
+      {"id":"s-e2545b8aef6d","label":"Miami launch coverage"},
+      {"id":"s-5c1e676b2933","label":"Reports from riders"}
+    ]
+  },
+  {
+    "id":"s-bf8359f4c2b1",
+    "reviewed":"2026-12-27",
+    "status":"open",
+    "claim":"Amazon is reportedly negotiating store access for shopping agents from Meta and OpenAI.",
+    "note":"A statement from one of the companies could confirm the talks. A separate partnership with another provider does not establish a deal with Meta or OpenAI.",
+    "evidence":[{"id":"s-bf8359f4c2b1","label":"Report on the talks"}]
+  }
+]

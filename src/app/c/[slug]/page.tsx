@@ -10,7 +10,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = companyBySlug((await params).slug);
-  return c ? { title: `${c.name} News, Rumors and Next Release`, description: `${c.name}: ${c.blurb} Latest news, leaks rated by confidence, release history and the next expected launch.`, alternates: { canonical: `/c/${c.slug}/` } } : {};
+  return c ? { title: `${c.name} News, Rumors and Next Release`, description: `${c.name}: ${c.blurb} Latest news, leaks with evidence, release history and the next expected launch.`, alternates: { canonical: `/c/${c.slug}/` } } : {};
 }
 
 export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {

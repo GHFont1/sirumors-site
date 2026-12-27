@@ -6,7 +6,10 @@ import { NOW, companyBySlug, pageId, pagePath, resetHistory } from "@/lib/data";
 import { isIndexablePage, pageById, pageItems, related } from "@/lib/pages";
 import { fmtDate } from "@/lib/format";
 import { Logo } from "@/components/Logo";
-import { RumorMeter, TagChips } from "@/components/Story";
+import { pairs } from "@/lib/pairs";
+import { ReaderPanel } from "@/components/community/ReaderPanel";
+import { RumorEvidence } from "@/components/RumorEvidence";
+import { TagChips } from "@/components/Story";
 import { TimeAgo } from "@/components/TimeAgo";
 import { Sidebar } from "@/components/Sidebar";
 import { DigestSignup } from "@/components/site/DigestSignup";
@@ -44,6 +47,8 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   if (!p) notFound();
   const co = p.company ? companyBySlug(p.company) : undefined;
   const more = related(p);
+  const pair = pairs.find(pair=>pair.names.every(n=>p.headline.toLowerCase().includes(n.toLowerCase()))) ??
+    pairs.find(pair=>pair.names.some(n=>p.headline.toLowerCase().includes(n.toLowerCase())));
   const tone = TONE[p.kind];
   const resetHub = p.company === "openai" ? { href: "/codex/", name: "Codex reset tracker" }
     : p.company === "anthropic" ? { href: "/claude/", name: "Claude reset tracker" }
@@ -118,6 +123,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         <img src={p.image} alt="" referrerPolicy="no-referrer" className="mt-6 max-h-[380px] w-full rounded-xl border border-line object-cover" />
       ) : null}
 
+      {p.kind === "rumor" && <RumorEvidence page={p} />}
       <div className="mt-6 space-y-4 text-[17px] leading-relaxed">
         {p.body.map((t, i) => <p key={i}>{t}</p>)}
       </div>
@@ -136,7 +142,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
             <div className="mt-0.5 text-sm font-semibold">{v}</div>
           </div>
         ))}
-        {p.story?.isRumor && p.story.status && <div className="col-span-2 sm:col-span-3"><RumorMeter s={p.story} wide /></div>}
+
       </div>
 
 
@@ -145,6 +151,12 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         <Link href={discuss} className="text-sm font-bold text-accent hover:underline">Discuss in the forums →</Link>
       </div>
 
+      {p.kind!=="rumor" && p.outlets.length>0 && <details className="mt-4 text-sm text-muted"><summary className="cursor-pointer font-bold">Sources and corrections</summary>
+        <p className="mt-2">{p.outlets.join(" · ")}</p>
+        <Link className="mt-2 inline-block underline" href="/contact/">Report an error</Link>
+      </details>}
+      {pair && <Link className="card mt-4 block p-4 text-sm font-bold hover:underline" href={pair.href}>Compare {pair.title} →</Link>}
+      <ReaderPanel key={p.id} path={pagePath(p.id)} title={p.headline} category={p.kind==="rumor"?"rumors":p.kind==="release"?"release-watch":"general"}/>
       <div className="mt-8"><DigestSignup source="article" /></div>
 
       {more.length > 0 && (

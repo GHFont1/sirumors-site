@@ -226,7 +226,7 @@ export function LabResets({ items }: { items: XReset[] }) {
           <>
             <span className="flex items-center gap-1.5 text-[11px] font-bold text-muted"><Logo slug={slug} name={product} size={16} />{product}</span>
             <span className="mt-1 block text-lg font-extrabold leading-tight tracking-tight">{coming ? `Reset pending` : last ? ago(last.date) : "None yet"}</span>
-            <span className="block text-[10.5px] text-faint">{coming ? <>Announced <ResetClock iso={coming.announcedAt || coming.date} /></> : last ? <>{last.banked ? "Banked credit" : "Full reset"} · <ResetClock iso={last.date} /></> : "no reset posted on X"}</span>
+            <span className="block text-[10.5px] text-faint">{coming ? <>Announced <ResetClock iso={coming.announcedAt || coming.date} /></> : last ? <>{last.banked ? "Banked credit" : last.audience ?? "Reset reported"} · <ResetClock iso={last.date} /></> : "no reset posted on X"}</span>
           </>
         );
         return r ? (

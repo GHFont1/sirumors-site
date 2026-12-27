@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parquetReadObjects } from "hyparquet";
+import { marketSnapshot } from "./boards-market.mjs";
 import { ORG, base, pretty, frontierResults } from "./frontier.mjs";
 
 const DATA = process.argv.includes("--data") ? process.argv[process.argv.indexOf("--data") + 1] : "data";
@@ -68,6 +69,7 @@ const BOARDS = [
   { id: "hard", label: "Best for hard problems", blurb: "Hard prompts", cfg: "text", cat: "hard_prompts" },
   { id: "math", label: "Best at math", blurb: "Math prompts", cfg: "text", cat: "math" },
   { id: "writing", label: "Best writer", blurb: "Creative writing", cfg: "text", cat: "creative_writing" },
+  { id: "document", label: "Document analysis", blurb: "Document Arena", cfg: "document", cat: "overall" },
   { id: "search", label: "Best AI search", blurb: "Search Arena", cfg: "search", cat: "overall" },
   { id: "vision", label: "Best vision", blurb: "Vision Arena", cfg: "vision", cat: "overall" },
   { id: "image", label: "Best image model", blurb: "Text-to-image Arena", cfg: "text_to_image", cat: "overall" },
@@ -132,6 +134,11 @@ async function rankings() {
   const seenOrg = new Set();
   const labs = all.filter((m) => !seenOrg.has(m.org) && seenOrg.add(m.org));
   write("rankings.json", { generatedAt: new Date().toISOString(), published, source: "Arena (arena.ai) leaderboards via Hugging Face", boards, frontier, labs, history, benchmarkRows: all, scales, partial });
+  try {
+    const market = await marketSnapshot(all,partial,read("model-market.json",null));
+    write("model-market.json",market);
+    log(`matched ${Object.keys(market.models).length} text routes at ${market.at}`);
+  } catch (e) { log("Keeping previous model terms: " + e.message); }
   log(`rankings: ${boards.length} boards, published ${published}`);
 }
 

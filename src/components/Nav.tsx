@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export type Tab = { href: string; label: string; logo?: string; mono?: string };
 
 const NAV = [
-  { href: "/", label: "Live" },
+  { href: "/", label: "Today" },
   { href: "/models/", label: "Models" },
   { href: "/compare/", label: "Compare" },
   { href: "/releases/", label: "Releases", desktop: true },
@@ -14,6 +14,10 @@ const NAV = [
   { href: "/outages/", label: "Status" },
 ];
 const MORE = [
+  { href: "/briefing/", label: "Daily briefing" },
+  { href: "/search/", label: "Search the archive" },
+  { href: "/models/#finder", label: "Find a model" },
+  { href: "/rumors/#sources", label: "Source records" },
   { href: "/releases/", label: "Release calendar" },
   { href: "/rumors/", label: "Rumors" },
   { href: "/rankings/", label: "Rankings by category" },
@@ -67,7 +71,7 @@ export function MainNav({ companies, logos }: { companies: Tab[]; logos: Record<
   const path = norm(usePathname() || "/");
   const item = "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-semibold hover:bg-chip";
   return (
-    <nav aria-label="Sections" className="no-scrollbar -mx-1 flex items-center gap-0.5 overflow-x-auto">
+    <nav aria-label="Sections" className="no-scrollbar -mx-1 flex items-center gap-0.5 overflow-x-auto max-[365px]:[&>a]:px-0.5 max-[365px]:[&>*]:text-[11px]">
       {NAV.map((n) => {
         const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
         return <Link key={n.href} href={n.href} className={`${n.desktop ? "hidden sm:block" : ""} shrink-0 rounded-lg px-1 sm:px-2.5 py-1.5 text-[13px] sm:text-sm font-semibold transition-colors`} style={linkStyle(active)}>{n.label}</Link>;

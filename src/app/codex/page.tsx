@@ -39,20 +39,20 @@ export default function CodexPage() {
     <>
       <div className="kicker">Codex tracker</div>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Codex reset tracker</h1>
-      <p className="mt-1 max-w-2xl text-muted">Check for a full Codex usage reset or a banked credit you can redeem later. Your personal usage window runs on its own schedule.</p>
+      <p className="mt-1 max-w-2xl text-muted">Check public OpenAI reset reports, eligible plans and banked credits. Your personal usage window runs on its own schedule.</p>
       <ResetStatus name="Codex" />
 
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Last full reset" value={hours == null ? "—" : hours < 24 ? `${Math.max(1, Math.round(hours))}h ago` : `${Math.round(hours / 24)}d ago`} sub={last ? `${fmtDate(last.date)} · @${last.by}` : "None found yet"} tone="accent" />
-        <Stat label="Typical gap" value={typicalGap ? `~${typicalGap}d` : "—"} sub="Between recent full resets" />
+        <Stat label="Latest reset report" value={hours == null ? "—" : hours < 24 ? `${Math.max(1, Math.round(hours))}h ago` : `${Math.round(hours / 24)}d ago`} sub={last ? `${fmtDate(last.date)} · @${last.by}` : "None found yet"} tone="accent" />
+        <Stat label="Typical gap" value={typicalGap ? `~${typicalGap}d` : "—"} sub="Between OpenAI reports" />
         <Stat label="Codex CLI releases, 30 days" value={codexStable.filter((r) => NOW - Date.parse(r.date) < 30 * 86400000).length} sub={`${codex?.releases.length ?? 0} total incl. pre-releases`} />
         <Stat label="Latest Codex CLI" value={latest ? latest.tag.replace(/^rust-v|^v/, "v") : "—"} sub={latest ? <TimeAgo iso={latest.date} built={NOW} /> : ""} />
       </div>
 
       <div id="history" className="scroll-mt-24" />
-      <Section title="Reset history" kicker="Every Codex and ChatGPT usage reset">
+      <Section title="Reset history" kicker="Codex and ChatGPT reports">
         <div className="card px-4"><ResetList items={resetHistory("openai")} limit={60} quotes /></div>
-        <p className="mt-2 text-xs text-faint">Straight from X: Tibo (<span className="link-hover">@thsottiaux</span>), who runs Codex at OpenAI and posts every reset, and <span className="link-hover">@Codexresets_</span>. Checked every 30 minutes. Claude resets have their own <a className="link-hover text-accent" href="/claude/">Claude tracker</a>; Grok and Gemini are on the <a className="link-hover text-accent" href="/resets/">resets page</a>.</p>
+        <p className="mt-2 text-xs text-faint">Straight from X: Tibo (<span className="link-hover">@thsottiaux</span>), from OpenAI, and <span className="link-hover">@Codexresets_</span>. Checked every 30 minutes. Claude resets have their own <a className="link-hover text-accent" href="/claude/">Claude tracker</a>; Grok and Gemini are on the <a className="link-hover text-accent" href="/resets/">resets page</a>.</p>
       </Section>
 
       <Section title="Shipping pace" kicker="Stable releases per week, last 26 weeks">

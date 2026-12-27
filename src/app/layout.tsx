@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sirumors.com"),
   title: { default: "SI Rumors: AI and Superintelligence News, Leaks and Releases", template: "%s · SI Rumors" },
   description:
-    "The all-in-one tracker for the road to superintelligence: AI news, leaks and rumors rated by confidence, release history with next-release estimates, usage resets at every lab, robotics and robotaxis.",
+    "The all-in-one tracker for the road to superintelligence: AI news, leaks and rumors with source histories, release history with next-release estimates, usage resets at every lab, robotics and robotaxis.",
   icons: {
     icon: [
       { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
@@ -75,6 +75,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <div className="ml-auto flex shrink-0 items-center gap-4 whitespace-nowrap md:order-last">
               <span className="hidden items-center gap-1.5 text-xs text-muted lg:flex"><span className="live-dot" /> Updated <TimeAgo iso={generatedAt} built={built} /></span>
+              <Link href="/search/" aria-label="Search SI Rumors" title="Search" className="rounded-lg p-1 hover:bg-chip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              </Link>
               <UserMenu />
             </div>
             <div className="w-full min-w-0 md:w-auto"><MainNav companies={tabs} logos={logos} /></div>
@@ -108,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/me/" className="link-hover">My feed</Link>
             </div>
           </div>
-          <p className="mx-auto mt-6 max-w-6xl px-4 text-xs text-faint sm:px-5">© {new Date(generatedAt).getUTCFullYear()} SI Rumors. Not affiliated with any AI lab or publication. Rumors are rated, not confirmed; estimates are estimates.</p>
+          <p className="mx-auto mt-6 max-w-6xl px-4 text-xs text-faint sm:px-5">© {new Date(generatedAt).getUTCFullYear()} SI Rumors. Not affiliated with any AI lab or publication. See the evidence and corrections on each rumor.</p>
         </footer>
         <Track />
         <SignInModal />
@@ -118,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </body>
       <GoogleAnalytics gaId="G-44XSN0VVMZ" />
       {/* Microsoft Clarity project z3rak34tq1 (heatmaps, session replays). */}
-      <Script id="clarity" strategy="afterInteractive">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","z3rak34tq1");`}</Script>
+      <Script id="sir-clarity-loader" strategy="afterInteractive">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","z3rak34tq1");`}</Script>
     </html>
   );
 }

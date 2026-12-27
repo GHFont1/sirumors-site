@@ -31,7 +31,7 @@ export default function ClaudePage() {
       <ResetStatus lab="anthropic" name="Claude" />
 
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Last full reset" value={last ? fmtDate(last.date, false) : "—"} sub={last ? `${fmtDate(last.date)} · ${last.banked ? "banked reset" : "full reset"}` : "None found yet"} tone="accent" />
+        <Stat label="Latest reset report" value={last ? fmtDate(last.date, false) : "—"} sub={last ? `${fmtDate(last.date)} · ${last.banked ? "banked reset" : "full reset"}` : "None found yet"} tone="accent" />
         <Stat label="Latest Claude model" value={models[0]?.name ?? "—"} sub={models[0] ? fmtDate(models[0].date) : ""} />
         <Stat label="Claude Code releases, 30 days" value={ccStable.filter((r) => NOW - Date.parse(r.date) < 30 * 86400000).length} sub="Stable versions" />
         <Stat label="Latest Claude Code" value={latestCC ? latestCC.tag.replace(/^v?/, "v") : "—"} sub={latestCC ? <TimeAgo iso={latestCC.date} built={NOW} /> : ""} />

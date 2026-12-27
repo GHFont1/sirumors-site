@@ -34,7 +34,6 @@ export function Badge({ u, big = false }: { u: Update; big?: boolean }) {
       : pill(toneFor(u), strong)}>
       <span aria-hidden>{u.status === "confirmed" ? "✓" : ICON[u.kind]}</span>
       {u.badge}
-      {u.kind === "rumor" && u.confidence != null && u.status !== "confirmed" && <span className="tabular opacity-75">· {u.confidence}%</span>}
     </span>
   );
 }

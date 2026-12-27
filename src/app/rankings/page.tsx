@@ -1,3 +1,6 @@
+import { ApiBoards } from "./ApiBoards";
+import { tasks } from "@/lib/modelTasks";
+import { choices } from "@/lib/comparison";
 import type { Metadata } from "next";
 import { boards, frontier, labBest, markets } from "@/lib/data";
 
@@ -12,15 +15,34 @@ export const metadata: Metadata = {
 
 export default function RankingsPage() {
   const odds = markets.filter((m) => /best ai model|#1 ai model|chinese/i.test(m.title)).slice(0, 3);
-  const main = boards.filter((b) => ["overall", "coding", "agent", "open"].includes(b.id));
-  const more = boards.filter((b) => !main.includes(b));
+  const names: Record<string,string> = Object.fromEntries(tasks);
+  const ordered = [...boards].sort((a,b) => {
+    const order:string[] = [...tasks.map(t=>t[0]), "open"];
+    return order.indexOf(a.id)-order.indexOf(b.id);
+  });
   return (
     <>
       <div className="kicker">SI Rankings</div>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">AI rankings <span className="grad-text">by task</span></h1>
       <p className="mt-1 max-w-2xl text-muted">
-        The combined ranking gives equal weight to Arena’s WebDev and agent results. The individual boards below show which models lead on each task.
+        The combined ranking gives equal weight to Arena’s WebDev and agent results. Each task has its own leaderboard. Compare the leaders to see the exact settings and sample sizes.
       </p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {ordered.map(b=><a key={b.id} className="chip text-xs font-semibold hover:underline" href={`#${b.id}`}>{names[b.id]??b.label}</a>)}
+        <a className="chip text-xs font-semibold hover:underline" href="#speed">Speed</a>
+        <a className="chip text-xs font-semibold hover:underline" href="#value">Value</a>
+      </div>
+      <a href="/models/#finder" className="mt-4 inline-block text-sm font-bold hover:underline"><span className="text-accent">Choose a model by task and budget →</span></a>
+      <div className="mt-5 grid gap-3 md:grid-cols-2">
+        {ordered.map(b=>{
+          const leaders=choices.filter(m=>m.boards[b.id]?.pos<=2).sort((a,c)=>a.boards[b.id].pos-c.boards[b.id].pos);
+          return <div key={b.id} id={b.id} className="min-w-0 scroll-mt-28">
+            <RankBoard b={b} rows={5} />
+            {leaders.length===2 && <a href={`/compare/#${leaders[0].slug},${leaders[1].slug},${b.id}`} className="mb-2 mt-2 inline-block text-sm font-bold hover:underline"><span className="text-accent">Compare the top two →</span></a>}
+          </div>;
+        })}
+      </div>
+      <ApiBoards />
       <div className="mt-5"><RecentFrontierLaunches /></div>
       {!boards.length && <p className="card mt-6 p-6 text-sm text-muted">Rankings are loading. Check back shortly.</p>}
       {frontier.length > 0 && (
@@ -33,19 +55,11 @@ export default function RankingsPage() {
           <div className="card p-2 sm:p-3"><LabList items={labBest} /></div>
         </Section>
       )}
-      <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
-        {main.map((b) => <div key={b.id} id={b.id} className="scroll-mt-32"><RankBoard b={b} /></div>)}
-      </div>
       {odds.length > 0 && (
         <Section title="Who will be #1 next?" kicker="The odds" href="/odds/" linkLabel="All odds">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">{odds.map((m) => <MarketCard key={m.id} m={m} />)}</div>
         </Section>
       )}
-      <Section title="Best at everything else" kicker="Specialist leaderboards">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {more.map((b) => <div key={b.id} id={b.id} className="scroll-mt-32"><RankBoard b={b} rows={4} /></div>)}
-        </div>
-      </Section>
       <p className="mt-8 text-xs text-faint">Source: Arena (arena.ai) public leaderboards. Variants of one model (high, max, thinking) are shown once at their best score. The agent board shows the aggregate IPS score multiplied by 100.</p>
     </>
   );

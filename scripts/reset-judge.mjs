@@ -14,7 +14,7 @@ const CACHE = join(CACHE_DIR, "verdicts.json");
 const log = (...a) => console.log(new Date().toISOString(), "[reset-judge]", ...a);
 
 export const PROMPT = (items) => `You decide whether posts on X announce a usage-limit reset for ${items[0].product}.
-A reset means the lab gives every paid user (or all users) fresh usage limits at once. Some resets are "banked": a reset
+A reset means the lab gives fresh usage limits to a stated subscription plan, all paid users or all users at once. Some resets are "banked": a reset
 saved into accounts that users can use whenever they choose.
 For each item, read the target post together with the account's earlier posts (context) and answer:
 - "done": the post says a reset has now happened or finished rolling out (e.g. "Reset all propagated", "Done and dusted"
@@ -60,6 +60,8 @@ export async function judge(posts, all, useModel, product) {
     } catch (e) { log("model check failed, using word rules:", e.message); }
   }
   return posts.map((t) => {
+    // An isolated reply to another person cannot establish plan-wide coverage.
+    if (/^@\S+\s+Was stuck, got through/i.test(t.text)) return { ...t, kind: null, by: "rules" };
     const v = cache[t.id]?.verdict;
     if (v) return { ...t, kind: v === "none" ? null : v === "soon" ? "soon" : "done", banked: v === "banked", by: "model" };
     const kind = classify(t);

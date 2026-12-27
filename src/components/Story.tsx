@@ -1,30 +1,12 @@
+import { rumorBadge } from "@/lib/rumorHistory";
 import Link from "next/link";
 import { companyBySlug, topicBySlug, personBySlug, NOW, foldedInto, type Story } from "@/lib/data";
 import { credLabel } from "@/lib/major";
 import { Logo } from "./Logo";
 import { TimeAgo } from "./TimeAgo";
 
-const STATUS: Record<string, { label: string; color: string }> = {
-  whisper: { label: "Whisper", color: "var(--faint)" },
-  developing: { label: "Developing", color: "var(--warn)" },
-  strong: { label: "Strong", color: "var(--rumor)" },
-  confirmed: { label: "Confirmed", color: "var(--good)" },
-};
-
-export function RumorMeter({ s, wide = false }: { s: Story; wide?: boolean }) {
-  const st = STATUS[s.status ?? "whisper"];
-  const c = s.confidence ?? 0;
-  return (
-    <span className="inline-flex items-center gap-2" title={`Rumor confidence ${c}/100: based on how many independent outlets report it and their track record`}>
-      <span className="chip" style={{ color: st.color, borderColor: "color-mix(in srgb, currentColor 35%, transparent)" }}>
-        {s.status === "confirmed" ? "✓" : "◉"} {st.label}
-      </span>
-      <span className="relative inline-block h-1.5 overflow-hidden rounded-full bg-chip" style={{ width: wide ? 120 : 64 }}>
-        <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${c}%`, background: st.color }} />
-      </span>
-      <span className="tabular text-xs font-semibold text-muted">{c}</span>
-    </span>
-  );
+export function RumorMeter({ s }: { s: Story; wide?: boolean }) {
+  return <span className="chip text-xs font-bold">{rumorBadge("s-"+s.id)}</span>;
 }
 
 export function TagChips({ s, max = 4 }: { s: Pick<Story, "companies" | "topics" | "people">; max?: number }) {

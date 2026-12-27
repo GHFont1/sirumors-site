@@ -1,3 +1,6 @@
+import { ReaderPanel } from "@/components/community/ReaderPanel";
+import { choices, marketAt } from "@/lib/comparison";
+import { tasks, dollars, speedLabel, stamp } from "@/lib/modelTasks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,6 +94,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
   const news = stories.filter((s) => { const t = s.title.toLowerCase(); return t.includes(words) || (!!family && t.includes(family)); }).slice(0, 12);
   const above = frontier.find((x) => x.rank === m.rank - 1);
   const below = frontier.find((x) => x.rank === m.rank + 1);
+  const api = choices.find(x=>x.slug===m.slug)?.api;
   const rival = m.rank === 1 ? below : frontier[0];
   return (
     <>
@@ -119,6 +123,17 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
           <a href={`/compare/#${m.slug}`} className="hover:underline">Compare another model →</a>
         </div>
       </section>
+      {api && <section className="card mt-5 p-4 sm:p-5">
+        <h2 className="text-lg font-bold">API pricing and limits</h2>
+        <p className="mt-1 break-all text-xs text-muted">OpenRouter · {api.id} · {stamp(marketAt)}</p>
+        <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div><strong>{dollars(api.input)} / {dollars(api.output)}</strong><p className="text-xs text-muted">Per million input / output tokens</p></div>
+          <div><strong>{api.context.toLocaleString("en-US")}</strong><p className="text-xs text-muted">Context tokens{api.maxOutput?" · "+api.maxOutput.toLocaleString("en-US")+" max output":""}</p></div>
+          <div><strong>{speedLabel(api.speed)}</strong><p className="text-xs text-muted">{api.speed?`Output speed · ${api.speed.n} routes · ${stamp(api.speed.at)}`:"Provider throughput"}</p></div>
+          <div><strong>{api.inputs.join(", ")}</strong><p className="text-xs text-muted">Input types{api.tools?" · Tool calling":""}</p></div>
+        </div>
+        <p className="mt-3 text-xs text-muted">Base rates for uncached text. Provider, prompt length, media and tool charges can affect price. API settings can differ from the tested setting.</p>
+      </section>}
       <Section title="Chat benchmarks" kicker="Excluded from the combined ranking">
         <div className="grid gap-3 md:grid-cols-2">
           <Result model={m} id="overall" title="Overall chat" />
@@ -126,6 +141,11 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         </div>
       </Section>
 
+      {tasks.slice(3,-1).some(([id])=>m.boards[id]) && <Section title="Other tasks" kicker="Additional Arena results">
+        <div className="grid gap-3 md:grid-cols-2">
+          {tasks.slice(3,-1).filter(([id])=>m.boards[id]).map(([id,label])=><Result key={id} model={m} id={id} title={label} />)}
+        </div>
+      </Section>}
       {rel && (
         <Section title="Release" kicker="From the lab's own announcement">
           <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
@@ -138,6 +158,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         </Section>
       )}
 
+      <ReaderPanel path={`/models/${m.slug}/`} title={m.model} model={m.model} />
       {news.length > 0 && (
         <Section title={`Latest on ${m.model}`} kicker="News">
           <div className="card px-4"><StoryList items={news} /></div>

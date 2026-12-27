@@ -1,3 +1,4 @@
+import { rumorBadge } from "./rumorHistory";
 import { sig, similar, type Sig } from "./similar";
 import { credLabel } from "./major";
 import { NOW, foldedInto, companyBySlug, pagePath, releaseLines, repos, rumors, stories, xresets, videos, type Filter, type Story } from "./data";
@@ -77,7 +78,7 @@ function fromStory(s: Story, keepWhispers = false): Update | null {
   // Resets come from X (Tibo), not from news write-ups of them.
   if (s.isReset) return null;
   if (s.isRumor && s.status) {
-    const badge = s.status === "confirmed" ? "Confirmed" : s.status === "strong" ? "Strong rumor" : s.status === "developing" ? "Rumor" : "Whisper";
+    const badge = rumorBadge("s-"+s.id);
     const weight = s.status === "confirmed" ? 85 : s.status === "strong" ? 72 : s.status === "developing" ? 55 : 30;
     if (s.status === "whisper" && age > 3 * 86400000 && !keepWhispers) return null;
     return { ...base, kind: "rumor", badge, weight, confidence: s.confidence, status: s.status, discuss: discussLink("rumors", s.title, s.url) };
@@ -140,12 +141,12 @@ export function allUpdates(days = 14): Update[] {
   for (const r of xresets) {
     if (Date.parse(r.date) < horizon) continue;
     const co = r.company ?? "openai";
-    const product = co === "openai" ? "Codex" : (r.product ?? co);
+    const product = r.audience ?? (co === "openai" ? "Codex" : (r.product ?? co));
     const by = r.byName ?? (r.by === "thsottiaux" ? "Tibo" : `@${r.by}`);
     out.push({
       id: r.id, kind: "reset", badge: r.status === "coming" ? `${product} reset coming` : r.banked ? `${product} banked reset` : `${product} reset`, headline: r.title,
       summary: `"${r.quote}" (${by})`, url: r.url, date: r.date,
-      company: co, companies: [co], topics: ["codex"], people: [], source: `${by} on X`, sources: 1, weight: 80,
+      company: co, companies: [co], topics: co === "openai" ? ["codex"] : [], people: [], source: `${by} on X`, sources: 1, weight: 80,
       discuss: discussLink("codex", r.title, r.url),
     });
   }
@@ -171,7 +172,7 @@ export function allUpdates(days = 14): Update[] {
   const kept: (Update & { w: Sig })[] = [];
   for (const u of out) {
     const w = sig(u.headline);
-    const dup = kept.find((k) => Math.abs(Date.parse(k.date) - Date.parse(u.date)) < 4 * 86400000 && (k.url === u.url || similar(k.w, w)));
+    const dup = kept.find((k) => Math.abs(Date.parse(k.date) - Date.parse(u.date)) < 4 * 86400000 && (k.url === u.url || (u.kind !== "reset" && k.kind !== "reset" && similar(k.w, w))));
     if (dup) {
       if (u.kind !== "release" && u.kind !== "update") dup.sources += u.sources;
       if (!dup.image && u.image) dup.image = u.image;

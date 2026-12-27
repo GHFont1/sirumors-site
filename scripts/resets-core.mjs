@@ -11,7 +11,7 @@ export const ACCOUNTS = [
   { handle: "geminicli", name: "Gemini CLI", company: "google", trust: 1 },
   { handle: "antigravity", name: "Antigravity", company: "google", trust: 1 },
 ];
-export const PRODUCT = { openai: "ChatGPT & Codex", anthropic: "Claude", google: "Gemini", xai: "Grok", meta: "Meta AI", deepseek: "DeepSeek", mistral: "Mistral" };
+export const PRODUCT = { nous: "Nous Portal", moonshot: "Kimi", zai: "GLM Coding Plan", openai: "ChatGPT & Codex", anthropic: "Claude", google: "Gemini", xai: "Grok", meta: "Meta AI", deepseek: "DeepSeek", mistral: "Mistral" };
 
 export async function timeline(handle, pages) {
   const out = [];
@@ -42,7 +42,10 @@ const DONE = /propagated|reset has (finally )?landed|reset just dropped|just (re
 const SOON = /(global )?reset (landing|coming|by eod)|we.?ll reset usage limits|promised a reset|announced a new (codex )?reset|reset is coming/i;
 const GEN = /\b(we(.ve| have)? (also |just )?reset|reset (all |your |usage |rate |the )*limits|limits (are|have been|were) (now )?reset|rate.?limit reset|usage reset|reset tokens?)\b/i;
 const BANKED = /banked|save and use|whenever you (choose|want)|reset token/i;
+export const RETRACTED = new Set(["2115131295319662938"]); // Nous account FAQ, retained as a correction page.
 export function classify(t) {
+  if (RETRACTED.has(t.id) || /when does my usage reset\?|daily usage resets after 24 hours/i.test(t.text)) return null;
+  if (t.handle === "thsottiaux" && /\bPlus reset\b.{0,80}\bdone now\b/i.test(t.text)) return "done";
   // A listing in a third-party calendar does not confirm delivery.
   if (t.curated && /^(?:landing|lands) tomorrow\b/i.test(t.text.trim())) return "soon";
   if (t.curated) return "done";
@@ -56,24 +59,60 @@ export function classify(t) {
 }
 
 export const tidy = (s) => s.replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+// Explicit plan names affect display only. Never infer that a reset reached everyone.
+export function scope(t) {
+  const text = t.text;
+  if (t.company === "openai") {
+    if (/\bPlus reset\b|\breset for (?:ChatGPT )?Plus\b/i.test(text)) return "ChatGPT Plus";
+    if (/\bChatGPT Business teams\b/i.test(text)) return "ChatGPT Business";
+    if (/\bPro 500\b/i.test(text)) return "Pro 500";
+    if (/\ball paid ChatGPT (?:accounts|users|plans)\b/i.test(text)) return "Paid ChatGPT plans";
+  }
+  if (t.company === "nous" && /all Nous Portal subscribers/i.test(text)) return "Nous Portal subscribers";
+  if (t.company === "zai" && /all GLM Coding Plan users/i.test(text)) return "GLM Coding Plan users";
+  if (t.company === "moonshot" && /every subscriber on every plan/i.test(text)) return "Kimi subscribers";
+  if (t.company === "anthropic" && /subscription users a rate limit reset/i.test(text)) return "Claude subscribers";
+  return undefined;
+}
+
+// Use an explicit PST/PDT deadline only when the author names another reset.
+// "Tomorrow" belongs to the author's stated Pacific date, even after UTC midnight.
+export function nextDeadline(t) {
+  if (t.handle !== "thsottiaux") return undefined;
+  const match = tidy(t.text).match(/(?:second reset landing tomorrow|tomorrow there is another one.{0,70}?lands) by (1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT)\b/i);
+  if (!match || !Number.isFinite(Date.parse(t.at))) return undefined;
+  const offset = match[4].toUpperCase() === "PDT" ? 7 : 8;
+  const date = new Date(Date.parse(t.at) - offset * 3600000);
+  const hour = Number(match[1]) % 12 + (match[3].toUpperCase() === "PM" ? 12 : 0);
+  date.setUTCHours(24 + hour + offset, Number(match[2] || 0), 0, 0);
+  return date.toISOString();
+}
+
+export function pushTitle(t, product) {
+  const name = scope(t) ?? product;
+  return t.kind === "soon" ? `${name} reset announced` : t.banked ? `${name} banked credit reported` : `${name} reset reported`;
+}
+
 export function headline(list) {
   const co = list[0].company;
   if (co !== "openai") {
     const p = PRODUCT[co] ?? co;
+    if (co === "nous" && list.some(t => scope(t) && /reset weekly limits/i.test(t.text))) return "Nous Portal resets weekly limits for subscribers";
+    if (co === "moonshot" && list.some(t => scope(t) && /restoring 25%/i.test(t.text))) return "Kimi restores up to 25% of monthly quota for subscribers";
     // The launch it came with, when the post names one ("during the Grok 4.6 launch").
     const why = list.map((t) => t.text.match(/\b(Grok \d+(?:\.\d+)?|Grok Build|Gemini \d+(?:\.\d+)?(?: \w+)?|Claude (?:Opus|Sonnet|Haiku|Fable) \d+(?:\.\d+)?|(?:Opus|Sonnet|Fable) \d+(?:\.\d+)?|Fable)\b/)?.[1]).find(Boolean);
-    const base = list.some((t) => BANKED.test(t.text)) ? `${p}: a banked usage reset you can use any time` : `${p} usage limits reset for all users`;
+    const base = list.some((t) => BANKED.test(t.text)) ? `${p} banked credit reported` : `${p} usage reset reported`;
     return why ? `${base} (${why})` : base;
   }
   const banked = list.some(isBanked);
   const day = list.map((t) => t.text.match(/^day (\d+)\s*\//i)?.[1]).find(Boolean);
-  const pro = list.find((t) => /pro 500/i.test(t.text));
+  const plan = list.map(scope).find(Boolean);
+  if (plan) return banked ? `${plan} banked credit reported` : `${plan} usage reset reported`;
   if (banked) return "Codex banked reset for eligible accounts";
   if (list.some((t) => /vote|demands a reset/i.test(t.text))) return "Community vote: full usage reset for paid plans";
   if (day) return `Day ${day} of "28 Days": full usage reset for paid plans`;
-  if (list.some((t) => /all paid|paid users|paid chatgpt/i.test(t.text))) return "Global usage reset for all paid ChatGPT and Codex plans";
-  if (pro) return "Usage reset (Pro 500 follow-up)";
-  return "Global Codex usage reset";
+  if (list.some((t) => /all paid|paid users|paid chatgpt/i.test(t.text))) return "OpenAI usage reset reported for paid accounts";
+  return "Codex usage reset reported";
 }
 
 const isBanked = (t) => t.curated === "banked" || (/banked/i.test(t.text) && !/^.{0,6}Codex limits just reset\./iu.test(t.text));
@@ -91,13 +130,24 @@ export function events(tweets) {
   }
   return groups.map((g) => {
     const trust = (t) => ACCOUNTS.find((a) => a.handle === t.handle)?.trust ?? (t.lab ? 3 : 0);
-    const src = [...g].sort((a, b) => trust(b) - trust(a) || b.text.length - a.text.length)[0];
     const done = g.find((t) => t.kind === "done");
+    const evidence = done ? g.filter(t => t.kind === "done") : g;
+    const src = [...evidence].sort((a, b) => trust(b) - trust(a) || Number(!!scope(b)) - Number(!!scope(a)) || b.text.length - a.text.length)[0];
+    const audience = scope(src);
+    // Preserve the original event ID for the archive and all send locks.
+    const plusFollowup = src.id === "2136995950824673692" && audience === "ChatGPT Plus";
+    const details = plusFollowup ? {
+      correction: "The follow-up specifies Plus. The earlier reply did not establish a reset across all Codex plans.",
+    } : src.id === "2136577944524915026" ? {
+      correction: "The original headline said all users. Nous Research specified weekly limits for Portal subscribers.",
+    } : {};
+    const partial = src.company === "moonshot" && /restoring 25%/i.test(src.text);
+    const product = audience === "ChatGPT Plus" || audience === "ChatGPT Business" ? audience : PRODUCT[g[0].company] ?? g[0].company;
     return {
-      id: `x-${g[0].id}`, company: g[0].company, product: PRODUCT[g[0].company] ?? g[0].company,
-      date: (done ?? g[0]).at, announcedAt: g[0].at, status: done ? "done" : "coming",
+      id: `x-${g[0].id}`, company: g[0].company, product, audience, nextBy: nextDeadline(src), ...details, ...(partial ? { partial } : {}),
+      date: (plusFollowup ? src : done ?? g[0]).at, announcedAt: g[0].at, status: done ? "done" : "coming",
       banked: g.some((t) => t.company === "openai" ? isBanked(t) : BANKED.test(t.text)),
-      title: done ? headline(g) : (PRODUCT[g[0].company] ?? g[0].company) + " reset announcement", quote: tidy(src.text).slice(0, 220), url: src.url, by: src.handle, byName: src.name ?? src.handle,
+      title: done ? headline(evidence) : (PRODUCT[g[0].company] ?? g[0].company) + " reset announcement", quote: tidy(src.text).slice(0, 220), url: src.url, by: src.handle, byName: src.name ?? src.handle,
       tweets: g.map((t) => ({ handle: t.handle, url: t.url, at: t.at })),
     };
   }).sort((a, b) => b.date.localeCompare(a.date));
