@@ -15,6 +15,8 @@ const log = (...a) => console.log("[xresets]", ...a);
 import { ACCOUNTS, events, timeline, RETRACTED } from "./resets-core.mjs";
 export { PRODUCT } from "./resets-core.mjs";
 
+import { withHistory, reviewedSource } from "./reset-history.mjs";
+const history = store => withHistory(events(Object.values(store).filter(t=>!reviewedSource(t))));
 const prev = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : { tweets: {} };
 const store = { ...(prev.tweets ?? {}) };
 const seen = new Set(prev.accounts ?? []);
@@ -35,7 +37,7 @@ await Promise.all(Array.from({ length: 3 }, async () => {
 if (!fetched) {
   // Reapply corrections to known posts without claiming we refreshed the feed.
   if (!prev.fetchedAt || !Object.keys(store).length) process.exit(1);
-  const revised = events(Object.values(store));
+  const revised = history(store);
   const ids = new Set(revised.map(r => r.id));
   if (!revised.length || prev.events.some(r => !ids.has(r.id) && !RETRACTED.has(r.id.slice(2)))) throw new Error("Cached replay would drop reset records");
   writeFileSync(FILE, JSON.stringify({ ...prev, events: revised }, null, 1));
@@ -74,7 +76,7 @@ try {
 for (const t of Object.values(store)) t.company ??= "openai";
 // Only reset-related tweets are worth keeping long term.
 for (const [id, t] of Object.entries(store)) if (!t.curated && !/reset/i.test(t.text)) delete store[id];
-const ev = events(Object.values(store));
+const ev = history(store);
 writeFileSync(FILE, JSON.stringify({ fetchedAt: new Date().toISOString(), source: "X: the labs' own accounts, their staff, @Codexresets_", accounts: [...seen], events: ev, tweets: store }, null, 1));
 const by = Object.groupBy(ev, (e) => e.company);
 log(`${ev.length} resets; ${Object.entries(by).map(([c, l]) => `${c} ${l.length} (last ${l[0].date.slice(0, 10)})`).join(", ")}`);

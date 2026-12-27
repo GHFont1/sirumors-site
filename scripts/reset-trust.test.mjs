@@ -57,3 +57,27 @@ test("retire past dates across all feeds and require three distinct prior interv
   assert.equal(releaseWindow(rows,now,true).expectedNext,null);
   assert.equal(releaseWindow(rows.slice(0,4),now-864000000).expectedNext,null);
 });
+
+import { reviewedSource, withHistory } from "./reset-history.mjs";
+test("verified history keeps products separate, two same-day grants, no duplicate followups",()=>{
+ const rows=withHistory([]);
+ assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+ assert.ok(rows.every((r,i)=>!i||r.date<=rows[i-1].date));
+ assert.equal(rows.filter(r=>r.company==="google"&&r.product.includes("Antigravity")&&r.date.startsWith("2026-05-22")).length,2);
+ assert.ok(rows.filter(r=>r.company==="google").length>=20);
+ assert.ok(rows.filter(r=>r.company==="anthropic"&&r.banked).length>=4);
+ assert.match(rows.find(r=>r.id==="claude-holiday-2026").detail,/Expired/);
+ assert.ok(reviewedSource({id:"2136144788642513305"}));
+ assert.ok(reviewedSource({id:"2064467657483829441"}));
+ assert.ok(reviewedSource({id:"2064464557951852643"}));
+});
+test("automatic, saved, future and combined grants stay distinct",()=>{
+ const event=(text,props={})=>events([{...plus,id:"1",text,...props}])[0];
+ assert.equal(event("This is a hard reset because users had stacked banked resets.",{curated:"regular"}).banked,false);
+ assert.equal(event("A full reset and one into the reset bank",{curated:"regular"}).alsoBanked,true);
+ assert.equal(event("We've reset 5-hour and weekly rate limits for all users.",{company:"anthropic"}).banked,false);
+ assert.equal(event("We've given subscribers a reset. Use it anytime.",{company:"anthropic"}).banked,true);
+ assert.equal(event("Resetting Gemini quota on Antigravity",{company:"google"}).product,"Gemini in Antigravity");
+ assert.equal(event("When do Gemini quotas reset?",{company:"google"}),undefined);
+ assert.equal(event("Shhhhhh",{curated:"banked",id:"2105120226027450685"}),undefined);
+});

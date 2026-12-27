@@ -38,8 +38,8 @@ export default function ResetsPage() {
       </div>
 
       <Section title="Reset history" kicker="Filter by product, plan and event">
-        <ResetExplorer items={all.map(({id,product,title,status,banked,partial,audience,url,date,quote,by,correction})=>({id,product,title,status,banked,partial,audience,url,date,quote,by,correction}))} />
-        <p className="mt-3 text-xs text-muted">We track public posts from labs, their staff and Codex Updates. A plan appears only when the wording identifies it. Other reports stay visible under “Plan unspecified”.</p>
+        <ResetExplorer items={all.map(({id,product,title,status,banked,alsoBanked,partial,audience,url,date,quote,by,correction})=>({id,product,title,status,banked,alsoBanked,partial,audience,url,date,quote,by,correction}))} />
+        <p className="mt-3 text-xs text-muted">We track official support notices and public posts from labs, their staff and Codex Updates. A plan appears only when the wording identifies it. Other reports stay visible under “Plan unspecified”.</p>
       </Section>
       <Section title="How we count usage resets" kicker="Method">
         <p className="text-muted">We group related posts from the same lab into one record. An announcement stays separate from completed resets until we record a completion. The typical gap is the median number of days between recent reset reports from the same lab, excluding same-day gaps. It is not a schedule. Report dates and day counts use Eastern time (ET).</p>

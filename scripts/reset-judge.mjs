@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { classify } from "./resets-core.mjs";
+import { classify, isBanked } from "./resets-core.mjs";
 
 const H = 3600000;
 const FAILOVER = join(process.env.HOME, "codex-config/codex/codex-failover.py");
@@ -65,7 +65,7 @@ export async function judge(posts, all, useModel, product) {
     const v = cache[t.id]?.verdict;
     if (v) return { ...t, kind: v === "none" ? null : v === "soon" ? "soon" : "done", banked: v === "banked", by: "model" };
     const kind = classify(t);
-    return { ...t, kind, banked: /banked|save and use|whenever you (choose|want)/i.test(t.text), by: "rules" };
+    return { ...t, kind, banked: isBanked(t), by: "rules" };
   });
 }
 

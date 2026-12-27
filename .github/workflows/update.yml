@@ -68,6 +68,9 @@ jobs:
         continue-on-error: true
         run: node scripts/boards.mjs --data data
 
+      - name: Reapply verified reset history before network refresh
+        run: node scripts/xresets.mjs --data data --cached-only
+
       - name: Usage resets from X (every lab)
         id: xresets
         continue-on-error: true

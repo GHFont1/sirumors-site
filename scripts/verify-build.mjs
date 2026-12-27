@@ -131,5 +131,9 @@ if (xr.events.some(r=>r.id==="x-2136577944524915026" && !r.title.includes("Porta
 if (!home.includes("Since last visit") || !home.includes('href="/briefing/"')) throw new Error("Missing daily tools");
 console.log("Verified",search.length,"search destinations and", [...paths].filter(s=>s.startsWith("/versus/")).length, "comparison pages");
 
-const builtAt = JSON.parse(readFileSync("out/data/app-v1.json", "utf8")).generatedAt;
+const { generatedAt:builtAt, resets:mobile, resetRevision } = JSON.parse(readFileSync("out/data/app-v1.json", "utf8"));
+const history = JSON.parse(readFileSync("config/reset-history.json","utf8"));
+if(resetRevision!==2||mobile.length!==xr.events.length||new Set(mobile.map(r=>r.id)).size!==mobile.length ||
+    history.some(h=>!mobile.some(r=>r.id===h.id && r.date===h.date && r.product===h.product && r.banked===h.banked && r.detail===h.detail)))
+  throw Error("Mobile history is missing a reviewed reset or its scope");
 console.log("Verified chronological cards and recent reset dates:", verifyHome(home,xr.events,builtAt,xr.fetchedAt));

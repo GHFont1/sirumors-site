@@ -149,12 +149,12 @@ export function allUpdates(days = 14): Update[] {
   for (const r of xresets) {
     if (Date.parse(r.date) < horizon) continue;
     const co = r.company ?? "openai";
-    const product = r.audience ?? (co === "openai" ? "Codex" : (r.product ?? co));
+    const product = co === "openai" ? r.audience ?? "Codex" : r.product ?? co;
     const by = r.byName ?? (r.by === "thsottiaux" ? "Tibo" : `@${r.by}`);
     out.push({
       id: r.id, kind: "reset", badge: r.status === "coming" ? `${product} reset coming` : r.banked ? `${product} banked reset` : `${product} reset`, headline: r.title,
       summary: `"${r.quote}" (${by})`, url: r.url, date: r.date,
-      company: co, companies: [co], topics: co === "openai" ? ["codex"] : [], people: [], source: `${by} on X`, sources: 1, weight: 80,
+      company: co, companies: [co], topics: co === "openai" ? ["codex"] : [], people: [], source: r.tweets.length ? `${by} on X` : by, sources: 1, weight: 80,
       discuss: discussLink("codex", r.title, r.url),
     });
   }

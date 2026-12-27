@@ -103,7 +103,7 @@ export type GhRelease = { tag: string; name: string; date: string; pre: boolean;
 export type Repo = { repo: string; name: string; company: string; releases: GhRelease[] };
 export type ResetEvent = { id: string; date: string; product: string; title: string; url: string; source: string };
 /** A usage-limit reset at any lab, as the lab (or its staff) posted it on X. */
-export type XReset = { id: string; audience?: string; nextBy?: string; correction?: string; partial?: boolean; company: string; product: string; byName?: string; sourceUrl?: string; date: string; announcedAt: string; status: "done" | "coming"; banked: boolean; title: string; quote: string; url: string; by: string; tweets: { handle: string; url: string; at: string }[] };
+export type XReset = { detail?: string; alsoBanked?: boolean; id: string; audience?: string; nextBy?: string; correction?: string; partial?: boolean; company: string; product: string; byName?: string; sourceUrl?: string; date: string; announcedAt: string; status: "done" | "coming"; banked: boolean; title: string; quote: string; url: string; by: string; tweets: { handle: string; url: string; at: string }[] };
 export type DayCounts = { n: number; r: number; c: Record<string, number>; t: Record<string, number>; p: Record<string, number> };
 export type Health = Record<string, { ok: boolean; items?: number; error?: string; optional?: boolean; name?: string }>;
 

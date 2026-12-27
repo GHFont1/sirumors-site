@@ -5,7 +5,7 @@ import { daysBetween, resetDay } from "@/lib/format";
 import { ResetClock } from "./ResetClock";
 import type { XReset } from "@/lib/data";
 
-type Item = Pick<XReset, "id" | "product" | "title" | "status" | "banked" | "partial" | "audience" | "url" | "date" | "quote" | "by" | "correction">;
+type Item = Pick<XReset, "id" | "alsoBanked" | "product" | "title" | "status" | "banked" | "partial" | "audience" | "url" | "date" | "quote" | "by" | "correction">;
 const kind = (r: Item) => r.status === "coming" ? "Announcements" : r.banked ? "Banked credits" : r.partial ? "Partial refills" : "Resets";
 
 export function ResetExplorer({items}: {items: Item[]}) {
@@ -16,7 +16,7 @@ export function ResetExplorer({items}: {items: Item[]}) {
   // Product families include named plans. The audience selector still
   // distinguishes a Plus-only notice from one with unspecified eligibility.
   const family = (r: Item) => /^ChatGPT( |$)/.test(r.product) ? "ChatGPT & Codex" : r.product;
-  const filtered = items.filter(r => (!product || product === family(r)) && (!type || type === kind(r)) && (!plan || (plan === "unspecified" ? !r.audience : plan === r.audience)));
+  const filtered = items.filter(r => (!product || product === family(r)) && (!type || type === kind(r) || (type==="Banked credits" && r.alsoBanked && r.status==="done")) && (!plan || (plan === "unspecified" ? !r.audience : plan === r.audience)));
   const times = filtered.filter(r=>r.status==="done" && !r.banked && !r.partial).map(r=>resetDay(r.date));
   const days = times.slice(1).map((at,i)=>daysBetween(at,times[i])).sort((a,b)=>a-b);
   function select(label:string,value:string,set:(v:string)=>void,options:string[]){
@@ -42,7 +42,7 @@ export function ResetExplorer({items}: {items: Item[]}) {
     </p>}
     <ol className="divide-y divide-line">
       {filtered.slice(0,limit).map(r=><li key={r.id} className="py-4">
-        <div className="text-xs text-muted"><ResetClock iso={r.date}/> · @{r.by}</div>
+        <div className="text-xs text-muted"><ResetClock iso={r.date}/> · {r.by==="Claude Help Center"?r.by:"@"+r.by}</div>
         <a href={r.url} className="mt-1 block font-bold hover:underline">{r.title} →</a>
         <p className="mt-1 text-xs font-semibold text-muted">{r.audience ?? "Plan unspecified"} · {kind(r)}</p>
         <details className="mt-2 text-sm">

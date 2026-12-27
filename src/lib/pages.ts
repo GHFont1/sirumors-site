@@ -114,17 +114,27 @@ export function pageItems(): PageItem[] {
     company: "nous", companies: ["nous"], topics: [], people: [], outlets: ["Nous Research on X"],
     facts: [["Source", "Nous Research · October 27, 2026"], ["Record", "Account policy"]], ours: true,
   });
+  for(const [id,date] of [["x-2105120226027450685","2026-09-30T02:19:07.000Z"],["x-2092311059197808936","2026-08-25T18:00:04.000Z"]]){
+    out.push({id,date,kind:"story",badge:"Correction",headline:"Correction to the "+fmtResetDate(date)+" Codex report",
+      dek:"The cited reply did not confirm a usage reset.",
+      body:["On December 27, 2026 we removed this entry from the reset history. The original reply did not identify a grant or its recipients."],
+      company:"openai", companies:["openai"], topics:["codex"], people:[], outlets:["Tibo on X"], facts:[["Record","Correction"]], ours:true});
+  }
   const resets = resetHistory();
   for (const r of resets) {
     const prev = resets.find(x => x.company === r.company && x.status === "done" && x.banked === r.banked && x.date < r.date);
     const gap = prev ? daysBetween(resetDay(prev.date), resetDay(r.date)) : null;
     const by = r.byName ?? (r.by === "thsottiaux" ? "Tibo" : `@${r.by}`);
+    const origin = r.tweets.length ? by+" on X" : by;
     const type = r.status === "coming" ? "Announcement" : r.banked ? "Banked credit" : r.partial ? "Partial refill" : "Reset";
     const body = [
       r.status === "coming" ? "The source announced a reset. This record has no completion confirmation."
-        : r.banked ? "Eligible accounts can save this credit to use later."
+        : r.banked ? "This was a redeemable reset. Availability depends on your plan and the offer deadline."
         : r.partial ? "The source announced a partial adjustment to monthly usage."
         : "Check your usage page to see whether your own balance changed. Rollout times can vary.",
+      r.detail || "",
+      r.company==="google" && r.product.includes("Antigravity") ? "This report covers Antigravity. Gemini Apps and Gemini CLI have separate limits." : "",
+      r.id==="claude-holiday-2026" ? "The Claude Help Center’s Holiday 2026 usage promotion included one optional reset. It expired December 24 at 11:59 pm Pacific. The separate double-usage offer continued." : "",
       r.nextBy ? `The same post announced another reset by ${fmtResetDeadline(r.nextBy)}. Completion requires a separate report.` : "",
       prev ? `The previous ${r.banked ? "banked credit" : "reset"} report for this lab was on ${fmtResetDate(prev.date)}. Eligibility can differ between reports.` : "",
       r.correction ? `Correction, December 26, 2026. ${r.correction}` : "",
@@ -132,9 +142,9 @@ export function pageItems(): PageItem[] {
     out.push({
       id: r.id, kind: "reset", seoTitle: resetPageTitle(r), badge: type,
       headline: `${r.title} · ${fmtResetDate(r.date)}`,
-      dek: `${by} posted this update on X. ${r.audience ? "Named audience: " + r.audience + "." : "Check the source wording below for eligibility."}`,
-      body, date: r.date, company: r.company, companies: [r.company], topics: r.company === "openai" ? ["codex"] : [], people: [], outlets: [`${by} on X`], ours: true,
-      quote: { text: r.quote, by: `${by} on X` },
+      dek: `${origin}. ${r.audience ? "Named audience: " + r.audience + "." : "Check the source wording below for eligibility."}`,
+      body, date: r.date, company: r.company, companies: [r.company], topics: r.company === "openai" ? ["codex"] : [], people: [], outlets: [origin], ours: true,
+      quote: { text: r.quote, by: origin },
       facts: [["Report date", fmtResetDate(r.date)], ["Product", r.product], ["Type", type],
         ...(r.audience ? [["Audience", r.audience] as [string,string]] : []),
         ...(gap != null ? [["Since prior report", gap === 0 ? "Same day" : `${gap} ${gap === 1 ? "day" : "days"}`] as [string, string]] : [])],

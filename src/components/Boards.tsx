@@ -183,7 +183,7 @@ const ago = (iso: string) => {
   return h < 1 ? "just now" : h < 24 ? `${Math.round(h)}h ago` : `${Math.round(h / 24)}d ago`;
 };
 
-const byLine = (r: XReset) => (r.byName ?? (r.by === "thsottiaux" ? "Tibo" : `@${r.by}`)) + " on X";
+const byLine = (r: XReset) => (r.byName ?? (r.by === "thsottiaux" ? "Tibo" : `@${r.by}`)) + (r.tweets.length ? " on X" : "");
 
 /** Usage resets as the labs posted them on X, with the gap since that lab's reset before. */
 export function ResetList({ items, limit = 8, quotes = false }: { items: XReset[]; limit?: number; quotes?: boolean }) {
@@ -226,7 +226,7 @@ export function LabResets({ items }: { items: XReset[] }) {
           <>
             <span className="flex items-center gap-1.5 text-[11px] font-bold text-muted"><Logo slug={slug} name={product} size={16} />{product}</span>
             <span className="mt-1 block text-lg font-extrabold leading-tight tracking-tight">{coming ? `Reset pending` : last ? ago(last.date) : "None yet"}</span>
-            <span className="block text-[10.5px] text-faint">{coming ? <>Announced <ResetClock iso={coming.announcedAt || coming.date} /></> : last ? <>{last.banked ? "Banked credit" : last.audience ?? "Reset reported"} · <ResetClock iso={last.date} /></> : "no reset posted on X"}</span>
+            <span className="block text-[10.5px] text-faint">{coming ? <>Announced <ResetClock iso={coming.announcedAt || coming.date} /></> : last ? <>{last.banked ? "Banked reset" : last.company==="google" ? last.product : last.audience ?? "Reset reported"} · <ResetClock iso={last.date} /></> : "no reset posted on X"}</span>
           </>
         );
         return r ? (

@@ -1,6 +1,10 @@
 // Shared by xresets.mjs (every 30 minutes, full history) and reset-push.mjs (every minute,
 // push alerts): the X accounts, the fxtwitter reader and what counts as a reset.
 export const ACCOUNTS = [
+  { handle: "claudedevs", name: "Claude Developers", company: "anthropic", trust: 3 },
+  { handle: "lydiahallie", name: "Lydia Hallie", company: "anthropic", trust: 1 },
+  { handle: "_mohansolo", name: "Varun Mohan", company: "google", trust: 2 },
+  { handle: "_anshulr", name: "Anshul", company: "google", trust: 2 },
   { handle: "thsottiaux", name: "Tibo", company: "openai", trust: 2, pages: 8 },
   { handle: "codexresets_", name: "Codex Updates", company: "openai", trust: 1, pages: 8 },
   { handle: "alexalbert__", name: "Alex Albert", company: "anthropic", trust: 1 },
@@ -42,13 +46,21 @@ const DONE = /propagated|reset has (finally )?landed|reset just dropped|just (re
 const SOON = /(global )?reset (landing|coming|by eod)|we.?ll reset usage limits|promised a reset|announced a new (codex )?reset|reset is coming/i;
 const GEN = /\b(we(.ve| have)? (also |just )?reset|reset (all |your |usage |rate |the )*limits|limits (are|have been|were) (now )?reset|rate.?limit reset|usage reset|reset tokens?)\b/i;
 const BANKED = /banked|save and use|whenever you (choose|want)|reset token/i;
-export const RETRACTED = new Set(["2115131295319662938"]); // Nous account FAQ, retained as a correction page.
+export const RETRACTED = new Set(["2115131295319662938","2105120226027450685","2092311059197808936"]); // FAQs and unsupported replies retain correction pages.
 export function classify(t) {
   if (RETRACTED.has(t.id) || /when does my usage reset\?|daily usage resets after 24 hours/i.test(t.text)) return null;
   if (t.handle === "thsottiaux" && /\bPlus reset\b.{0,80}\bdone now\b/i.test(t.text)) return "done";
   // A listing in a third-party calendar does not confirm delivery.
   if (t.curated && /^(?:landing|lands) tomorrow\b/i.test(t.text.trim())) return "soon";
+  if (t.handle === "thsottiaux" && ["2095651088502591861","2095979536043401428","2096035437299237298","2090766694897619318","2087706104814023111","2079609157934886975","2071740419030053227","2031216405266481489"].includes(t.id)) return "soon";
+  if (t.handle === "thsottiaux" && t.id === "2097752790177370535") return "done";
   if (t.curated) return "done";
+  if (t.company==="google") {
+    if (!/gemini|antigravity|\bagy\b/i.test(t.text) || /\?|when|how to|will reset/i.test(t.text)) return null;
+    return /\b(?:resetting|(?:we.ve|we have|just|gone ahead and) reset|^reset)\b.{0,55}\b(?:quotas?|rate limits?)\b/i.test(t.text) ? "done" : null;
+  }
+  if (t.company==="anthropic" && /(?:we.ve|we have|we.re|we are) (?:just )?(?:reset|resetting) .{0,44}(?:weekly|5-hour).{0,14}limits/i.test(t.text)) return "done";
+  if (t.company==="anthropic" && /(?:giving|given|providing).{0,64}resets?/i.test(t.text) && isBanked(t)) return "done";
   if (!/reset/i.test(t.text) || NOT.test(t.text)) return null;
   if (t.company !== "openai" || !["thsottiaux", "codexresets_"].includes(t.handle)) return GEN.test(t.text) && !/\?\s*$/.test(t.text.trim()) ? "done" : null;
   // Tibo closed the October 20 campaign update with this explicit completion.
@@ -101,7 +113,7 @@ export function headline(list) {
     if (co === "moonshot" && list.some(t => scope(t) && /restoring 25%/i.test(t.text))) return "Kimi restores up to 25% of monthly quota for subscribers";
     // The launch it came with, when the post names one ("during the Grok 4.6 launch").
     const why = list.map((t) => t.text.match(/\b(Grok \d+(?:\.\d+)?|Grok Build|Gemini \d+(?:\.\d+)?(?: \w+)?|Claude (?:Opus|Sonnet|Haiku|Fable) \d+(?:\.\d+)?|(?:Opus|Sonnet|Fable) \d+(?:\.\d+)?|Fable)\b/)?.[1]).find(Boolean);
-    const base = list.some((t) => BANKED.test(t.text)) ? `${p} banked credit reported` : `${p} usage reset reported`;
+    const base = list.some(isBanked) ? `${p} banked credit reported` : `${p} usage reset reported`;
     return why ? `${base} (${why})` : base;
   }
   const banked = list.some(isBanked);
@@ -115,7 +127,11 @@ export function headline(list) {
   return "Codex usage reset reported";
 }
 
-const isBanked = (t) => t.curated === "banked" || (/banked/i.test(t.text) && !/^.{0,6}Codex limits just reset\./iu.test(t.text));
+export const isBanked = (t) => {
+  if(t.company!=="openai")return BANKED.test(t.text)||/use (?:it|them) anytime|fable resets based on/i.test(t.text);
+  if (/hard reset|^.{0,6}Codex limits just reset\./iu.test(t.text))return false;
+  return t.curated==="banked" || /banked/i.test(t.text);
+};
 export function events(tweets) {
   const hits = tweets.map((t) => ({ ...t, kind: classify(t) })).filter((t) => t.kind).sort((a, b) => a.at.localeCompare(b.at));
   const groups = [];
@@ -124,7 +140,7 @@ export function events(tweets) {
     const g = [...groups].reverse().find((x) => x[0].company === t.company);
     // An announcement and its "propagated" follow-up belong to one reset.
     // Keep independently catalogued announcements at their published URLs.
-    const standalone = (post) => post.curated && post.kind === "soon";
+    const standalone = (post) => (post.curated && post.kind === "soon") || ["2075820987833274448","2095979536043401428","2097752790177370535"].includes(post.id);
     if (g && !standalone(t) && !g.some(standalone) && Date.parse(t.at) - Date.parse(g[g.length - 1].at) < 20 * 3600000 && !(g.some((x) => x.kind === "done") && isBanked(t) !== g.some(isBanked))) g.push(t);
     else groups.push([t]);
   }
@@ -133,7 +149,24 @@ export function events(tweets) {
     const done = g.find((t) => t.kind === "done");
     const evidence = done ? g.filter(t => t.kind === "done") : g;
     const src = [...evidence].sort((a, b) => trust(b) - trust(a) || Number(!!scope(b)) - Number(!!scope(a)) || b.text.length - a.text.length)[0];
-    const audience = scope(src);
+    const audience = scope(src) ?? g.map(scope).find(Boolean);
+    const alsoBanked = /into the reset bank|additional reset into your bank/i.test(src.text);
+    const ag = src.company==="google" && (/antigravity|\bagy\b/i.test(src.text) || ["_mohansolo","_anshulr","antigravity"].includes(src.handle));
+    const detail = ({
+      "2136995950824673692":"Holiday reset",
+      "2125299248782778588":"Business teams",
+      "2136577944524915026":"Weekly limits for subscribers",
+      "2114450610724708492":"Up to 25% of monthly quota",
+      "2071381664853319742":"Immediate reset of Codex limits",
+      "2076418567143408112":"500,000 accounts",
+      "2097752790177370535":"Replacement for affected accounts",
+      "2095979536043401428":"Some Plus and Business users",
+      "2095651088502591861":"Paid users awaiting Astra",
+      "2096035437299237298":"Plus, Pro and Business",
+      "2102463847714247142":"Plus, Pro and Business",
+      "2116692529970311254":"First of two",
+      "2117035794678546764":"Second of two"
+    })[src.id];
     // Preserve the original event ID for the archive and all send locks.
     const plusFollowup = src.id === "2136995950824673692" && audience === "ChatGPT Plus";
     const details = plusFollowup ? {
@@ -142,12 +175,12 @@ export function events(tweets) {
       correction: "The original headline said all users. Nous Research specified weekly limits for Portal subscribers.",
     } : {};
     const partial = src.company === "moonshot" && /restoring 25%/i.test(src.text);
-    const product = audience === "ChatGPT Plus" || audience === "ChatGPT Business" ? audience : PRODUCT[g[0].company] ?? g[0].company;
+    const product = ag ? "Gemini in Antigravity" : src.handle==="geminicli" ? "Gemini CLI" : audience === "ChatGPT Plus" || audience === "ChatGPT Business" ? audience : PRODUCT[g[0].company] ?? g[0].company;
     return {
       id: `x-${g[0].id}`, company: g[0].company, product, audience, nextBy: nextDeadline(src), ...details, ...(partial ? { partial } : {}),
       date: (plusFollowup ? src : done ?? g[0]).at, announcedAt: g[0].at, status: done ? "done" : "coming",
-      banked: g.some((t) => t.company === "openai" ? isBanked(t) : BANKED.test(t.text)),
-      title: done ? headline(evidence) : (PRODUCT[g[0].company] ?? g[0].company) + " reset announcement", quote: tidy(src.text).slice(0, 220), url: src.url, by: src.handle, byName: src.name ?? src.handle,
+      banked: g.some(isBanked), ...(alsoBanked ? {alsoBanked} : {}), ...(detail ? {detail} : {}),
+      title: alsoBanked ? "Codex usage reset and banked reset" + (done ? "" : " announced") : done ? (ag ? product+" usage reset" : headline(evidence)) : product + (g.some(isBanked) ? " banked reset announced" : " reset announcement"), quote: tidy(src.text).slice(0, 220), url: src.url, by: src.handle, byName: src.name ?? src.handle,
       tweets: g.map((t) => ({ handle: t.handle, url: t.url, at: t.at })),
     };
   }).sort((a, b) => b.date.localeCompare(a.date));
