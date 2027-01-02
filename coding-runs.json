@@ -1,0 +1,1501 @@
+{
+  "source": "https://cognition.com/frontiercode",
+  "retrievedAt": "2027-01-02T00:12:51.393Z",
+  "rows": [
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 57.6,
+      "passRate": 62.27,
+      "outputTokens": 60472,
+      "cost": 3.116
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 56.21,
+      "passRate": 61.06,
+      "outputTokens": 23854,
+      "cost": 1.277
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 56.04,
+      "passRate": 61.06,
+      "outputTokens": 269536,
+      "cost": 12.682,
+      "note": "Anthropic reports 629 of 660 attempts graded across 129 of 132 tasks. The average cost may be understated."
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 55.99,
+      "passRate": 61.06,
+      "outputTokens": 25485,
+      "cost": 1.348
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 55.74,
+      "passRate": 60.91,
+      "outputTokens": 34495,
+      "cost": 1.822
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 52.06,
+      "passRate": 56.52,
+      "outputTokens": 67032,
+      "cost": 1.608
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 52.01,
+      "passRate": 56.59,
+      "outputTokens": 159688,
+      "cost": 3.791
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 50.18,
+      "passRate": 54.7,
+      "outputTokens": 156009,
+      "cost": 17.734
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 49.49,
+      "passRate": 53.79,
+      "outputTokens": 37306,
+      "cost": 0.96
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 48.23,
+      "passRate": 52.73,
+      "outputTokens": 417808,
+      "cost": 55.868
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 47.34,
+      "passRate": 51.82,
+      "outputTokens": 201919,
+      "cost": 12.821
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 46.6,
+      "passRate": 50.76,
+      "outputTokens": 21447,
+      "cost": 0.59
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 46.24,
+      "passRate": 50.45,
+      "outputTokens": 75978,
+      "cost": 8.402
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "high",
+      "harness": "Antigravity CLI",
+      "score": 46.24,
+      "passRate": 50.76,
+      "outputTokens": 85592,
+      "cost": 4.382
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "harness": "Antigravity CLI",
+      "score": 44.83,
+      "passRate": 49.24,
+      "outputTokens": 127992,
+      "cost": 7.666
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 44.72,
+      "passRate": 48.79,
+      "outputTokens": 88053,
+      "cost": 5.184
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 44.19,
+      "passRate": 48.23,
+      "outputTokens": 45974,
+      "cost": 5.966
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 44.12,
+      "passRate": 48.49,
+      "outputTokens": 28568,
+      "cost": 4.289
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 44.12,
+      "passRate": 48.38,
+      "outputTokens": 37728,
+      "cost": 4.56
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 44.02,
+      "passRate": 47.58,
+      "outputTokens": 36354,
+      "cost": 6.676
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 43.9,
+      "passRate": 47.99,
+      "outputTokens": 17918,
+      "cost": 2.89
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 43.76,
+      "passRate": 48.23,
+      "outputTokens": 38078,
+      "cost": 1.287
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 43.56,
+      "passRate": 47.73,
+      "outputTokens": 24452,
+      "cost": 3.952
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "high",
+      "harness": "Antigravity CLI",
+      "score": 42.62,
+      "passRate": 46.92,
+      "outputTokens": 127641,
+      "cost": 5.057
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 42.24,
+      "passRate": 46.36,
+      "outputTokens": 514722,
+      "cost": 19.941
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 42.2,
+      "passRate": 46.47,
+      "outputTokens": 14364,
+      "cost": 2.469
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 42.12,
+      "passRate": 46.21,
+      "outputTokens": 17236,
+      "cost": 0.477
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 41.69,
+      "passRate": 45.15,
+      "outputTokens": 20869,
+      "cost": 4.539
+    },
+    {
+      "model": "SWE-2.1",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 41.3,
+      "passRate": 45.45,
+      "outputTokens": 284492,
+      "cost": 4.44
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "medium",
+      "harness": "Antigravity CLI",
+      "score": 40.9,
+      "passRate": 45.2,
+      "outputTokens": 114385,
+      "cost": 4.486
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 39.78,
+      "passRate": 43.94,
+      "outputTokens": 26387,
+      "cost": 0.98
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 39.72,
+      "passRate": 43.94,
+      "outputTokens": 22415,
+      "cost": 0.876
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 39.65,
+      "passRate": 43.03,
+      "outputTokens": 41479,
+      "cost": 1.029
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 39.34,
+      "passRate": 43.45,
+      "outputTokens": 11067,
+      "cost": 2.22
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "xhigh",
+      "harness": "Antigravity CLI",
+      "score": 38.87,
+      "passRate": 43.18,
+      "outputTokens": 153739,
+      "cost": 4.953
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 38.83,
+      "passRate": 41.97,
+      "outputTokens": 18433,
+      "cost": 4.277
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 38.78,
+      "passRate": 42.42,
+      "outputTokens": 28384,
+      "cost": 3.103
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 38.29,
+      "passRate": 42.17,
+      "outputTokens": 16457,
+      "cost": 0.685
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "high",
+      "harness": "Antigravity CLI",
+      "score": 38.23,
+      "passRate": 42.17,
+      "outputTokens": 85996,
+      "cost": 2.404
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "medium",
+      "harness": "Antigravity CLI",
+      "score": 38.16,
+      "passRate": 42.17,
+      "outputTokens": 45888,
+      "cost": 2.174
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 38.07,
+      "passRate": 42.17,
+      "outputTokens": 8154,
+      "cost": 1.415
+    },
+    {
+      "model": "SWE-2.1",
+      "effort": "xhigh",
+      "harness": "Devin CLI",
+      "score": 37.4,
+      "passRate": 41.16,
+      "outputTokens": 147756,
+      "cost": 2.38
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 37.29,
+      "passRate": 40.76,
+      "outputTokens": 14065,
+      "cost": 3.493
+    },
+    {
+      "model": "Gemini Helium",
+      "effort": "xhigh",
+      "harness": "Antigravity CLI",
+      "score": 36.96,
+      "passRate": 40.91,
+      "outputTokens": 60572,
+      "cost": 1.242
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 36.5,
+      "passRate": 40,
+      "outputTokens": 80433,
+      "cost": 3.315
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 36.27,
+      "passRate": 39.85,
+      "outputTokens": 41233,
+      "cost": 2.423
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 35.3,
+      "passRate": 39.05,
+      "outputTokens": 5964,
+      "cost": 1.34
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 35.26,
+      "passRate": 38.64,
+      "outputTokens": 23907,
+      "cost": 2.623
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 35.09,
+      "passRate": 38.33,
+      "outputTokens": 22419,
+      "cost": 0.647
+    },
+    {
+      "model": "GPT-6 Sol",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 34.91,
+      "passRate": 38.33,
+      "outputTokens": 54181,
+      "cost": 2.3547
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 34.03,
+      "passRate": 37.58,
+      "outputTokens": 92813,
+      "cost": 8.68
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 33.14,
+      "passRate": 36.62,
+      "outputTokens": 9789,
+      "cost": 0.402
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 33.03,
+      "passRate": 36.06,
+      "outputTokens": 24789,
+      "cost": 0.695
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 32.98,
+      "passRate": 36.36,
+      "outputTokens": 119089,
+      "cost": 11.457
+    },
+    {
+      "model": "Gemini Helium",
+      "effort": "high",
+      "harness": "Antigravity CLI",
+      "score": 32.89,
+      "passRate": 36.36,
+      "outputTokens": 50601,
+      "cost": 1.113
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "low",
+      "harness": "Antigravity CLI",
+      "score": 31.53,
+      "passRate": 34.6,
+      "outputTokens": 51553,
+      "cost": 7.723
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 31.43,
+      "passRate": 34.55,
+      "outputTokens": 30068,
+      "cost": 1.699
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 31.11,
+      "passRate": 34.24,
+      "outputTokens": 8987,
+      "cost": 2.437
+    },
+    {
+      "model": "SWE-2.1",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 30.5,
+      "passRate": 33.84,
+      "outputTokens": 72289,
+      "cost": 1.18
+    },
+    {
+      "model": "GPT-6 Sol",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 30.45,
+      "passRate": 33.64,
+      "outputTokens": 28587,
+      "cost": 1.4432
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 30.27,
+      "passRate": 33.03,
+      "outputTokens": 15686,
+      "cost": 0.492
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 30.03,
+      "passRate": 33.74,
+      "outputTokens": 87007,
+      "cost": 0.555
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 28.93,
+      "passRate": 31.86,
+      "outputTokens": 205112,
+      "cost": 0.366
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "xhigh",
+      "harness": "Grok Build",
+      "score": 28.9,
+      "passRate": 32.27,
+      "outputTokens": 110790,
+      "cost": 14.36
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 28.89,
+      "passRate": 32.27,
+      "outputTokens": 38352,
+      "cost": 5.503
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "medium",
+      "harness": "Antigravity CLI",
+      "score": 28.21,
+      "passRate": 31.57,
+      "outputTokens": 37841,
+      "cost": 0.901
+    },
+    {
+      "model": "Claude Opus 5",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 28.13,
+      "passRate": 31.36,
+      "outputTokens": 59260,
+      "cost": 8.361
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 27.63,
+      "passRate": 30.61,
+      "outputTokens": 148569,
+      "cost": 6.514
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "low",
+      "harness": "Antigravity CLI",
+      "score": 27.41,
+      "passRate": 30.56,
+      "outputTokens": 21049,
+      "cost": 0.959
+    },
+    {
+      "model": "Claude Opus 5",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 27.38,
+      "passRate": 30.45,
+      "outputTokens": 76436,
+      "cost": 11.093
+    },
+    {
+      "model": "Claude Opus 5",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 27.2,
+      "passRate": 30.45,
+      "outputTokens": 88196,
+      "cost": 12.997
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 26.58,
+      "passRate": 29.55,
+      "outputTokens": 54242,
+      "cost": 5.386
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "high",
+      "harness": "Grok Build",
+      "score": 26.54,
+      "passRate": 29.7,
+      "outputTokens": 94341,
+      "cost": 11.094
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 26.16,
+      "passRate": 29.48,
+      "outputTokens": 60594,
+      "cost": 0.371
+    },
+    {
+      "model": "SWE-2.1",
+      "effort": "medium",
+      "harness": "Devin CLI",
+      "score": 26.1,
+      "passRate": 29.04,
+      "outputTokens": 48631,
+      "cost": 0.77
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "medium",
+      "harness": "Grok Build",
+      "score": 26.07,
+      "passRate": 29.39,
+      "outputTokens": 72180,
+      "cost": 8.028
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 25.74,
+      "passRate": 28.48,
+      "outputTokens": 10042,
+      "cost": 0.341
+    },
+    {
+      "model": "Muse Wonder 1.0",
+      "effort": "xhigh",
+      "harness": "Muse Code",
+      "score": 25.32,
+      "passRate": 28.79,
+      "outputTokens": 38672,
+      "cost": 3.793
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 25.02,
+      "passRate": 27.88,
+      "outputTokens": 26415,
+      "cost": 3.83
+    },
+    {
+      "model": "Muse Wonder 1.0",
+      "effort": "high",
+      "harness": "Muse Code",
+      "score": 24.92,
+      "passRate": 28.18,
+      "outputTokens": 32832,
+      "cost": 3.143
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 24.85,
+      "passRate": 27.88,
+      "outputTokens": 20920,
+      "cost": 3.166
+    },
+    {
+      "model": "Claude Opus 5",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 24.56,
+      "passRate": 27.58,
+      "outputTokens": 39813,
+      "cost": 5.217
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "medium",
+      "harness": "Devin CLI",
+      "score": 24.43,
+      "passRate": 27.12,
+      "outputTokens": 123879,
+      "cost": 5.688
+    },
+    {
+      "model": "SWE-2",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 24.07,
+      "passRate": 27.12,
+      "outputTokens": 68546,
+      "cost": 0.958
+    },
+    {
+      "model": "SWE-2 Flash",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 24,
+      "passRate": 27.27,
+      "outputTokens": 91090,
+      "cost": 0.2024
+    },
+    {
+      "model": "SWE-2",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 23.99,
+      "passRate": 26.97,
+      "outputTokens": 97584,
+      "cost": 1.261
+    },
+    {
+      "model": "Muse Wonder 1.0",
+      "effort": "medium",
+      "harness": "Muse Code",
+      "score": 23.92,
+      "passRate": 26.97,
+      "outputTokens": 26714,
+      "cost": 2.534
+    },
+    {
+      "model": "GPT-5.5",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 23.62,
+      "passRate": 26.36,
+      "outputTokens": 30925,
+      "cost": 5.2771
+    },
+    {
+      "model": "GPT-6 Sol",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 23.34,
+      "passRate": 25.91,
+      "outputTokens": 19393,
+      "cost": 1.0714
+    },
+    {
+      "model": "SWE-2 Flash",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 23.17,
+      "passRate": 25.76,
+      "outputTokens": 95841,
+      "cost": 0.203
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 22.95,
+      "passRate": 25.45,
+      "outputTokens": 27839,
+      "cost": 1.066
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 22.92,
+      "passRate": 25.45,
+      "outputTokens": 127735,
+      "cost": 0.226
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 22.85,
+      "passRate": 25.64,
+      "outputTokens": 43946,
+      "cost": 0.248
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "max",
+      "harness": "Codex",
+      "score": 22.74,
+      "passRate": 25.15,
+      "outputTokens": 79659,
+      "cost": 0.174
+    },
+    {
+      "model": "Inkling 2 Small",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 22.57,
+      "passRate": 25.51,
+      "outputTokens": 95400,
+      "cost": 0.584
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 22.41,
+      "passRate": 24.85,
+      "outputTokens": 63291,
+      "cost": 3.977
+    },
+    {
+      "model": "Gemini Helium",
+      "effort": "medium",
+      "harness": "Antigravity CLI",
+      "score": 22.27,
+      "passRate": 24.85,
+      "outputTokens": 25207,
+      "cost": 0.625
+    },
+    {
+      "model": "Inkling 2 Small",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 22.27,
+      "passRate": 25,
+      "outputTokens": 89707,
+      "cost": 0.562
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 22.25,
+      "passRate": 24.7,
+      "outputTokens": 37911,
+      "cost": 3.891
+    },
+    {
+      "model": "GPT-6 Sol",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 22.05,
+      "passRate": 24.55,
+      "outputTokens": 13750,
+      "cost": 0.8225
+    },
+    {
+      "model": "Muse Wonder 1.0",
+      "effort": "low",
+      "harness": "Muse Code",
+      "score": 21.6,
+      "passRate": 24.55,
+      "outputTokens": 20301,
+      "cost": 1.843
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 21.21,
+      "passRate": 23.64,
+      "outputTokens": 28797,
+      "cost": 3.007
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "low",
+      "harness": "Grok Build",
+      "score": 21.06,
+      "passRate": 23.64,
+      "outputTokens": 38161,
+      "cost": 3.873
+    },
+    {
+      "model": "Inkling 2 Small",
+      "effort": "xhigh",
+      "harness": "Devin CLI",
+      "score": 20.68,
+      "passRate": 23.23,
+      "outputTokens": 100243,
+      "cost": 0.615
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 20.19,
+      "passRate": 22.98,
+      "outputTokens": 82220,
+      "cost": 0.384
+    },
+    {
+      "model": "GLM 5.3",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 20.15,
+      "passRate": 22.73,
+      "outputTokens": 100706,
+      "cost": 7.516
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 20.02,
+      "passRate": 22.58,
+      "outputTokens": 15446,
+      "cost": 2.36
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 19.89,
+      "passRate": 21.97,
+      "outputTokens": 37242,
+      "cost": 3.033
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 19.78,
+      "passRate": 22.39,
+      "outputTokens": 57169,
+      "cost": 0.274
+    },
+    {
+      "model": "GPT-5.5",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 19.67,
+      "passRate": 22.12,
+      "outputTokens": 21907,
+      "cost": 3.8021
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "high",
+      "harness": "Mistral Vibe",
+      "score": 19.65,
+      "passRate": 21.97,
+      "outputTokens": 88069,
+      "cost": 1.549
+    },
+    {
+      "model": "Claude Opus 5",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 19.32,
+      "passRate": 21.67,
+      "outputTokens": 26898,
+      "cost": 3.276
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 19.27,
+      "passRate": 21.52,
+      "outputTokens": 80993,
+      "cost": 0.139
+    },
+    {
+      "model": "Inkling 2 Small",
+      "effort": "medium",
+      "harness": "Devin CLI",
+      "score": 19.13,
+      "passRate": 21.46,
+      "outputTokens": 59165,
+      "cost": 0.417
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 18.85,
+      "passRate": 21.09,
+      "outputTokens": 49854,
+      "cost": 4.475
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "score": 18.44,
+      "passRate": 20.45,
+      "outputTokens": 50565,
+      "cost": 0.132
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 18.43,
+      "passRate": 20.71,
+      "outputTokens": 64271,
+      "cost": 5.456
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 18.29,
+      "passRate": 20.64,
+      "outputTokens": 2989,
+      "cost": 0.74
+    },
+    {
+      "model": "GLM 5.3",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 18.02,
+      "passRate": 20.2,
+      "outputTokens": 73247,
+      "cost": 5.181
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 17.51,
+      "passRate": 19.44,
+      "outputTokens": 27628,
+      "cost": 2.358
+    },
+    {
+      "model": "Inkling 2 Small",
+      "effort": "none",
+      "harness": "Devin CLI",
+      "score": 17.43,
+      "passRate": 19.44,
+      "outputTokens": 62628,
+      "cost": 0.439
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 17.32,
+      "passRate": 19.7,
+      "outputTokens": 40659,
+      "cost": 0.206
+    },
+    {
+      "model": "SWE-2.1",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 16.7,
+      "passRate": 18.69,
+      "outputTokens": 31168,
+      "cost": 0.39
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "high",
+      "harness": "Codex",
+      "score": 16.5,
+      "passRate": 18.48,
+      "outputTokens": 42170,
+      "cost": 0.115
+    },
+    {
+      "model": "SWE-2",
+      "effort": "medium",
+      "harness": "Devin CLI",
+      "score": 16.2,
+      "passRate": 18.33,
+      "outputTokens": 28705,
+      "cost": 0.442
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 16.12,
+      "passRate": 17.88,
+      "outputTokens": 31360,
+      "cost": 0.092
+    },
+    {
+      "model": "Inkling 2 Small",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 15.57,
+      "passRate": 17.68,
+      "outputTokens": 36894,
+      "cost": 0.286
+    },
+    {
+      "model": "SWE-1.7",
+      "effort": "na",
+      "harness": "Devin CLI",
+      "score": 15.51,
+      "passRate": 17.56,
+      "outputTokens": 89251,
+      "cost": 3.5209
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "effort": "max",
+      "harness": "Claude Code",
+      "score": 15.32,
+      "passRate": 17.12,
+      "outputTokens": 125863,
+      "cost": 12.129
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 14.96,
+      "passRate": 16.67,
+      "outputTokens": 14449,
+      "cost": 0.482
+    },
+    {
+      "model": "GLM 5.3 Flash",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 14.95,
+      "passRate": 16.73,
+      "outputTokens": 90044,
+      "cost": 0.792
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "score": 14.87,
+      "passRate": 16.67,
+      "outputTokens": 88364,
+      "cost": 9.133
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 14.85,
+      "passRate": 16.52,
+      "outputTokens": 14230,
+      "cost": 0.746
+    },
+    {
+      "model": "GPT-5.5",
+      "effort": "medium",
+      "harness": "Codex",
+      "score": 14.65,
+      "passRate": 16.36,
+      "outputTokens": 16320,
+      "cost": 2.9515
+    },
+    {
+      "model": "GLM 5.3",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 14.36,
+      "passRate": 16.16,
+      "outputTokens": 47199,
+      "cost": 3.189
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 14.05,
+      "passRate": 15.76,
+      "outputTokens": 57582,
+      "cost": 0.097
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 12.91,
+      "passRate": 14.55,
+      "outputTokens": 9806,
+      "cost": 1.451
+    },
+    {
+      "model": "GLM 5.3 Flash",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 12.86,
+      "passRate": 14.65,
+      "outputTokens": 56914,
+      "cost": 0.584
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 12.86,
+      "passRate": 14.14,
+      "outputTokens": 20367,
+      "cost": 1.877
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 11.32,
+      "passRate": 12.63,
+      "outputTokens": 28740,
+      "cost": 2.977
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "effort": "medium",
+      "harness": "Claude Code",
+      "score": 11.26,
+      "passRate": 12.58,
+      "outputTokens": 57192,
+      "cost": 5.588
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "effort": "high",
+      "harness": "Claude Code",
+      "score": 11.1,
+      "passRate": 12.42,
+      "outputTokens": 62298,
+      "cost": 6.316
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 10.59,
+      "passRate": 11.82,
+      "outputTokens": 39366,
+      "cost": 0.065
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "low",
+      "harness": "Antigravity CLI",
+      "score": 10.52,
+      "passRate": 11.87,
+      "outputTokens": 14953,
+      "cost": 0.353
+    },
+    {
+      "model": "GPT-6 Sol",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 10.49,
+      "passRate": 11.67,
+      "outputTokens": 6487,
+      "cost": 0.4164
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 9.79,
+      "passRate": 10.91,
+      "outputTokens": 40687,
+      "cost": 4.195
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "low",
+      "harness": "Claude Code",
+      "score": 9.66,
+      "passRate": 10.91,
+      "outputTokens": 11265,
+      "cost": 0.369
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "low",
+      "harness": "Mistral Vibe",
+      "score": 9.5,
+      "passRate": 10.61,
+      "outputTokens": 28384,
+      "cost": 0.669
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "medium",
+      "harness": "Mistral Vibe",
+      "score": 8.78,
+      "passRate": 9.85,
+      "outputTokens": 51238,
+      "cost": 1.031
+    },
+    {
+      "model": "GLM 5.3 Flash",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 8.01,
+      "passRate": 9.09,
+      "outputTokens": 35321,
+      "cost": 0.43
+    },
+    {
+      "model": "Gemini Helium",
+      "effort": "low",
+      "harness": "Antigravity CLI",
+      "score": 7.91,
+      "passRate": 8.94,
+      "outputTokens": 10767,
+      "cost": 0.274
+    },
+    {
+      "model": "GPT-5.5",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 7.32,
+      "passRate": 8.33,
+      "outputTokens": 10332,
+      "cost": 1.9753
+    },
+    {
+      "model": "Muse Spark Open",
+      "effort": "xhigh",
+      "harness": "Devin CLI",
+      "score": 6.46,
+      "passRate": 7.32,
+      "outputTokens": 44615,
+      "cost": 9.157
+    },
+    {
+      "model": "Muse Spark Open",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 4.15,
+      "passRate": 4.55,
+      "outputTokens": 33810,
+      "cost": 6.78
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "low",
+      "harness": "Codex",
+      "score": 4.05,
+      "passRate": 4.55,
+      "outputTokens": 6519,
+      "cost": 0.023
+    },
+    {
+      "model": "Inkling Small",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 3.96,
+      "passRate": 4.55,
+      "outputTokens": 39077,
+      "cost": 3.684
+    },
+    {
+      "model": "Beam 1.0",
+      "effort": "max",
+      "harness": "Devin CLI",
+      "score": 3.41,
+      "passRate": 3.79,
+      "outputTokens": 27971,
+      "cost": 1.299
+    },
+    {
+      "model": "Beam 1.0",
+      "effort": "xhigh",
+      "harness": "Devin CLI",
+      "score": 2.69,
+      "passRate": 3.03,
+      "outputTokens": 23156,
+      "cost": 1.126
+    },
+    {
+      "model": "Beam 1.0",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 1.99,
+      "passRate": 2.27,
+      "outputTokens": 14068,
+      "cost": 0.612
+    },
+    {
+      "model": "Inkling Small",
+      "effort": "high",
+      "harness": "Devin CLI",
+      "score": 1.78,
+      "passRate": 2.04,
+      "outputTokens": 13658,
+      "cost": 1.366
+    },
+    {
+      "model": "Muse Spark Open",
+      "effort": "medium",
+      "harness": "Devin CLI",
+      "score": 1.63,
+      "passRate": 1.77,
+      "outputTokens": 11576,
+      "cost": 1.865
+    },
+    {
+      "model": "SWE-1.6",
+      "effort": "na",
+      "harness": "Devin CLI",
+      "score": 1.34,
+      "passRate": 1.52,
+      "outputTokens": 23990,
+      "cost": 1.3592
+    },
+    {
+      "model": "Beam 1.0",
+      "effort": "medium",
+      "harness": "Devin CLI",
+      "score": 0.83,
+      "passRate": 1.01,
+      "outputTokens": 7243,
+      "cost": 0.315
+    },
+    {
+      "model": "Muse Spark Open",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 0.42,
+      "passRate": 0.51,
+      "outputTokens": 4472,
+      "cost": 0.593
+    },
+    {
+      "model": "Beam 1.0",
+      "effort": "minimal",
+      "harness": "Devin CLI",
+      "score": 0,
+      "passRate": 0,
+      "outputTokens": 1550,
+      "cost": 0.059
+    },
+    {
+      "model": "Beam 1.0",
+      "effort": "low",
+      "harness": "Devin CLI",
+      "score": 0,
+      "passRate": 0,
+      "outputTokens": 3490,
+      "cost": 0.142
+    }
+  ]
+}

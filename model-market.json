@@ -1,0 +1,989 @@
+{
+ "at": "2027-01-02T10:55:47.174Z",
+ "models": {
+  "gpt-6-3-astra": {
+   "id": "openai/gpt-6.3-astra",
+   "input": 8,
+   "output": 40,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text",
+    "audio"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 20,
+    "max": 90,
+    "n": 9,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "claude-opus-5-6": {
+   "id": "anthropic/claude-opus-5.6",
+   "input": 4,
+   "output": 20,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 103,
+    "max": 110,
+    "n": 4,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "claude-fable-5-2": {
+   "id": "anthropic/claude-fable-5.2",
+   "input": 8,
+   "output": 40,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high",
+   "speed": {
+    "min": 73,
+    "max": 174,
+    "n": 4,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "claude-opus-5-5": {
+   "id": "anthropic/claude-opus-5.5",
+   "input": 4,
+   "output": 20,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high",
+   "speed": {
+    "min": 81,
+    "max": 253,
+    "n": 10,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gemini-4-neon": {
+   "id": "google/gemini-4-neon",
+   "input": 3,
+   "output": 15,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "audio",
+    "file",
+    "image",
+    "text",
+    "video"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 55,
+    "max": 101,
+    "n": 7,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "claude-sonnet-5-5": {
+   "id": "anthropic/claude-sonnet-5.5",
+   "input": 2,
+   "output": 10,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high",
+   "speed": {
+    "min": 103,
+    "max": 134,
+    "n": 5,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gemini-4-carbon": {
+   "id": "google/gemini-4-carbon",
+   "input": 4,
+   "output": 20,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "audio",
+    "file",
+    "image",
+    "text",
+    "video"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 24,
+    "max": 59,
+    "n": 7,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gemini-helium": {
+   "id": "google/gemini-helium",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 1048576,
+   "maxOutput": 65536,
+   "inputs": [
+    "audio",
+    "file",
+    "image",
+    "text",
+    "video"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 73,
+    "max": 174,
+    "n": 6,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gpt-6-2-astra": {
+   "id": "openai/gpt-6.2-astra",
+   "input": 8,
+   "output": 40,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 43,
+    "max": 193,
+    "n": 6,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gpt-6-astra": {
+   "id": "openai/gpt-6-astra",
+   "input": 10,
+   "output": 50,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 36,
+    "max": 63,
+    "n": 6,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "kimi-k3-2-flash": {
+   "id": "moonshotai/kimi-k3.2-flash",
+   "input": 0.3,
+   "output": 1.2,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "max",
+   "speed": {
+    "min": 91,
+    "max": 165,
+    "n": 4,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "claude-fable-5-1": {
+   "id": "anthropic/claude-fable-5.1",
+   "input": 10,
+   "output": 50,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high",
+   "speed": {
+    "min": 63,
+    "max": 67,
+    "n": 3,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gpt-6-1-sol": {
+   "id": "openai/gpt-6.1-sol",
+   "input": 2,
+   "output": 10,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 41,
+    "max": 166,
+    "n": 10,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gpt-6-2-sol": {
+   "id": "openai/gpt-6.2-sol",
+   "input": 2,
+   "output": 10,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 56,
+    "max": 121,
+    "n": 9,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gemini-4-hydrogen": {
+   "id": "google/gemini-4-hydrogen",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "audio",
+    "file",
+    "image",
+    "text",
+    "video"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 122,
+    "max": 179,
+    "n": 7,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "minimax-m4": {
+   "id": "minimax/minimax-m4",
+   "input": 0.8,
+   "output": 3.1,
+   "context": 1048576,
+   "maxOutput": 524288,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "gpt-6-1-terra": {
+   "id": "openai/gpt-6.1-terra",
+   "input": 1,
+   "output": 5,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "gemini-4-argon": {
+   "id": "google/gemini-4-argon",
+   "input": 4,
+   "output": 20,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "audio",
+    "file",
+    "image",
+    "text",
+    "video"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "qwen4": {
+   "id": "qwen/qwen4-max",
+   "input": 1.425,
+   "output": 4.275,
+   "context": 1000000,
+   "maxOutput": 131072,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "claude-opus-5": {
+   "id": "anthropic/claude-opus-5",
+   "input": 5,
+   "output": 25,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "gpt-6-sol": {
+   "id": "openai/gpt-6-sol",
+   "input": 2,
+   "output": 10,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "kimi-k3-1-pro": {
+   "id": "moonshotai/kimi-k3.1-pro",
+   "input": 0.3,
+   "output": 8,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "glm-5-4": {
+   "id": "z-ai/glm-5.4",
+   "input": 1.4,
+   "output": 4.4,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "claude-fable-5": {
+   "id": "anthropic/claude-fable-5",
+   "input": 10,
+   "output": 50,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "mistral-5-flash": {
+   "id": "mistralai/mistral-5-flash",
+   "input": 0.168,
+   "output": 0.48,
+   "context": 1048576,
+   "maxOutput": 262144,
+   "inputs": [
+    "text",
+    "image"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "hy4": {
+   "id": "tencent/hy4",
+   "input": 0.417,
+   "output": 1.2505,
+   "context": 1048576,
+   "maxOutput": 65536,
+   "inputs": [
+    "text",
+    "image"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "muse-spark-1-3": {
+   "id": "meta/muse-spark-1.3",
+   "input": 1.25,
+   "output": 4.25,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "file"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "muse-wonder": {
+   "id": "meta/muse-wonder",
+   "input": 4,
+   "output": 20,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "file",
+    "audio"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "kimi-k3": {
+   "id": "moonshotai/kimi-k3",
+   "input": 0.192,
+   "output": 15.9,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "muse-ember-1-1": {
+   "id": "meta/muse-ember-1.1",
+   "input": 0.07,
+   "output": 0.35,
+   "context": 1048576,
+   "maxOutput": 524288,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "file",
+    "audio"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "grok-4-7": {
+   "id": "x-ai/grok-4.7",
+   "input": 2,
+   "output": 6,
+   "context": 500000,
+   "maxOutput": 450000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "mimo-v2-6-pro": {
+   "id": "xiaomi/mimo-v2.6-pro",
+   "input": 0.435,
+   "output": 0.87,
+   "context": 1048576,
+   "maxOutput": 131072,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "tools": true
+  },
+  "mimo-v2-6-flash": {
+   "id": "xiaomi/mimo-v2.6-flash",
+   "input": 0.14,
+   "output": 0.28,
+   "context": 1048576,
+   "maxOutput": 131072,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "tools": true
+  },
+  "glm-5-3": {
+   "id": "z-ai/glm-5.3",
+   "input": 0.0774,
+   "output": 1.554,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "claude-haiku-5-5": {
+   "id": "anthropic/claude-haiku-5.5",
+   "input": 0.1,
+   "output": 0.5,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "mistral-5-nano": {
+   "id": "mistralai/mistral-5-nano",
+   "input": 0.084,
+   "output": 0.24,
+   "context": 1048576,
+   "maxOutput": 262144,
+   "inputs": [
+    "text",
+    "image"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "grok-4-6": {
+   "id": "x-ai/grok-4.6",
+   "input": 2,
+   "output": 6,
+   "context": 500000,
+   "maxOutput": 450000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "gemini-3-8-flash": {
+   "id": "google/gemini-3.8-flash",
+   "input": 1.65,
+   "output": 8.25,
+   "context": 1048576,
+   "maxOutput": 65536,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "file",
+    "audio"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "glm-5-3-flash": {
+   "id": "z-ai/glm-5.3-flash",
+   "input": 0.075,
+   "output": 0.25,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "glm-5-2": {
+   "id": "z-ai/glm-5.2",
+   "input": 0.065,
+   "output": 5.2,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "claude-sonnet-5": {
+   "id": "anthropic/claude-sonnet-5",
+   "input": 2,
+   "output": 10,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "gpt-6-luna": {
+   "id": "openai/gpt-6-luna",
+   "input": 0.1,
+   "output": 0.5,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "qwen4-35b-a3b": {
+   "id": "qwen/qwen4-35b-a3b",
+   "input": 0.02,
+   "output": 0.15,
+   "context": 1048576,
+   "maxOutput": 65536,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "high"
+  },
+  "qwen3-8-27b": {
+   "id": "qwen/qwen3.8-27b",
+   "input": 0.06,
+   "output": 1.96,
+   "context": 1024000,
+   "maxOutput": 235929,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "xhigh"
+  },
+  "gemini-3-7-flash": {
+   "id": "google/gemini-3.7-flash",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 1048576,
+   "maxOutput": 65536,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "file",
+    "audio"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "muse-glimmer-1-5": {
+   "id": "meta/muse-glimmer-1.5",
+   "input": 0.3,
+   "output": 1.2,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "hy4-flash": {
+   "id": "tencent/hy4-flash",
+   "input": 0.05,
+   "output": 0.2,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image"
+   ],
+   "tools": true
+  },
+  "minimax-m3-1-flash": {
+   "id": "minimax/minimax-m3.1-flash",
+   "input": 0.15,
+   "output": 0.6,
+   "context": 1048576,
+   "maxOutput": 524288,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "muse-spark-1-2": {
+   "id": "meta/muse-spark-1.2",
+   "input": 1.25,
+   "output": 4.25,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text",
+    "image",
+    "video",
+    "file"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "minimax-m3": {
+   "id": "minimax/minimax-m3",
+   "input": 0.3,
+   "output": 1.2,
+   "context": 1048576,
+   "maxOutput": 512000,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": true
+  },
+  "gemini-3-1-pro": {
+   "id": "google/gemini-3.1-pro-preview",
+   "input": 2,
+   "output": 12,
+   "context": 1048576,
+   "maxOutput": 65536,
+   "inputs": [
+    "audio",
+    "file",
+    "image",
+    "text",
+    "video"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "beam-1-0-501b-a23b": {
+   "id": "reflection/beam-1.0-501b-a23b",
+   "input": 0.26,
+   "output": 1,
+   "context": 1048576,
+   "maxOutput": 943718,
+   "inputs": [
+    "text"
+   ],
+   "tools": true,
+   "effort": "max"
+  },
+  "solar-pro-4": {
+   "id": "upstage/solar-pro4",
+   "input": 0.15,
+   "output": 0.6,
+   "context": 524288,
+   "maxOutput": 131072,
+   "inputs": [
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "claude-opus-4-6": {
+   "id": "anthropic/claude-opus-4.6",
+   "input": 5,
+   "output": 25,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high",
+   "speed": {
+    "min": 32,
+    "max": 52,
+    "n": 4,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "claude-opus-4-7": {
+   "id": "anthropic/claude-opus-4.7",
+   "input": 5,
+   "output": 25,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "high",
+   "speed": {
+    "min": 48,
+    "max": 63,
+    "n": 5,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "gpt-5-5": {
+   "id": "openai/gpt-5.5",
+   "input": 5,
+   "output": 30,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium",
+   "speed": {
+    "min": 64,
+    "max": 105,
+    "n": 6,
+    "at": "2027-01-02T10:55:47.174Z"
+   }
+  },
+  "claude-sonnet-5-6": {
+   "id": "anthropic/claude-sonnet-5.6",
+   "input": 2,
+   "output": 10,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "claude-sonnet-4-6": {
+   "id": "anthropic/claude-sonnet-4.6",
+   "input": 3,
+   "output": 15,
+   "context": 1000000,
+   "maxOutput": 128000,
+   "inputs": [
+    "text",
+    "image",
+    "file"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "gpt-5-6-sol": {
+   "id": "openai/gpt-5.6-sol",
+   "input": 5.5,
+   "output": 33,
+   "context": 1050000,
+   "maxOutput": 128000,
+   "inputs": [
+    "file",
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "medium"
+  },
+  "gemini-nano-banana-3": {
+   "id": "google/gemini-nano-banana-3",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 131072,
+   "maxOutput": 65536,
+   "inputs": [
+    "image",
+    "text"
+   ],
+   "tools": true,
+   "effort": "minimal"
+  },
+  "gemini-omni-1-2-flash": {
+   "id": "google/gemini-omni-1.2-flash",
+   "input": 1.5,
+   "output": 9,
+   "context": 131072,
+   "maxOutput": 65536,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": false,
+   "effort": "low"
+  },
+  "gemini-omni-1-1-flash": {
+   "id": "google/gemini-omni-1.1-flash",
+   "input": 1.5,
+   "output": 9,
+   "context": 131072,
+   "maxOutput": 65536,
+   "inputs": [
+    "text",
+    "image",
+    "video"
+   ],
+   "tools": false,
+   "effort": "low"
+  }
+ }
+}
